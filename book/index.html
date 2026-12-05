@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612051523" />
+<link rel="stylesheet" href="/styles.min.css?v=202612051703" />
 <!-- seo:start -->
 <link rel="canonical" href="https://nuwahinteriors.ae/book/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -33,7 +33,7 @@
 <meta name="twitter:description" content="Studio to 3-bedroom? Book your complete Nuwah furniture package through Tamara and split it in 2, 3 or 4 with no late fees. 4-bedroom homes reserve with an AED 50,000 deposit. Dubai, UAE." />
 <meta name="twitter:image" content="https://nuwahinteriors.ae/assets/web/og-image.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://nuwahinteriors.ae/#business","name":"Nuwah Interiors","legalName":"Nuwah Technical Services L.L.C","url":"https://nuwahinteriors.ae/","logo":"https://nuwahinteriors.ae/assets/web/logo-512.png","image":"https://nuwahinteriors.ae/assets/web/og-image.jpg","description":"Turnkey interior design, fit-out and furniture packages for homes and holiday rentals in Dubai. 400+ units furnished, 10-day turnaround, built in our own Ajman joinery.","telephone":"+971585511964","email":"info@nuwahinteriors.ae","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":[{"@type":"City","name":"Dubai"},{"@type":"City","name":"Abu Dhabi"},{"@type":"City","name":"Ajman"}],"founder":{"@type":"Person","name":"Halla Alfahmawi","jobTitle":"Founder & CEO"},"priceRange":"AED 12,000 - 148,000","sameAs":["https://www.instagram.com/nuwah.interiors/"],"knowsAbout":["Interior design","Fit-out","Furniture packages","Holiday home furnishing","Joinery"]}</script>
-<!-- seo:end --><script src="/site.min.js?v=202612051523" defer></script>
+<!-- seo:end --><script src="/site.min.js?v=202612051703" defer></script>
 </head>
 <body>
 
@@ -367,10 +367,16 @@
     return /^\+\d{8,15}$/.test(p) ? p : "";
   }
 
+  /* Stripe's own wording for "cards not approved yet on this account" isn't for clients — say it plainly and point at Tamara. */
+  function friendly(msg) {
+    return /no valid payment method types/i.test(msg)
+      ? "Card payments are still being activated on our side — please choose Tamara above, or try the card option again a little later."
+      : msg;
+  }
   function fail(msg) {
     card.classList.remove("sent"); done.classList.remove("show");
     submitBtn.disabled = false; applyVia();
-    errorEl.textContent = msg; errorEl.classList.add("show");
+    errorEl.textContent = friendly(msg); errorEl.classList.add("show");
   }
 
   form.addEventListener("submit", async (e) => {
@@ -388,7 +394,7 @@
     if (!document.getElementById("agree").checked) return fail("Please tick the booking terms to continue.");
     if (ENDPOINT.indexOf("PASTE") === 0) return fail("Online booking isn't switched on yet — please use the enquiry form or call +971 58 551 1964.");
 
-    submitBtn.disabled = true; submitBtn.textContent = "Preparing your Tamara checkout…";
+    submitBtn.disabled = true; submitBtn.textContent = via() === "card" ? "Preparing your card checkout…" : "Preparing your Tamara checkout…";
     card.classList.add("sent"); done.classList.add("show");
 
     const payload = { action: "create", unit, tier, mode, via: via(), firstName, lastName, phone, email, area, address, notes, page: location.href, ua: navigator.userAgent };

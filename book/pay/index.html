@@ -6,19 +6,19 @@
 <!-- ga:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JV1L4W65VY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JV1L4W65VY');</script>
-<!-- ga:end --><title>Additional payment | Nuwah Interiors</title>
+<!-- ga:end --><title>Payment | Nuwah Interiors</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta name="description" content="Settle an additional amount for your Nuwah Interiors booking through Tamara — split in 2, 3 or 4, or pay in full." />
+<meta name="description" content="Pay Nuwah Interiors securely online — in one go, or split in 2, 3 or 4 with Tamara." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612051523" />
+<link rel="stylesheet" href="/styles.min.css?v=202612051703" />
 <link rel="canonical" href="https://nuwahinteriors.ae/book/pay/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
-<script src="/site.min.js?v=202612051523" defer></script>
+<script src="/site.min.js?v=202612051703" defer></script>
 </head>
 <body>
 
@@ -39,9 +39,10 @@
 <section class="section">
   <div class="wrap">
     <div style="max-width:680px;margin:0 auto 36px">
-      <p class="eyebrow" id="pgEyebrow">Additional payment</p>
-      <h1 style="margin-bottom:14px" id="pgTitle">Settle an additional amount.</h1>
-      <p class="lede" id="pgLede">If we've asked you for an extra amount after your quotation — or for add-ons — pay it here through Tamara: split in 2, 3 or 4, or in full. Your booking reference is on your confirmation email.</p>
+      <!-- Neutral until we know who's paying and for what: a locked link (?p=CODE) rewrites this once it loads; the free form sets its own copy. -->
+      <p class="eyebrow" id="pgEyebrow">Payment</p>
+      <h1 style="margin-bottom:14px" id="pgTitle">Your payment to Nuwah Interiors.</h1>
+      <p class="lede" id="pgLede">Pay securely online — in one go, or split it in 2, 3 or 4 with Tamara. No interest, no late fees.</p>
     </div>
 
     <main class="form-card" id="card">
@@ -161,6 +162,29 @@
     document.getElementById("state-closed").classList.add("show");
     card.classList.add("sent");
   }
+  /* Headline copy for a locked link. Starts neutral and gets specific from what the sheet tells us: the client's first name
+     if we have it, and the kind of payment read from the "For" text — a balance, a deposit, an additional amount, or anything
+     else (a welcome price, a loyal-client rate…), which stays neutral and quotes the "For" line. */
+  function describeLocked(d) {
+    const f = String(d.for || "").trim(), fl = f.toLowerCase(), hasName = !!d.firstName;
+    const lead = hasName ? d.firstName + ", " : "";
+    const cap = (s) => hasName ? s : s.charAt(0).toUpperCase() + s.slice(1);
+    const link = d.linked ? " for booking " + d.linked : "";
+    const tail = " Pay it in one go, or split it in 2, 3 or 4 with Tamara — no interest, no late fees.";
+    let eyebrow = "Your payment", title = "Your payment to Nuwah Interiors.", body;
+    if (/\b(balance|remaining|settle|final payment)\b/.test(fl)) { eyebrow = "Balance payment"; title = "The balance on your project."; body = "this is the remaining balance" + link + ", as set out in your quotation."; }
+    else if (/\b(deposit|reserv)/.test(fl)) { eyebrow = "Deposit"; title = "Your deposit."; body = "this deposit reserves your package" + link + " and is deducted from the total."; }
+    else if (/\b(additional|extra|top[- ]?up|add-?ons?|difference|appliances?)\b/.test(fl)) { eyebrow = "Additional payment"; title = "An additional amount for your project."; body = "this covers the additional amount we agreed" + link + "."; }
+    else body = "we've prepared this payment for you" + (f ? " — " + f.replace(/\.+$/, "") : "") + ".";
+    return { eyebrow, title, lede: lead + cap(body) + tail };
+  }
+  /* The free form (no code in the link): the client types the amount, so the copy explains what it's for. */
+  function describeFree() {
+    document.title = "Make a payment | Nuwah Interiors";
+    document.getElementById("pgEyebrow").textContent = "Make a payment";
+    document.getElementById("pgTitle").textContent = "Pay an amount agreed with Nuwah.";
+    document.getElementById("pgLede").textContent = "For a quotation difference, add-ons, or anything else we've arranged with you. Enter the amount as agreed, and your booking reference if you have one — it's on your confirmation email. Pay in one go, or split it in 2, 3 or 4 with Tamara.";
+  }
   async function loadLocked(code) {
     const loading = document.getElementById("state-loading");
     loading.classList.add("show"); card.classList.add("sent");
@@ -171,11 +195,11 @@
       if (d.status === "paid") return closeWith("Already paid. Thank you.", "This payment (" + (d.paymentRef || d.code) + ") has already been received. Nothing more to do.");
       if (d.status !== "open" && d.status !== "pending") return closeWith("This link is no longer active.", "Please contact us and we'll send you a new one.");
       locked = { code: d.code, amount: d.amount };
-      /* Neutral, warm wording — a link may be a welcome price, a loyal-client discount or a balance; the sheet's "For" says which. */
-      document.title = "Your payment | Nuwah Interiors";
-      document.getElementById("pgEyebrow").textContent = "Your payment";
-      document.getElementById("pgTitle").textContent = "Your payment to Nuwah Interiors.";
-      document.getElementById("pgLede").textContent = (d.firstName ? d.firstName + ", we've" : "We've") + " prepared this payment for you. Pay it in one go, or split it in 2, 3 or 4 with Tamara — no interest, no late fees.";
+      const copy = describeLocked(d);
+      document.title = copy.eyebrow + " | Nuwah Interiors";
+      document.getElementById("pgEyebrow").textContent = copy.eyebrow;
+      document.getElementById("pgTitle").textContent = copy.title;
+      document.getElementById("pgLede").textContent = copy.lede;
       document.getElementById("freeFields").hidden = true;
       document.getElementById("lockedFields").hidden = false;
       document.getElementById("lkFor").textContent = d.for || "Nuwah Interiors";
@@ -261,7 +285,7 @@
       ["firstName", "lastName", "phone", "email"].forEach((id) => { if (d[id] && !form[id].value) form[id].value = d[id]; });
     } catch (_) {}
     const code = (q.get("p") || "").trim().toUpperCase();
-    if (code) loadLocked(code); else update();
+    if (code) loadLocked(code); else { describeFree(); update(); }
   })();
   window.addEventListener("pageshow", (e) => {
     if (closed || document.getElementById("state-loading").classList.contains("show")) return;
@@ -275,10 +299,16 @@
     if (/^9715\d{8}$/.test(p)) p = "+" + p;
     return /^\+\d{8,15}$/.test(p) ? p : "";
   }
+  /* Stripe's own wording for "cards not approved yet on this account" isn't for clients — say it plainly and point at Tamara. */
+  function friendly(msg) {
+    return /no valid payment method types/i.test(msg)
+      ? "Card payments are still being activated on our side — please choose Tamara above, or try the card option again a little later."
+      : msg;
+  }
   function fail(msg) {
     card.classList.remove("sent"); done.classList.remove("show");
     submitBtn.disabled = false; applyVia();
-    errorEl.textContent = msg; errorEl.classList.add("show");
+    errorEl.textContent = friendly(msg); errorEl.classList.add("show");
   }
 
   form.addEventListener("submit", async (e) => {
@@ -294,12 +324,12 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Please enter a valid email address.");
     if (!document.getElementById("agree").checked) return fail("Please tick the confirmation to continue.");
 
-    submitBtn.disabled = true; submitBtn.textContent = "Preparing your Tamara checkout…";
+    submitBtn.disabled = true; submitBtn.textContent = via() === "card" ? "Preparing your card checkout…" : "Preparing your Tamara checkout…";
     card.classList.add("sent"); done.classList.add("show");
     try {
       const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ action: "topup", via: via(), code: locked ? locked.code : "", amount, ref, note, firstName, lastName, phone, email, page: location.href, ua: navigator.userAgent }), redirect: "follow" });
       const data = await res.json();
-      if (!data || !data.ok || !data.checkout_url) throw new Error((data && data.error) || "Could not start the Tamara checkout.");
+      if (!data || !data.ok || !data.checkout_url) throw new Error((data && data.error) || "Could not start the checkout.");
       try { sessionStorage.setItem("nuwahBooking", JSON.stringify({ ref: data.ref, mode: "topup", linked: data.linked || ref, amount: data.amount || amount, code: locked ? locked.code : "" })); } catch (_) {}
       if (window.gtag) gtag("event", "begin_checkout", { currency: "AED", value: amount, items: [{ item_id: "topup", item_name: "Additional payment", price: amount, quantity: 1 }] });
       location.href = data.checkout_url;
