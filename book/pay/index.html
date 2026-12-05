@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612051450" />
+<link rel="stylesheet" href="/styles.min.css?v=202612051514" />
 <link rel="canonical" href="https://nuwahinteriors.ae/book/pay/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
-<script src="/site.min.js?v=202612051450" defer></script>
+<script src="/site.min.js?v=202612051514" defer></script>
 </head>
 <body>
 
@@ -39,9 +39,9 @@
 <section class="section">
   <div class="wrap">
     <div style="max-width:680px;margin:0 auto 36px">
-      <p class="eyebrow">Additional payment</p>
-      <h1 style="margin-bottom:14px">Settle an additional amount.</h1>
-      <p class="lede">If we've asked you for an extra amount after your quotation — or for add-ons — pay it here through Tamara: split in 2, 3 or 4, or in full. Your booking reference is on your confirmation email.</p>
+      <p class="eyebrow" id="pgEyebrow">Additional payment</p>
+      <h1 style="margin-bottom:14px" id="pgTitle">Settle an additional amount.</h1>
+      <p class="lede" id="pgLede">If we've asked you for an extra amount after your quotation — or for add-ons — pay it here through Tamara: split in 2, 3 or 4, or in full. Your booking reference is on your confirmation email.</p>
     </div>
 
     <main class="form-card" id="card">
@@ -76,7 +76,7 @@
 
           <div class="field" id="lockedFields" hidden>
             <label class="q">Your payment</label>
-            <p class="hint">Prepared by Nuwah Interiors for you — the amount is fixed.</p>
+            <p class="hint" id="lkHint">Prepared for you by Nuwah Interiors.</p>
             <div class="sum" style="margin-bottom:0">
               <div class="sr"><span>For</span><b id="lkFor">—</b></div>
               <div class="sr" id="lkRefRow"><span>Booking reference</span><b id="lkRef">—</b></div>
@@ -163,6 +163,11 @@
       if (d.status === "paid") return closeWith("Already paid. Thank you.", "This payment (" + (d.paymentRef || d.code) + ") has already been received. Nothing more to do.");
       if (d.status !== "open" && d.status !== "pending") return closeWith("This link is no longer active.", "Please contact us and we'll send you a new one.");
       locked = { code: d.code, amount: d.amount };
+      /* Neutral, warm wording — a link may be a welcome price, a loyal-client discount or a balance; the sheet's "For" says which. */
+      document.title = "Your payment | Nuwah Interiors";
+      document.getElementById("pgEyebrow").textContent = "Your payment";
+      document.getElementById("pgTitle").textContent = "Your payment to Nuwah Interiors.";
+      document.getElementById("pgLede").textContent = (d.firstName ? d.firstName + ", we've" : "We've") + " prepared this payment for you. Pay it in one go, or split it in 2, 3 or 4 with Tamara — no interest, no late fees.";
       document.getElementById("freeFields").hidden = true;
       document.getElementById("lockedFields").hidden = false;
       document.getElementById("lkFor").textContent = d.for || "Nuwah Interiors";
