@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612051514" />
+<link rel="stylesheet" href="/styles.min.css?v=202612051523" />
 <link rel="canonical" href="https://nuwahinteriors.ae/book/pay/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
-<script src="/site.min.js?v=202612051514" defer></script>
+<script src="/site.min.js?v=202612051523" defer></script>
 </head>
 <body>
 
@@ -84,10 +84,18 @@
             </div>
           </div>
 
+          <div class="field" id="viaField" hidden>
+            <label class="q">How would you like to pay?</label>
+            <div class="tier-pick pay-pick" role="radiogroup" aria-label="Payment method" id="vias">
+              <label class="choice selected"><input type="radio" name="via" value="tamara" checked /><span class="tn">Tamara</span><span class="tp" style="font-size:22px">Split in 2, 3 or 4</span><span class="tg">Or pay in full. No interest, no late fees.</span></label>
+              <label class="choice"><input type="radio" name="via" value="card" /><span class="tn">Card</span><span class="tp" style="font-size:22px">Visa · Mastercard</span><span class="tg">Apple Pay and Google Pay on supported devices.</span></label>
+            </div>
+          </div>
+
           <div class="sum" id="sum" hidden>
-            <div class="sr due"><span>Through Tamara today</span><b id="sumAmt">—</b></div>
+            <div class="sr due"><span id="sumDueLbl">Through Tamara today</span><b id="sumAmt">—</b></div>
             <div class="widget" id="widget"></div>
-            <p class="fine">You'll complete the payment on Tamara's secure checkout and choose your plan there — split in 2, 3 or 4, or pay in full. No interest, no late fees.</p>
+            <p class="fine" id="sumFine">You'll complete the payment on Tamara's secure checkout and choose your plan there — split in 2, 3 or 4, or pay in full. No interest, no late fees.</p>
           </div>
 
           <div class="field">
@@ -108,15 +116,15 @@
           </div>
 
           <button type="submit" class="btn submit" id="submitBtn">Continue to Tamara</button>
-          <p class="secure">You'll be taken to Tamara's secure checkout. Nuwah never sees your card details.</p>
+          <p class="secure" id="secureNote">You'll be taken to Tamara's secure checkout. Nuwah never sees your card details.</p>
           <p class="error" id="error">Please complete the required fields before continuing.</p>
         </form>
       </div>
 
       <div class="done" id="done" aria-live="polite">
         <div class="spin"></div>
-        <h2 style="font-size:30px;margin-bottom:8px">Preparing your Tamara checkout…</h2>
-        <p class="lede" style="margin:0 auto">One moment — you'll be redirected to Tamara to complete the payment.</p>
+        <h2 style="font-size:30px;margin-bottom:8px" id="doneTitle">Preparing your Tamara checkout…</h2>
+        <p class="lede" style="margin:0 auto" id="doneText">One moment — you'll be redirected to Tamara to complete the payment.</p>
       </div>
     </main>
   </div>
@@ -200,12 +208,40 @@
     if (window.TamaraWidgetV2 && typeof TamaraWidgetV2.refresh === "function") { try { TamaraWidgetV2.refresh(); } catch (_) {} }
   }
 
+  /* Payment method: Tamara (default) or card via Stripe — the card tile appears only once Stripe is configured on the server. */
+  let cardEnabled = false;
+  function via() { const el = form.querySelector('input[name="via"]:checked'); return cardEnabled && el && el.value === "card" ? "card" : "tamara"; }
+  function applyVia() {
+    const card = via() === "card";
+    submitBtn.textContent = card ? "Pay by card" : "Continue to Tamara";
+    document.getElementById("secureNote").textContent = card
+      ? "You'll be taken to Stripe's secure checkout — Visa, Mastercard, Apple Pay or Google Pay. Nuwah never sees your card details."
+      : "You'll be taken to Tamara's secure checkout. Nuwah never sees your card details.";
+    document.getElementById("sumDueLbl").textContent = card ? "Due today" : "Through Tamara today";
+    document.getElementById("sumFine").textContent = card
+      ? "You'll complete the payment on Stripe's secure checkout. Apple Pay and Google Pay appear automatically on phones and browsers that support them."
+      : "You'll complete the payment on Tamara's secure checkout and choose your plan there — split in 2, 3 or 4, or pay in full. No interest, no late fees.";
+    document.getElementById("doneTitle").textContent = card ? "Preparing your card checkout…" : "Preparing your Tamara checkout…";
+    document.getElementById("doneText").textContent = card ? "One moment — you'll be redirected to Stripe to complete the payment." : "One moment — you'll be redirected to Tamara to complete the payment.";
+    document.getElementById("widget").style.display = card ? "none" : "";
+  }
+  document.querySelectorAll('#vias .choice input').forEach((input) => {
+    input.addEventListener("change", () => {
+      document.querySelectorAll("#vias .choice").forEach((c) => c.classList.toggle("selected", c.contains(input)));
+      applyVia(); errorEl.classList.remove("show");
+    });
+  });
+  fetch(ENDPOINT + "?action=config", { redirect: "follow" }).then((r) => r.json()).then((c) => {
+    if (c && c.card) { cardEnabled = true; document.getElementById("viaField").hidden = false; }
+  }).catch(() => {});
+
   let widgetTimer;
   function update() {
     const a = amountValue();
     currentAmount = a;
     if (a >= 1) { document.getElementById("sumAmt").textContent = fmt(a); sum.hidden = false; loadWidget(); clearTimeout(widgetTimer); widgetTimer = setTimeout(() => renderWidget(a), 400); }
     else sum.hidden = true;
+    applyVia();
     errorEl.classList.remove("show");
   }
   form.amount.addEventListener("input", update);
@@ -229,7 +265,7 @@
   })();
   window.addEventListener("pageshow", (e) => {
     if (closed || document.getElementById("state-loading").classList.contains("show")) return;
-    if (e.persisted || card.classList.contains("sent")) { card.classList.remove("sent"); done.classList.remove("show"); submitBtn.disabled = false; submitBtn.textContent = "Continue to Tamara"; }
+    if (e.persisted || card.classList.contains("sent")) { card.classList.remove("sent"); done.classList.remove("show"); submitBtn.disabled = false; applyVia(); }
   });
 
   function normalisePhone(raw) {
@@ -241,7 +277,7 @@
   }
   function fail(msg) {
     card.classList.remove("sent"); done.classList.remove("show");
-    submitBtn.disabled = false; submitBtn.textContent = "Continue to Tamara";
+    submitBtn.disabled = false; applyVia();
     errorEl.textContent = msg; errorEl.classList.add("show");
   }
 
@@ -261,7 +297,7 @@
     submitBtn.disabled = true; submitBtn.textContent = "Preparing your Tamara checkout…";
     card.classList.add("sent"); done.classList.add("show");
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ action: "topup", code: locked ? locked.code : "", amount, ref, note, firstName, lastName, phone, email, page: location.href, ua: navigator.userAgent }), redirect: "follow" });
+      const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ action: "topup", via: via(), code: locked ? locked.code : "", amount, ref, note, firstName, lastName, phone, email, page: location.href, ua: navigator.userAgent }), redirect: "follow" });
       const data = await res.json();
       if (!data || !data.ok || !data.checkout_url) throw new Error((data && data.error) || "Could not start the Tamara checkout.");
       try { sessionStorage.setItem("nuwahBooking", JSON.stringify({ ref: data.ref, mode: "topup", linked: data.linked || ref, amount: data.amount || amount, code: locked ? locked.code : "" })); } catch (_) {}

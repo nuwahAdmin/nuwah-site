@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612051514" />
+<link rel="stylesheet" href="/styles.min.css?v=202612051523" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
-<script src="/site.min.js?v=202612051514" defer></script>
+<script src="/site.min.js?v=202612051523" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
       <div class="done show" id="state-loading">
         <div class="spin"></div>
         <h1 style="font-size:34px;margin-bottom:8px">Confirming your payment…</h1>
-        <p class="lede" style="margin:0 auto">We're checking with Tamara. This usually takes a few seconds.</p>
+        <p class="lede" style="margin:0 auto" id="loadingText">We're confirming your payment. This usually takes a few seconds.</p>
       </div>
 
       <div class="done" id="state-paid">
@@ -62,7 +62,7 @@
       <div class="done" id="state-pending">
         <div class="spin" style="animation:none;border-color:var(--sand-deep)"></div>
         <h1 style="font-size:34px;margin-bottom:8px">Almost there.</h1>
-        <p class="lede" style="margin:0 auto 16px">Tamara is still finalising your payment. We'll email you the moment it's confirmed — usually within a few minutes.</p>
+        <p class="lede" style="margin:0 auto 16px">Your payment is still being finalised. We'll email you the moment it's confirmed — usually within a few minutes.</p>
         <p style="font-size:14px;color:var(--ink-soft)">Booking reference <b id="qRef">—</b>. Questions? <a href="tel:+971585511964" style="color:var(--olive);font-weight:600">+971 58 551 1964</a></p>
       </div>
 
@@ -113,13 +113,13 @@
       if (!d || !d.ok) throw new Error((d && d.error) || "Could not confirm the booking.");
       if ((d.status === "paid" || d.status === "confirmed") && d.mode === "topup") {
         document.getElementById("pTitle").textContent = "Payment received. Thank you.";
-        document.getElementById("pLede").textContent = "Your additional payment is confirmed. A receipt is on its way to your email.";
+        document.getElementById("pLede").textContent = "Your payment is confirmed. A receipt is on its way to your email.";
         document.getElementById("pRefLbl").textContent = "Payment reference";
         document.getElementById("pRef").textContent = d.ref;
         document.getElementById("pPkgLbl").textContent = "For";
         document.getElementById("pPkg").textContent = (d.linked ? "Booking " + d.linked : "Nuwah Interiors") + (d.note ? " · " + d.note : "");
         document.getElementById("rowPrice").style.display = "none"; document.getElementById("rowBal").style.display = "none";
-        document.getElementById("pDepLbl").textContent = "Paid via Tamara";
+        document.getElementById("pDepLbl").textContent = d.via === "card" ? "Paid by card" : "Paid via Tamara";
         document.getElementById("pDep").textContent = fmt(d.amount);
         document.getElementById("pNext").innerHTML = "<strong style=\"color:var(--ink)\">All done.</strong> We've logged this against your project" + (d.linked ? " (" + d.linked + ")" : "") + ". If anything looks wrong, reply to the receipt email or call +971 58 551 1964.";
         show("state-paid");
@@ -136,12 +136,12 @@
         const full = d.mode === "full";
         document.getElementById("pTitle").textContent = full ? "Package confirmed. Thank you." : "Deposit received. Thank you.";
         document.getElementById("pLede").textContent = full
-          ? "Tamara has approved your payment plan and your package is booked. A confirmation is on its way to your email."
+          ? (d.via === "card" ? "Your card payment went through and your package is booked. A confirmation is on its way to your email." : "Tamara has approved your payment plan and your package is booked. A confirmation is on its way to your email.")
           : "Your package is reserved. A confirmation is on its way to your email.";
         document.getElementById("pRef").textContent = d.ref;
         document.getElementById("pPkg").textContent = d.unit + " · " + d.tier;
         document.getElementById("pPrice").textContent = fmt(d.price);
-        document.getElementById("pDepLbl").textContent = full ? "Through Tamara" : "Deposit paid";
+        document.getElementById("pDepLbl").textContent = d.via === "card" ? (full ? "Paid by card" : "Deposit paid by card") : (full ? "Through Tamara" : "Deposit paid");
         document.getElementById("pDep").textContent = fmt(d.amount);
         document.getElementById("pBal").textContent = full ? "Nothing more to pay" : fmt(d.price - d.amount);
         show("state-paid");
