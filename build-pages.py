@@ -21,7 +21,7 @@ FOOTER = """<footer class="footer">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
     <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
     <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971585511964">+971 58 551 1964</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
-    <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
+    <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
 </footer>"""
 
@@ -383,7 +383,7 @@ def legal(path, title, desc, h1, body):
 </section>""" % (h1, UPDATED, body))
 
 legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors collects, uses and protects the personal details you share through our website, enquiry form, bookings and payments.", "Privacy policy", """
-    <p>This policy explains what personal data Nuwah Interiors collects through nuwahinteriors.ae, why, and what you can ask us to do with it. Nuwah Interiors is the trading name of Nuwah Technical Services L.L.C, Dubai, United Arab Emirates ("Nuwah", "we").</p>
+    <p>This policy explains what personal data Nuwah Interiors collects through nuwahinteriors.ae, why, and what you can ask us to do with it. Nuwah Interiors is the trading name of Nuwah Technical Services L.L.C, Business Bay, Dubai, United Arab Emirates ("Nuwah", "we").</p>
     <h2>What we collect</h2>
     <ul>
       <li><strong>Enquiries.</strong> Your name, contact number, email if you give it, unit type, location and anything you write in the message.</li>
@@ -411,7 +411,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <p>If this policy changes, the new version is published on this page with a new date.</p>""")
 
 legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahinteriors.ae and for booking a Nuwah Interiors furniture package online: prices, payment, final quotation and cancellations.", "Terms and conditions", """
-    <p>These terms apply to the website nuwahinteriors.ae and to furniture packages booked through it. The website is operated by Nuwah Technical Services L.L.C, trading as Nuwah Interiors, Dubai, United Arab Emirates. Fit-out and bespoke projects are governed by the quotation or contract signed for that project.</p>
+    <p>These terms apply to the website nuwahinteriors.ae and to furniture packages booked through it. The website is operated by Nuwah Technical Services L.L.C, trading as Nuwah Interiors, Business Bay, Dubai, United Arab Emirates. Fit-out and bespoke projects are governed by the quotation or contract signed for that project.</p>
     <h2>Prices and packages</h2>
     <p>Prices are in UAE dirhams and exclude VAT. Package prices on the website are indicative and secure your production slot; the final figure is confirmed in your quotation after the site visit. Appliances, household items and any fit-out works are quoted separately. Photos show completed Nuwah projects; the items for your unit are confirmed in your quotation.</p>
     <h2>Booking and payment</h2>
