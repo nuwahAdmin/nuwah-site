@@ -2,6 +2,7 @@
    Elements are only hidden once this script runs, so if JS fails the page shows normally. */
 (function () {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) return;   // phones: no animations
   if (!('IntersectionObserver' in window)) return;
 
   // What animates, and from which direction.
@@ -16,7 +17,7 @@
     { sel: '.split > div:not(.img)',                                dir: 'right', stagger: 0, delay: 120 },
     { sel: '.gallery figure, .home-gallery > a',                    dir: 'up',    stagger: 70, wrap: 6 },
     { sel: '.strip span',                                           dir: 'up',    stagger: 30 },
-    { sel: '.form-card, .tier-tabs, .profile, .hint',               dir: 'up',    stagger: 0, skipIn: '.form-card .hint' },
+    { sel: '.form-card, .tier-tabs, .profile, .ptable, .hint',               dir: 'up',    stagger: 0, skipIn: '.form-card .hint' },
     { sel: '.section .btn',                                         dir: 'up',    stagger: 0, delay: 150, skipIn: '.tier, .card' }
   ];
 
@@ -26,6 +27,7 @@
     var perParent = new Map();   // stagger counts restart for each container (e.g. each package tab)
     els.forEach(function (el) {
       if (seen.has(el)) return;
+      if (el.closest && el.closest('.still')) return;   // reading pages (privacy, terms, refunds): text shows at once
       if (g.skipIn && el.closest && el.closest(g.skipIn)) return;   // already animates with its parent card
       seen.add(el);
       var dir = g.dir;

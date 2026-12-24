@@ -372,7 +372,7 @@ page("/areas/", "Areas We Cover in Dubai | Nuwah Interiors",
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
 def legal(path, title, desc, h1, body):
-    page(path, title, desc, """<section class="section">
+    page(path, title, desc, """<section class="section still">
   <div class="wrap prose">
     <p class="eyebrow">Legal</p>
     <h1 style="margin-bottom:14px">%s</h1>
