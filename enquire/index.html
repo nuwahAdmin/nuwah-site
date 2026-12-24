@@ -57,6 +57,7 @@
       <p class="eyebrow">Enquiry</p>
       <h1 style="margin-bottom:14px">Let's furnish your space.</h1>
       <p class="lede">Tell us about the unit and how to reach you. We'll come back with scope, a tier recommendation and a site visit.</p>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="https://wa.me/971505330132?text=Hi%20Nuwah%2C%20I%27d%20like%20to%20furnish%20my%20unit." target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','whatsapp_click',{placement:'enquire_top'})">Prefer WhatsApp? Message us</a></p>
     </div>
 
     <main class="form-card" id="card">
@@ -138,6 +139,18 @@
   const errorEl = document.getElementById("error");
   const submitBtn = document.getElementById("submitBtn");
 
+  // --- Funnel tracking (GA4): shows where visitors drop out of the form ---
+  const track = (name, params) => { try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {} };
+  const stepSent = {};
+  const step = (key) => { if (!stepSent[key]) { stepSent[key] = 1; track("enquiry_step_" + key); } };
+  form.addEventListener("change", (e) => {
+    const n = e.target && e.target.name;
+    if (n === "unitType") step("unit");
+    else if (n === "location") step("location");
+    else if (n === "name" && e.target.value.trim()) step("name");
+    else if (n === "contactNumber" && e.target.value.trim()) step("phone");
+  });
+
   document.querySelectorAll(".choice input").forEach((input) => {
     input.addEventListener("change", () => {
       document.querySelectorAll(".choice").forEach((c) => c.classList.remove("selected"));
@@ -159,9 +172,18 @@
     const email = form.email.value.trim();
     const message = form.message.value.trim();
 
-    if (!unitType || !location || !name || !contactNumber) {
-      errorEl.textContent = "Please complete the required fields before sending.";
+    track("enquiry_submit_click");
+
+    const missing = [];
+    if (!unitType) missing.push(["unit type", form.querySelector(".choices")]);
+    if (!location) missing.push(["property location", form.location]);
+    if (!name) missing.push(["your name", form.name]);
+    if (!contactNumber) missing.push(["contact number", form.contactNumber]);
+    if (missing.length) {
+      errorEl.textContent = "Please add: " + missing.map((m) => m[0]).join(", ") + ".";
       errorEl.classList.add("show");
+      track("enquiry_validation_error", { missing_fields: missing.map((m) => m[0]).join(",") });
+      try { missing[0][1].scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e2) {}
       return;
     }
 
@@ -185,8 +207,9 @@
     } catch (err) {
       submitBtn.disabled = false;
       submitBtn.textContent = "Send enquiry";
-      errorEl.textContent = "Something went wrong. Please try again.";
+      errorEl.innerHTML = 'Something went wrong. Please try again, or <a href="https://wa.me/971505330132?text=Hi%20Nuwah%2C%20I%27d%20like%20to%20furnish%20my%20unit." target="_blank" rel="noopener">message us on WhatsApp</a>.';
       errorEl.classList.add("show");
+      track("enquiry_send_failed", { error_message: String((err && err.message) || err).slice(0, 90) });
     }
   });
 </script>
