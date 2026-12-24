@@ -400,7 +400,8 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     </ul>
     <p>We do not sell your data.</p>
     <h2>Photos and videos of our work</h2>
-    <p>We take photos and videos of the units we furnish or fit out, and may show them on our website, on social media and in our advertising. We do not publish your name or unit number with them.</p>
+    <p>We take photos and videos of the units we furnish or fit out, and may use the property as a background for our marketing photos and videos. They may appear on our website, on social media and in our advertising.</p>
+    <p>Only interior photos and videos are used. Our promotional content does not include exterior views of your property, and we do not say where the property shown is, who owns it or its unit number.</p>
     <p>If you would rather we did not show your unit, tell us at any time, before or after handover, by emailing <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a>. We will not use the photos and videos, and will take down any already on our website or social media and stop using them in our ads.</p>
     <h2>Who we share it with</h2>
     <p>Only the providers we need to run the service: Google (email, storage and analytics), Tamara and Stripe (payments), WhatsApp when you choose to message us there, and our own site and delivery teams. Some of these providers process data outside the UAE. We may also disclose data where UAE law requires it.</p>
@@ -432,7 +433,7 @@ legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahi
     <h2>Cancellations and refunds</h2>
     <p>See our <a href="/refunds/">refund and cancellation policy</a>.</p>
     <h2>Photos of your unit</h2>
-    <p>We may show photos and videos of finished units in our portfolio, social media and advertising, without your name or unit number, unless you ask us not to. See our <a href="/privacy/">privacy policy</a>.</p>
+    <p>We may use interior photos and videos of your unit, and the unit as a background, in our portfolio, social media and advertising, unless you ask us not to. We do not include exterior views of your property or say where it is, who owns it or its unit number. See our <a href="/privacy/">privacy policy</a>.</p>
     <h2>Website content</h2>
     <p>The text, photos and designs on this website belong to Nuwah and may not be copied or reused without our written permission. We keep the website accurate and up to date, but it is provided as general information and does not replace your quotation.</p>
     <h2>Governing law</h2>
