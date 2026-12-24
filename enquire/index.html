@@ -33,6 +33,16 @@
 <meta name="twitter:description" content="Tell us your unit type and location and Nuwah Interiors will come back with a furniture package recommendation, scope and a site visit anywhere in Dubai." />
 <meta name="twitter:image" content="https://nuwahinteriors.ae/assets/web/og-image.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://nuwahinteriors.ae/#business","name":"Nuwah Interiors","legalName":"Nuwah Technical Services L.L.C","url":"https://nuwahinteriors.ae/","logo":"https://nuwahinteriors.ae/assets/web/logo-512.png","image":"https://nuwahinteriors.ae/assets/web/og-image.jpg","description":"Turnkey interior design, fit-out and furniture packages for homes and holiday rentals in Dubai. 400+ units furnished, 10-day turnaround, built in our own Ajman joinery.","telephone":"+971585511964","email":"info@nuwahinteriors.ae","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":[{"@type":"City","name":"Dubai"},{"@type":"City","name":"Abu Dhabi"},{"@type":"City","name":"Ajman"}],"founder":{"@type":"Person","name":"Halla Alfahmawi","jobTitle":"Founder & CEO"},"priceRange":"AED 12,000 - 148,000","sameAs":["https://www.instagram.com/nuwah.interiors/"],"knowsAbout":["Interior design","Fit-out","Furniture packages","Holiday home furnishing","Joinery"]}</script>
+<style>
+.progress{position:sticky;top:var(--navh,64px);z-index:20;background:var(--white);margin:0 0 26px;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12.5px;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:8px}
+.progress-row strong{color:var(--olive-deep);font-weight:600}
+.progress-track{height:6px;background:var(--sand);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:17%;background:var(--olive);border-radius:99px;transition:width .35s ease}
+.form-card.sent .progress{display:none}
+.choices.start{grid-template-columns:1fr}
+@media (min-width:560px){.choices.start{grid-template-columns:repeat(3,1fr)}}
+</style>
 <!-- seo:end --><script src="/site.min.js?v=202612060823" defer></script>
 </head>
 <body>
@@ -62,7 +72,21 @@
 
     <main class="form-card" id="card">
       <div class="form-body">
+        <div class="progress" id="progress" aria-live="polite">
+          <div class="progress-row"><strong id="progressLabel">You've started</strong><span id="progressCount">5 quick answers to go</span></div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
         <form id="enquiry" novalidate>
+          <div class="field">
+            <label class="q">Do you have a property to furnish?</label>
+            <p class="hint">One tap to begin.</p>
+            <div class="choices start" role="radiogroup" aria-label="Property status">
+              <label class="choice"><input type="radio" name="timeline" value="Yes, it's ready now" /><span>Yes, it's ready now</span></label>
+              <label class="choice"><input type="radio" name="timeline" value="Yes, handover is coming up" /><span>Yes, handover is coming up</span></label>
+              <label class="choice"><input type="radio" name="timeline" value="Not yet, planning ahead" /><span>Not yet, planning ahead</span></label>
+            </div>
+          </div>
+
           <div class="field">
             <label class="q">What type of unit are you looking to furnish?</label>
             <p class="hint">Pick the option that fits best.</p>
@@ -145,15 +169,34 @@
   const step = (key) => { if (!stepSent[key]) { stepSent[key] = 1; track("enquiry_step_" + key); } };
   form.addEventListener("change", (e) => {
     const n = e.target && e.target.name;
-    if (n === "unitType") step("unit");
+    if (n === "timeline") step("start");
+    else if (n === "unitType") step("unit");
     else if (n === "location") step("location");
     else if (n === "name" && e.target.value.trim()) step("name");
     else if (n === "contactNumber" && e.target.value.trim()) step("phone");
   });
 
+  // --- Progress bar: starts with one step already done, fills as answers come in ---
+  const navEl = document.querySelector("header.nav");
+  const setNavH = () => document.documentElement.style.setProperty("--navh", (navEl ? navEl.offsetHeight : 64) + "px");
+  setNavH(); window.addEventListener("resize", setNavH);
+  const pFill = document.getElementById("progressFill"), pBar = document.getElementById("progressBar");
+  const pLabel = document.getElementById("progressLabel"), pCount = document.getElementById("progressCount");
+  const updateProgress = () => {
+    const answered = [form.timeline.value, form.unitType.value, form.location.value, form.name.value.trim(), form.contactNumber.value.trim()].filter(Boolean).length;
+    const required = [form.unitType.value, form.location.value, form.name.value.trim(), form.contactNumber.value.trim()].filter(Boolean).length;
+    const done = 1 + answered, left = 5 - answered;
+    pFill.style.width = Math.round((done / 6) * 100) + "%";
+    pBar.setAttribute("aria-valuenow", done);
+    if (required === 4) { pLabel.textContent = "Ready to send"; pCount.textContent = "Tap Send enquiry"; }
+    else { pLabel.textContent = answered ? "Nice, keep going" : "You've started"; pCount.textContent = left === 1 ? "1 quick answer to go" : left + " quick answers to go"; }
+  };
+  form.addEventListener("input", updateProgress);
+  form.addEventListener("change", updateProgress);
+
   document.querySelectorAll(".choice input").forEach((input) => {
     input.addEventListener("change", () => {
-      document.querySelectorAll(".choice").forEach((c) => c.classList.remove("selected"));
+      input.closest(".choices").querySelectorAll(".choice").forEach((c) => c.classList.remove("selected"));
       if (input.checked) input.closest(".choice").classList.add("selected");
       errorEl.classList.remove("show");
     });
@@ -170,7 +213,8 @@
     const name = form.name.value.trim();
     const contactNumber = form.contactNumber.value.trim();
     const email = form.email.value.trim();
-    const message = form.message.value.trim();
+    const timeline = form.timeline.value;
+    const message = [timeline ? "Property status: " + timeline : "", form.message.value.trim()].filter(Boolean).join("\n");
 
     track("enquiry_submit_click");
 
@@ -203,7 +247,7 @@
       await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: payload });
       card.classList.add("sent");
       done.classList.add("show");
-      if (window.gtag) gtag("event", "generate_lead", { unit_type: unitType, location: location });
+      if (window.gtag) gtag("event", "generate_lead", { unit_type: unitType, location: location, property_status: timeline || "(not answered)" });
     } catch (err) {
       submitBtn.disabled = false;
       submitBtn.textContent = "Send enquiry";
