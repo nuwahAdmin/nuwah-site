@@ -182,17 +182,17 @@ page("/fit-out/", "Interior Fit-Out & Renovation in Dubai | Nuwah Interiors",
 # ───────────────────────── 4. holiday homes ─────────────────────────
 vis, ld = faq([
     ("What is in the household and DTCM add-on?", "The items a holiday-home inspection expects and a guest needs from day one, from kitchenware and a safe box to a first-aid kit and iron board. It is added to any furniture package."),
-    ("How fast can a unit be ready to list?", "Ten days from confirmation for a standard apartment. The unit is handed over furnished, styled and photographed."),
+    ("How fast can a unit be ready to list?", "From 15 days after confirmation for a standard apartment. The unit is handed over furnished, styled and photographed."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara. 4-bedroom packages are reserved with an AED 50,000 deposit."),
     ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Batch Furnishing on the enquiry form and tell us how many units."),
 ])
 page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Interiors",
-     "Furnish a Dubai holiday home in ten days: complete furniture packages from AED 16,000 with a household and DTCM add-on, styled and photographed for listing.",
+     "Furnish a Dubai holiday home from 15 days: complete furniture packages from AED 16,000 with a household and DTCM add-on, styled and photographed for listing.",
 """<section class="section">
   <div class="wrap split">
     <div>
       <p class="eyebrow">Holiday homes · Short-term rentals</p>
-      <h1 style="margin-bottom:18px">Holiday-home furnishing, ready to list in ten days.</h1>
+      <h1 style="margin-bottom:18px">Holiday-home furnishing, ready to list from 15 days.</h1>
       <p class="lede">A short-term rental earns nothing while it sits empty. We furnish, style and photograph the unit as one package, with the household items a holiday-home inspection expects.</p>
       <p class="lede">Over four years we have furnished more than 400 units for landlords and holiday-home operators across Dubai.</p>
       <div class="hero-actions"><a class="btn" href="/packages/">See the packages</a><a class="btn btn-ghost" href="/enquire/">Start an enquiry</a></div>
@@ -216,7 +216,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
 <section class="section" style="background:var(--sand)">
   <div class="wrap">
     <p class="eyebrow">Package prices</p>
-    <h2 style="margin-bottom:24px">Priced upfront, studio to four-bed.</h2>
+    <h2 style="margin-bottom:24px">Clear prices, studio to four-bed.</h2>
     """ + PRICES + """
     <p style="margin-top:24px"><a class="btn" href="/book/">Furnish now, pay later</a> &nbsp; <a class="btn btn-ghost" href="/packages/">Compare the tiers</a></p>
   </div>
@@ -249,7 +249,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
 # ───────────────────────── 5. area pages ─────────────────────────
 AREAS = [
  dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(5, 47, 67),
-      desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished in ten days by Nuwah Interiors, from AED 16,000.",
+      desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished from 15 days by Nuwah Interiors, from AED 16,000.",
       h1="Furnishing and fit-out on Palm Jumeirah.",
       p1="Palm Jumeirah is one of the strongest short-stay addresses in Dubai, and guests paying Palm rates expect the interior to match the view. We furnish apartments along the trunk and villas on the fronds as complete packages, styled and photographed at handover.",
       p2="Many Palm apartments are now well over a decade old. Where the unit needs more than furniture, the same team renovates kitchens, bathrooms, flooring and joinery before the furniture goes in.",
@@ -257,9 +257,9 @@ AREAS = [
              ("Older units", "Renovation and furnishing as one project, so a dated apartment is brought up to standard and let without a second contractor."),
              ("Holiday lets", "Household and DTCM add-on included on request, so the unit is ready for inspection and guests.")]),
  dict(slug="emaar-beachfront", name="Emaar Beachfront", photos=(9, 49, 69),
-      desc="Just received keys at Emaar Beachfront? Nuwah Interiors furnishes 1 to 4-bedroom apartments in ten days with complete packages, priced upfront in AED.",
+      desc="Just received keys at Emaar Beachfront? Nuwah Interiors furnishes 1 to 4-bedroom apartments from 15 days, with complete packages and clear prices in AED.",
       h1="Furniture packages for Emaar Beachfront.",
-      p1="Emaar Beachfront apartments are handed over unfurnished, and most owners want them earning quickly. We deliver the full set in ten days from confirmation: beds, sofas, dining, curtains, lighting, artwork and styling.",
+      p1="Emaar Beachfront apartments are handed over unfurnished, and most owners want them earning quickly. We deliver the full set from 15 days after confirmation: beds, sofas, dining, curtains, lighting, artwork and styling.",
       p2="The towers are new, so most units need furniture and fitted joinery only. TV walls, wardrobes and consoles are built in our own factory and installed with the furniture.",
       cards=[("New handovers", "Book a site visit as soon as you have keys. We measure, confirm the tier and start production."),
              ("Short-term rentals", "Furnished to holiday-home standard, with the household add-on and photos ready for your listing."),
@@ -268,12 +268,12 @@ AREAS = [
       desc="Furnishing and fit-out for Dubai Hills Estate apartments and villas. Complete furniture packages, bespoke joinery and renovation by Nuwah Interiors.",
       h1="Furnishing and fit-out in Dubai Hills Estate.",
       p1="Dubai Hills Estate is a family community of park-side apartments, townhouses and villas, with many owners living in the home themselves or letting long-term. We have furnished units here including at Park Point.",
-      p2="For apartments, a package covers every room at a price set upfront. For villas and townhouses we usually combine furniture with fitted joinery and selected fit-out works, quoted after a site visit.",
-      cards=[("Apartments", "Studio to 3-bedroom packages in three tiers, delivered in ten days from confirmation."),
+      p2="For apartments, a package covers every room at a clear package price. For villas and townhouses we usually combine furniture with fitted joinery and selected fit-out works, quoted after a site visit.",
+      cards=[("Apartments", "Studio to 3-bedroom packages in three tiers, delivered from 15 days after confirmation."),
              ("Villas and townhouses", "Wardrobes, TV walls, kitchens and loose furniture designed for the house and built in our own joinery."),
              ("Long-term lets", "Durable, neutral schemes in the Standard tier that photograph well and hold up between tenants.")]),
  dict(slug="downtown-dubai", name="Downtown Dubai", photos=(13, 55, 74),
-      desc="Furniture packages and interior fit-out for Downtown Dubai apartments. Nuwah Interiors has furnished units at Grande and Address Dubai Mall. Ready in ten days.",
+      desc="Furniture packages and interior fit-out for Downtown Dubai apartments. Nuwah Interiors has furnished units at Grande and Address Dubai Mall. Ready from 15 days.",
       h1="Furniture packages for Downtown Dubai.",
       p1="Downtown apartments compete on finish. Whether the unit is for short stays near Burj Khalifa and Dubai Mall or for your own use, the interior has to look the part in photos and in person.",
       p2="We have furnished apartments in Downtown including at Grande and Address Dubai Mall. Most owners here choose the Premium or Lux tier, with a feature wall and upgraded lighting.",
@@ -281,17 +281,17 @@ AREAS = [
              ("Short stays", "Styled and photographed at handover, with the household and DTCM add-on available."),
              ("Refresh and renovate", "Painting, flooring, joinery and bathroom updates for units that need more than new furniture.")]),
  dict(slug="business-bay", name="Business Bay", photos=(16, 57, 76),
-      desc="Furnish a Business Bay studio or apartment in ten days, or fit out an office. Furniture packages from AED 16,000 and commercial fit-out by Nuwah Interiors.",
+      desc="Furnish a Business Bay studio or apartment from 15 days, or fit out an office. Furniture packages from AED 16,000 and commercial fit-out by Nuwah Interiors.",
       h1="Furnishing and fit-out in Business Bay.",
-      p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed in ten days from confirmation, at a price set upfront.",
+      p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed from 15 days after confirmation, at a clear package price.",
       p2="We have furnished units here including at Merano Tower, and we also fit out offices: reception areas, meeting rooms, ceilings and joinery.",
       cards=[("Studios and 1-beds", "Standard packages from AED 16,000 for a studio and AED 22,000 for a one-bedroom."),
              ("Batch furnishing", "Several units in one building furnished together for operators and landlords."),
              ("Office fit-out", "Partitions, ceilings, reception and meeting-room joinery, built to drawing.")]),
  dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(18, 59, 78),
-      desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let in ten days by Nuwah Interiors, with Tamara instalments.",
+      desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let from 15 days by Nuwah Interiors, with Tamara instalments.",
       h1="Furniture packages for JVC.",
-      p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages are priced upfront and delivered in ten days.",
+      p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages have clear prices and are delivered from 15 days after confirmation.",
       p2="We have furnished units in JVC including at Belgravia Heights. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 with Tamara.",
       cards=[("Investor units", "The Standard tier covers every room with a complete, durable set at the lowest price."),
              ("Upgrades", "Move up to Premium for a feature wall and higher furniture grade when the building supports a higher rent."),
@@ -334,7 +334,7 @@ for a in AREAS:
 <section class="section" style="background:var(--sand)">
   <div class="wrap">
     <p class="eyebrow">Package prices</p>
-    <h2 style="margin-bottom:24px">Priced upfront in AED.</h2>
+    <h2 style="margin-bottom:24px">Clear prices in AED.</h2>
     """ + PRICES + """
     <p style="margin-top:24px"><a class="btn" href="/book/">Furnish now, pay later</a> &nbsp; <a class="btn btn-ghost" href="/fit-out/">Need fit-out too?</a></p>
   </div>
@@ -427,7 +427,7 @@ legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahi
     <h2>Final price</h2>
     <p>If the quotation after the site visit is lower than the amount you booked at, we capture less from Tamara or refund the difference to your card. If it is higher, the difference is settled before handover through our <a href="/book/pay/">payment page</a> or by invoice.</p>
     <h2>Delivery</h2>
-    <p>Our standard turnaround is ten days from confirmation for a standard apartment. Delivery dates depend on access to the unit and the building's move-in and delivery rules.</p>
+    <p>Our turnaround starts from 15 days after confirmation for a standard apartment. Your delivery date is agreed once the scope is confirmed. Delivery dates depend on access to the unit and the building's move-in and delivery rules.</p>
     <h2>Warranty</h2>
     <p>Every furniture package comes with a one-year warranty. It covers everything we supply: furniture, joinery, installation and appliances.</p>
     <h2>Cancellations and refunds</h2>

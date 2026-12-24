@@ -10,6 +10,7 @@
   --olive-deep: #3B4530;
   --olive-tint: #E4E6DA;
   --brass: #A88A5A;
+  --brass-deep: #755D35;   /* small gold text on light backgrounds: readable contrast */
   --white: #FBF8F2;
   --max: 1180px;
   --gutter: clamp(20px, 5vw, 56px);
@@ -47,7 +48,7 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.24em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--brass);
+  color: var(--brass-deep);
   margin: 0 0 18px;
 }
 
@@ -237,7 +238,7 @@ p { margin: 0 0 1em; }
 .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .tier { background: var(--white); border: 1px solid var(--line); padding: 34px 30px; border-radius: 2px; position: relative; }
 .tier.feat { border-color: var(--olive); box-shadow: 0 24px 50px -30px rgba(78,90,62,.55); }
-.tier .name { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--brass); }
+.tier .name { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--brass-deep); }
 .tier .price { font-family: "Cormorant Garamond", serif; font-size: 48px; font-weight: 500; line-height: 1.1; margin: 14px 0 2px; }
 .tier .price small { font-family: "Manrope", sans-serif; font-size: 13px; color: var(--ink-soft); font-weight: 500; margin-left: 4px; }
 .tier .grade { font-size: 13px; color: var(--ink-soft); margin-bottom: 20px; }
@@ -293,11 +294,11 @@ input:autofill, select:autofill, textarea:autofill { color: var(--ink); backgrou
 .book-card { max-width: 760px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1040px; margin: 0 auto 40px; }
 .step { background: var(--white); border: 1px solid var(--line); padding: 18px 18px 16px; border-radius: 2px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
-.step i { display: block; font-style: normal; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin-bottom: 8px; }
+.step i { display: block; font-style: normal; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass-deep); font-weight: 600; margin-bottom: 8px; }
 .step b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.15; color: var(--ink); margin-bottom: 6px; }
 .tier-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .tier-pick .choice { flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; padding: 16px; gap: 2px; }
-.tier-pick .tn { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+.tier-pick .tn { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass-deep); font-weight: 600; }
 .tier-pick .tp { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.15; }
 .tier-pick .tp small { font-family: "Manrope", sans-serif; font-size: 12px; font-weight: 500; color: var(--ink-soft); margin-left: 3px; }
 .tier-pick .tg { font-size: 12.5px; font-weight: 400; color: var(--ink-soft); line-height: 1.4; }
@@ -394,3 +395,6 @@ input:autofill, select:autofill, textarea:autofill { color: var(--ink); backgrou
   .pkg:hover, .pkg.rv.in:hover, .pkg:hover img, .gallery figure:hover img, .btn:active, .wa-float:active { transform: none; }
   .spin { display: none; }
 }
+
+/* Small labels above the boxes on Book */
+.fl { display: block; margin: 0 0 6px; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
