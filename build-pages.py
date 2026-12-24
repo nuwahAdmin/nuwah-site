@@ -107,7 +107,7 @@ PRICES = """<div style="overflow-x:auto"><table class="ptable">
         <tr><td>4 bedroom</td><td>AED 60,000</td><td>AED 93,000</td><td>AED 148,000</td></tr>
       </tbody>
     </table></div>
-    <p class="hint" style="margin-top:14px">Prices exclude VAT and are confirmed in your quotation after the site visit. Appliances, household items and fit-out works are quoted separately.</p>"""
+    <p class="hint" style="margin-top:14px">Prices include 5% VAT and are confirmed in your quotation after the site visit. Appliances, household items and fit-out works are quoted separately.</p>"""
 
 def photo(n, alt):
     return '<figure><img src="/assets/web/work-%02d-800.webp" alt="%s" loading="lazy" /></figure>' % (n, alt)
@@ -283,7 +283,7 @@ AREAS = [
  dict(slug="business-bay", name="Business Bay", photos=(16, 57, 76),
       desc="Furnish a Business Bay studio or apartment in ten days, or fit out an office. Furniture packages from AED 12,000 and commercial fit-out by Nuwah Interiors.",
       h1="Furnishing and fit-out in Business Bay.",
-      p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed in ten days from confirmation, at a price fixed upfront.",
+      p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed in ten days from confirmation, at a price set upfront.",
       p2="We have furnished units here including at Merano Tower, and we also fit out offices: reception areas, meeting rooms, ceilings and joinery.",
       cards=[("Studios and 1-beds", "Standard packages from AED 12,000 for a studio and AED 27,000 for a one-bedroom."),
              ("Batch furnishing", "Several units in one building furnished together for operators and landlords."),
@@ -413,7 +413,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
 legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahinteriors.ae and for booking a Nuwah Interiors furniture package online: prices, payment, final quotation and cancellations.", "Terms and conditions", """
     <p>These terms apply to the website nuwahinteriors.ae and to furniture packages booked through it. The website is operated by Nuwah Technical Services L.L.C, trading as Nuwah Interiors, Business Bay, Dubai, United Arab Emirates. Fit-out and bespoke projects are governed by the quotation or contract signed for that project.</p>
     <h2>Prices and packages</h2>
-    <p>Prices are in UAE dirhams and exclude VAT. Package prices on the website are indicative and secure your production slot; the final figure is confirmed in your quotation after the site visit. Appliances, household items and any fit-out works are quoted separately. Photos show completed Nuwah projects; the items for your unit are confirmed in your quotation.</p>
+    <p>Prices are in UAE dirhams and include 5% VAT. Package prices on the website are indicative and secure your production slot; the final figure is confirmed in your quotation after the site visit. Appliances, household items and any fit-out works are quoted separately. Photos show completed Nuwah projects; the items for your unit are confirmed in your quotation.</p>
     <h2>Booking and payment</h2>
     <p><strong>Studio to 3-bedroom packages</strong> are paid in full online. Through Tamara, your payment plan (split in 2, 3 or 4, or pay in full) is an agreement between you and Tamara, and Nuwah is paid by Tamara; Tamara authorises the amount when you book and it is captured when your package is handed over. By card, Visa, Mastercard, Apple Pay or Google Pay are processed by Stripe and the amount is charged when you book. Nuwah never sees your card details.</p>
     <p><strong>4-bedroom packages</strong> are reserved with an AED 50,000 deposit, paid through Tamara or by card. The deposit reserves your package and the production slot that follows your site visit, and is deducted in full from the package price. The balance is invoiced directly and is due before delivery and installation. The same applies to any smaller package reserved with a deposit.</p>
