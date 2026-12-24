@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612241750" />
+<link rel="stylesheet" href="/styles.min.css?v=202612241807" />
 <!-- seo:start -->
 <link rel="canonical" href="https://nuwahinteriors.ae/enquire/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -43,7 +43,7 @@
 .choices.start{grid-template-columns:1fr}
 @media (min-width:560px){.choices.start{grid-template-columns:repeat(3,1fr)}}
 </style>
-<!-- seo:end --><script src="/site.min.js?v=202612241750" defer></script>
+<!-- seo:end --><script src="/site.min.js?v=202612241807" defer></script>
 </head>
 <body>
 
@@ -246,7 +246,10 @@
     payload.append("submittedAt", new Date().toISOString());
 
     try {
-      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: payload });
+      // The script replies "ok" only after the enquiry is saved in the sheet. Anything else counts as not sent.
+      const res = await fetch(ENDPOINT, { method: "POST", body: payload, redirect: "follow" });
+      const reply = (await res.text()).trim();
+      if (!res.ok || reply !== "ok") throw new Error("Not saved (status " + res.status + ")");
       card.classList.add("sent");
       done.classList.add("show");
       if (window.gtag) gtag("event", "generate_lead", { unit_type: unitType, location: location, property_status: timeline || "(not answered)" });
