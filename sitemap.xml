@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nuwahinteriors.ae/</loc><lastmod>2026-09-19</lastmod><priority>1.0</priority></url>
-  <url><loc>https://nuwahinteriors.ae/packages/</loc><lastmod>2026-09-19</lastmod><priority>0.9</priority></url>
-  <url><loc>https://nuwahinteriors.ae/portfolio/</loc><lastmod>2026-09-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://nuwahinteriors.ae/joinery/</loc><lastmod>2026-09-19</lastmod><priority>0.7</priority></url>
-  <url><loc>https://nuwahinteriors.ae/about/</loc><lastmod>2026-09-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://nuwahinteriors.ae/enquire/</loc><lastmod>2026-09-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nuwahinteriors.ae/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://nuwahinteriors.ae/packages/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://nuwahinteriors.ae/book/</loc><lastmod>2026-10-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nuwahinteriors.ae/holiday-homes/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nuwahinteriors.ae/fit-out/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nuwahinteriors.ae/portfolio/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nuwahinteriors.ae/enquire/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nuwahinteriors.ae/joinery/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/palm-jumeirah/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/emaar-beachfront/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/dubai-hills/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/downtown-dubai/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/business-bay/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/areas/jvc/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nuwahinteriors.ae/about/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nuwahinteriors.ae/privacy/</loc><lastmod>2026-12-24</lastmod><priority>0.2</priority></url>
+  <url><loc>https://nuwahinteriors.ae/terms/</loc><lastmod>2026-12-24</lastmod><priority>0.2</priority></url>
+  <url><loc>https://nuwahinteriors.ae/refunds/</loc><lastmod>2026-12-24</lastmod><priority>0.2</priority></url>
 </urlset>
