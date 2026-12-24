@@ -20,7 +20,7 @@ FOOTER = """<footer class="footer">
   <div class="wrap">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
     <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
-    <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971585511964">+971 58 551 1964</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
+    <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971505330132">+971 50 533 0132</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
     <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
 </footer>"""
@@ -410,7 +410,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <h2>Cookies</h2>
     <p>The site uses Google Analytics cookies to count visits and measure advertising. You can block or delete cookies in your browser settings and the site will still work.</p>
     <h2>Your choices</h2>
-    <p>You can ask for a copy of the data we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971585511964">+971 58 551 1964</a>. We handle personal data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.</p>
+    <p>You can ask for a copy of the data we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971505330132">+971 50 533 0132</a>. We handle personal data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.</p>
     <h2>Changes</h2>
     <p>If this policy changes, the new version is published on this page with a new date.</p>""")
 
@@ -439,7 +439,7 @@ legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahi
     <h2>Governing law</h2>
     <p>These terms are governed by the laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of Dubai have jurisdiction over any dispute.</p>
     <h2>Contact</h2>
-    <p>Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971585511964">+971 58 551 1964</a>.</p>""")
+    <p>Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971505330132">+971 50 533 0132</a>.</p>""")
 
 legal("/refunds/", "Refund & Cancellation Policy | Nuwah Interiors", "When a Nuwah Interiors furniture package booking can be cancelled, what is refunded, and how refunds are returned through Tamara or to your card.", "Refund and cancellation policy", """
     <p>This policy covers furniture packages and deposits paid through nuwahinteriors.ae.</p>
@@ -454,7 +454,7 @@ legal("/refunds/", "Refund & Cancellation Policy | Nuwah Interiors", "When a Nuw
     <h2>How refunds are paid</h2>
     <p>Refunds go back the way you paid: released or refunded through Tamara, or returned to your card. How long the money takes to appear depends on Tamara or your card issuer.</p>
     <h2>How to cancel</h2>
-    <p>Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> with your name and the phone number used for the booking, or call <a href="tel:+971585511964">+971 58 551 1964</a>.</p>""")
+    <p>Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> with your name and the phone number used for the booking, or call <a href="tel:+971505330132">+971 50 533 0132</a>.</p>""")
 
 # ───────────────────────── 7. sitemap ─────────────────────────
 old_dates = dict(re.findall(r"<loc>https://nuwahinteriors\.ae(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", rd("sitemap.xml")))

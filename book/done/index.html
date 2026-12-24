@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612241822" />
+<link rel="stylesheet" href="/styles.min.css?v=202612241827" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
-<script src="/site.min.js?v=202612241822" defer></script>
+<script src="/site.min.js?v=202612241827" defer></script>
 </head>
 <body>
 
@@ -64,7 +64,7 @@
         <div class="spin" style="animation:none;border-color:var(--sand-deep)"></div>
         <h1 style="font-size:34px;margin-bottom:8px">Almost there.</h1>
         <p class="lede" style="margin:0 auto 16px">Your payment is still being finalised. We'll email you the moment it's confirmed — usually within a few minutes.</p>
-        <p style="font-size:14px;color:var(--ink-soft)">Booking reference <b id="qRef">—</b>. Questions? <a href="tel:+971585511964" style="color:var(--olive);font-weight:600">+971 58 551 1964</a></p>
+        <p style="font-size:14px;color:var(--ink-soft)">Booking reference <b id="qRef">—</b>. Questions? <a href="tel:+971505330132" style="color:var(--olive);font-weight:600">+971 50 533 0132</a></p>
       </div>
 
       <div class="done" id="state-failed">
@@ -81,7 +81,7 @@
   <div class="wrap">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
     <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
-    <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971585511964">+971 58 551 1964</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
+    <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971505330132">+971 50 533 0132</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
     <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
 </footer>
@@ -123,7 +123,7 @@
         document.getElementById("rowPrice").style.display = "none"; document.getElementById("rowBal").style.display = "none";
         document.getElementById("pDepLbl").textContent = d.via === "card" ? "Paid by card" : "Paid via Tamara";
         document.getElementById("pDep").textContent = fmt(d.amount);
-        document.getElementById("pNext").innerHTML = "<strong style=\"color:var(--ink)\">All done.</strong> We've logged this against your project" + (d.linked ? " (" + d.linked + ")" : "") + ". If anything looks wrong, reply to the receipt email or call +971 58 551 1964.";
+        document.getElementById("pNext").innerHTML = "<strong style=\"color:var(--ink)\">All done.</strong> We've logged this against your project" + (d.linked ? " (" + d.linked + ")" : "") + ". If anything looks wrong, reply to the receipt email or call +971 50 533 0132.";
         show("state-paid");
         try { localStorage.removeItem("nuwahBookDraft"); } catch (_) {}
         try {
@@ -176,12 +176,12 @@
     } catch (err) {
       if (silent) return;
       if (attempt < 2) { setTimeout(() => confirm(attempt + 1), 2500); return; }
-      failed("We couldn't confirm the booking just now.", (ref ? "Your reference is " + ref + ". " : "") + "If Tamara showed the payment as approved, you're booked — we'll email you shortly. Otherwise call +971 58 551 1964 and we'll sort it out.");
+      failed("We couldn't confirm the booking just now.", (ref ? "Your reference is " + ref + ". " : "") + "If Tamara showed the payment as approved, you're booked — we'll email you shortly. Otherwise call +971 50 533 0132 and we'll sort it out.");
     }
   }
 
   if (!ref && !orderId) failed("No booking found.", "This page is reached after paying a deposit through Tamara. Start a booking below.");
-  else if (ENDPOINT.indexOf("PASTE") === 0) failed("Online booking isn't switched on yet.", "Please use the enquiry form or call +971 58 551 1964.");
+  else if (ENDPOINT.indexOf("PASTE") === 0) failed("Online booking isn't switched on yet.", "Please use the enquiry form or call +971 50 533 0132.");
   else if (paymentStatus === "cancelled" || paymentStatus === "canceled") { confirm(0, true); failed("Payment cancelled.", "Nothing has been charged. You can try again whenever you're ready, or send an enquiry instead."); }
   else if (paymentStatus === "failed" || paymentStatus === "declined") { confirm(0, true); failed("Payment not completed.", "Nothing has been charged. You can try again, or send an enquiry and we'll arrange the deposit with you directly."); }
   else confirm(0);

@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612241822" />
+<link rel="stylesheet" href="/styles.min.css?v=202612241827" />
 <link rel="canonical" href="https://nuwahinteriors.ae/book/pay/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
-<script src="/site.min.js?v=202612241822" defer></script>
+<script src="/site.min.js?v=202612241827" defer></script>
 </head>
 <body>
 
@@ -54,7 +54,7 @@
       </div>
       <div class="done" id="state-closed">
         <h2 style="font-size:30px;margin-bottom:8px" id="cTitle">This link isn't valid.</h2>
-        <p class="lede" style="margin:0 auto 20px" id="cText">Please check the link we sent you, or call +971 58 551 1964.</p>
+        <p class="lede" style="margin:0 auto 20px" id="cText">Please check the link we sent you, or call +971 50 533 0132.</p>
         <a class="btn btn-ghost" href="/enquire/">Contact us</a>
       </div>
 
@@ -136,7 +136,7 @@
   <div class="wrap">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
     <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
-    <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971585511964">+971 58 551 1964</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
+    <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971505330132">+971 50 533 0132</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
     <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
 </footer>
@@ -193,7 +193,7 @@
     try {
       const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ action: "paylink", code }), redirect: "follow" });
       const d = await res.json();
-      if (!d || !d.ok) return closeWith("This link isn't valid.", (d && d.error) || "Please check the link we sent you, or call +971 58 551 1964.");
+      if (!d || !d.ok) return closeWith("This link isn't valid.", (d && d.error) || "Please check the link we sent you, or call +971 50 533 0132.");
       if (d.status === "paid") return closeWith("Already paid. Thank you.", "This payment (" + (d.paymentRef || d.code) + ") has already been received. Nothing more to do.");
       if (d.status !== "open" && d.status !== "pending") return closeWith("This link is no longer active.", "Please contact us and we'll send you a new one.");
       locked = { code: d.code, amount: d.amount };
@@ -212,7 +212,7 @@
       loading.classList.remove("show"); card.classList.remove("sent");
       update();
     } catch (_) {
-      closeWith("We couldn't load this payment just now.", "Please try again in a minute, or call +971 58 551 1964.");
+      closeWith("We couldn't load this payment just now.", "Please try again in a minute, or call +971 50 533 0132.");
     }
   }
 
@@ -336,7 +336,7 @@
       if (window.gtag) gtag("event", "begin_checkout", { currency: "AED", value: amount, items: [{ item_id: "topup", item_name: "Additional payment", price: amount, quantity: 1 }] });
       location.href = data.checkout_url;
     } catch (err) {
-      fail(err && err.message ? err.message : "Something went wrong. Please try again or call +971 58 551 1964.");
+      fail(err && err.message ? err.message : "Something went wrong. Please try again or call +971 50 533 0132.");
     }
   });
 </script>
