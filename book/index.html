@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="Furnish Now, Pay Later with Tamara | Nuwah Interiors" />
 <meta name="twitter:description" content="Studio to 3-bedroom? Book your complete Nuwah furniture package through Tamara and split it in 2, 3 or 4 with no late fees. 4-bedroom homes reserve with an AED 50,000 deposit. Dubai, UAE." />
 <meta name="twitter:image" content="https://nuwahinteriors.ae/assets/web/og-image.jpg" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://nuwahinteriors.ae/#business","name":"Nuwah Interiors","legalName":"Nuwah Technical Services L.L.C","url":"https://nuwahinteriors.ae/","logo":"https://nuwahinteriors.ae/assets/web/logo-512.png","image":"https://nuwahinteriors.ae/assets/web/og-image.jpg","description":"Turnkey interior design, fit-out and furniture packages for homes and holiday rentals in Dubai. 400+ units furnished, 10-day turnaround, built in our own Ajman joinery.","telephone":"+971585511964","email":"info@nuwahinteriors.ae","address":{"@type":"PostalAddress","streetAddress":"Business Bay","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":[{"@type":"City","name":"Dubai"},{"@type":"City","name":"Ajman"}],"founder":{"@type":"Person","name":"Halla Alfahmawi","jobTitle":"Founder & CEO"},"priceRange":"AED 12,000 - 148,000","sameAs":["https://www.instagram.com/nuwah.interiors/"],"knowsAbout":["Interior design","Fit-out","Furniture packages","Holiday home furnishing","Joinery"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://nuwahinteriors.ae/#business","name":"Nuwah Interiors","legalName":"Nuwah Technical Services L.L.C","url":"https://nuwahinteriors.ae/","logo":"https://nuwahinteriors.ae/assets/web/logo-512.png","image":"https://nuwahinteriors.ae/assets/web/og-image.jpg","description":"Turnkey interior design, fit-out and furniture packages for homes and holiday rentals in Dubai. 400+ units furnished, 10-day turnaround, built in our own Ajman joinery.","telephone":"+971585511964","email":"info@nuwahinteriors.ae","address":{"@type":"PostalAddress","streetAddress":"Business Bay","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":[{"@type":"City","name":"Dubai"},{"@type":"City","name":"Ajman"}],"founder":{"@type":"Person","name":"Halla Alfahmawi","jobTitle":"Founder & CEO"},"priceRange":"AED 16,000 - 145,000","sameAs":["https://www.instagram.com/nuwah.interiors/"],"knowsAbout":["Interior design","Fit-out","Furniture packages","Holiday home furnishing","Joinery"]}</script>
 <!-- seo:end --><script src="/site.min.js?v=202612241807" defer></script>
 </head>
 <body>
@@ -204,14 +204,15 @@
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbxoMlnjB7bj7qY481LDmIJnRIHebRNj9PFnE_8B_Mr8kuph4aH4Ah2Z2pOv5e_wmuA9/exec";
   const TAMARA_PUBLIC_KEY = "a98b2d15-d099-45c1-ba4c-93172813670a";
   const FULL_UNITS = ["studio", "b1", "b2", "b3"];
+  const FULL_MAX = 100000;   /* Tamara takes at most this per order (FULL_MAX in the Apps Script): dearer packages reserve with the 10% deposit, or pay in full by card */
   const DEPOSIT_4BR = 50000;
   const DEPOSIT = { percent: 10, min: 1000, max: 100000, roundTo: 50 };
   const PRICES = {
-    studio: { label: "Studio",    standard: 12000, premium: 17000, lux: 35000 },
-    b1:     { label: "1 Bedroom", standard: 27000, premium: 38000, lux: 49000 },
-    b2:     { label: "2 Bedroom", standard: 38000, premium: 49000, lux: 60000 },
-    b3:     { label: "3 Bedroom", standard: 49000, premium: 66000, lux: 99000 },
-    b4:     { label: "4 Bedroom", standard: 60000, premium: 93000, lux: 148000 }
+    studio: { label: "Studio",    standard: 16000, premium: 25000, lux: 40000 },
+    b1:     { label: "1 Bedroom", standard: 22000, premium: 26000, lux: 38000 },
+    b2:     { label: "2 Bedroom", standard: 35000, premium: 55000, lux: 75000 },
+    b3:     { label: "3 Bedroom", standard: 55000, premium: 85000, lux: 120000 },
+    b4:     { label: "4 Bedroom", standard: 65000, premium: 95000, lux: 145000 }
   };
   const TIERS = { standard: "Standard", premium: "Premium", lux: "Lux" };
 
@@ -232,7 +233,10 @@
   /* The unit decides how you pay: studio–3 bed in full through Tamara; 4 bed with the fixed deposit.
      ?pay=deposit forces the 10% fallback (the return page offers it when Tamara declines a full amount). */
   const forceDeposit = new URLSearchParams(location.search).get("pay") === "deposit";
-  function modeFor(unit) { return (FULL_UNITS.indexOf(unit) > -1 && !forceDeposit) ? "full" : "deposit"; }
+  function modeFor(unit) {
+    const tier = selected("tier"), overMax = tier && PRICES[unit][tier] > FULL_MAX && via() !== "card";
+    return (FULL_UNITS.indexOf(unit) > -1 && !forceDeposit && !overMax) ? "full" : "deposit";
+  }
 
   /* Tamara widget v2 — loaded only once a public key is configured */
   let widgetLoaded = false;

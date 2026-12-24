@@ -100,11 +100,11 @@ def faq(items):
 PRICES = """<div style="overflow-x:auto"><table class="ptable">
       <thead><tr><th>Unit</th><th>Standard</th><th>Premium</th><th>Lux</th></tr></thead>
       <tbody>
-        <tr><td>Studio</td><td>AED 12,000</td><td>AED 17,000</td><td>AED 35,000</td></tr>
-        <tr><td>1 bedroom</td><td>AED 27,000</td><td>AED 38,000</td><td>AED 49,000</td></tr>
-        <tr><td>2 bedroom</td><td>AED 38,000</td><td>AED 49,000</td><td>AED 60,000</td></tr>
-        <tr><td>3 bedroom</td><td>AED 49,000</td><td>AED 66,000</td><td>AED 99,000</td></tr>
-        <tr><td>4 bedroom</td><td>AED 60,000</td><td>AED 93,000</td><td>AED 148,000</td></tr>
+        <tr><td>Studio</td><td>AED 16,000</td><td>AED 25,000</td><td>AED 40,000</td></tr>
+        <tr><td>1 bedroom</td><td>AED 22,000</td><td>AED 26,000</td><td>AED 38,000</td></tr>
+        <tr><td>2 bedroom</td><td>AED 35,000</td><td>AED 55,000</td><td>AED 75,000</td></tr>
+        <tr><td>3 bedroom</td><td>AED 55,000</td><td>AED 85,000</td><td>AED 120,000</td></tr>
+        <tr><td>4 bedroom</td><td>AED 65,000</td><td>AED 95,000</td><td>AED 145,000</td></tr>
       </tbody>
     </table></div>
     <p class="hint" style="margin-top:14px">Prices include 5% VAT and are confirmed in your quotation after the site visit. Appliances, household items and fit-out works are quoted separately.</p>"""
@@ -187,7 +187,7 @@ vis, ld = faq([
     ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Batch Furnishing on the enquiry form and tell us how many units."),
 ])
 page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Interiors",
-     "Furnish a Dubai holiday home in ten days: complete furniture packages from AED 12,000 with a household and DTCM add-on, styled and photographed for listing.",
+     "Furnish a Dubai holiday home in ten days: complete furniture packages from AED 16,000 with a household and DTCM add-on, styled and photographed for listing.",
 """<section class="section">
   <div class="wrap split">
     <div>
@@ -249,7 +249,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
 # ───────────────────────── 5. area pages ─────────────────────────
 AREAS = [
  dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(5, 47, 67),
-      desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished in ten days by Nuwah Interiors, from AED 12,000.",
+      desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished in ten days by Nuwah Interiors, from AED 16,000.",
       h1="Furnishing and fit-out on Palm Jumeirah.",
       p1="Palm Jumeirah is one of the strongest short-stay addresses in Dubai, and guests paying Palm rates expect the interior to match the view. We furnish apartments along the trunk and villas on the fronds as complete packages, styled and photographed at handover.",
       p2="Many Palm apartments are now well over a decade old. Where the unit needs more than furniture, the same team renovates kitchens, bathrooms, flooring and joinery before the furniture goes in.",
@@ -281,15 +281,15 @@ AREAS = [
              ("Short stays", "Styled and photographed at handover, with the household and DTCM add-on available."),
              ("Refresh and renovate", "Painting, flooring, joinery and bathroom updates for units that need more than new furniture.")]),
  dict(slug="business-bay", name="Business Bay", photos=(16, 57, 76),
-      desc="Furnish a Business Bay studio or apartment in ten days, or fit out an office. Furniture packages from AED 12,000 and commercial fit-out by Nuwah Interiors.",
+      desc="Furnish a Business Bay studio or apartment in ten days, or fit out an office. Furniture packages from AED 16,000 and commercial fit-out by Nuwah Interiors.",
       h1="Furnishing and fit-out in Business Bay.",
       p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed in ten days from confirmation, at a price set upfront.",
       p2="We have furnished units here including at Merano Tower, and we also fit out offices: reception areas, meeting rooms, ceilings and joinery.",
-      cards=[("Studios and 1-beds", "Standard packages from AED 12,000 for a studio and AED 27,000 for a one-bedroom."),
+      cards=[("Studios and 1-beds", "Standard packages from AED 16,000 for a studio and AED 22,000 for a one-bedroom."),
              ("Batch furnishing", "Several units in one building furnished together for operators and landlords."),
              ("Office fit-out", "Partitions, ceilings, reception and meeting-room joinery, built to drawing.")]),
  dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(18, 59, 78),
-      desc="Furniture packages for JVC studios and apartments from AED 12,000. Furnished, styled and ready to let in ten days by Nuwah Interiors, with Tamara instalments.",
+      desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let in ten days by Nuwah Interiors, with Tamara instalments.",
       h1="Furniture packages for JVC.",
       p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages are priced upfront and delivered in ten days.",
       p2="We have furnished units in JVC including at Belgravia Heights. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 with Tamara.",
