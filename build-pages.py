@@ -399,6 +399,9 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
       <li>To understand how the website is used and measure our advertising.</li>
     </ul>
     <p>We do not sell your data.</p>
+    <h2>Photos and videos of our work</h2>
+    <p>We take photos and videos of the units we furnish or fit out, and may show them on our website, on social media and in our advertising. We do not publish your name or unit number with them.</p>
+    <p>If you would rather we did not show your unit, tell us at any time, before or after handover, by emailing <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a>. We will not use the photos and videos, and will take down any already on our website or social media and stop using them in our ads.</p>
     <h2>Who we share it with</h2>
     <p>Only the providers we need to run the service: Google (email, storage and analytics), Tamara and Stripe (payments), WhatsApp when you choose to message us there, and our own site and delivery teams. Some of these providers process data outside the UAE. We may also disclose data where UAE law requires it.</p>
     <h2>How long we keep it</h2>
@@ -428,6 +431,8 @@ legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahi
     <p>Every furniture package comes with a one-year warranty. It covers everything we supply: furniture, joinery, installation and appliances.</p>
     <h2>Cancellations and refunds</h2>
     <p>See our <a href="/refunds/">refund and cancellation policy</a>.</p>
+    <h2>Photos of your unit</h2>
+    <p>We may show photos and videos of finished units in our portfolio, social media and advertising, without your name or unit number, unless you ask us not to. See our <a href="/privacy/">privacy policy</a>.</p>
     <h2>Website content</h2>
     <p>The text, photos and designs on this website belong to Nuwah and may not be copied or reused without our written permission. We keep the website accurate and up to date, but it is provided as general information and does not replace your quotation.</p>
     <h2>Governing law</h2>
