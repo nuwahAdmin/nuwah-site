@@ -107,7 +107,7 @@ PRICES = """<div style="overflow-x:auto"><table class="ptable">
         <tr><td>4 bedroom</td><td>AED 65,000</td><td>AED 95,000</td><td>AED 145,000</td></tr>
       </tbody>
     </table></div>
-    <p class="hint" style="margin-top:14px">Prices include 5% VAT and are confirmed in your quotation after the site visit. Appliances, household items and fit-out works are quoted separately.</p>"""
+    <p class="hint" style="margin-top:14px">Prices include 5% VAT and are confirmed in your quotation after the site visit. Every package comes with a one-year warranty on everything we supply. Appliances, household items and fit-out works are quoted separately.</p>"""
 
 def photo(n, alt):
     return '<figure><img src="/assets/web/work-%02d-800.webp" alt="%s" loading="lazy" /></figure>' % (n, alt)
@@ -422,6 +422,8 @@ legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahi
     <p>If the quotation after the site visit is lower than the amount you booked at, we capture less from Tamara or refund the difference to your card. If it is higher, the difference is settled before handover through our <a href="/book/pay/">payment page</a> or by invoice.</p>
     <h2>Delivery</h2>
     <p>Our standard turnaround is ten days from confirmation for a standard apartment. Delivery dates depend on access to the unit and the building's move-in and delivery rules.</p>
+    <h2>Warranty</h2>
+    <p>Every furniture package comes with a one-year warranty. It covers everything we supply: furniture, joinery, installation and appliances.</p>
     <h2>Cancellations and refunds</h2>
     <p>See our <a href="/refunds/">refund and cancellation policy</a>.</p>
     <h2>Website content</h2>
