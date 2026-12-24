@@ -1,5 +1,5 @@
 """Nuwah Interiors - shared footer, WhatsApp button, and the generated pages
-(fit-out, holiday homes, areas, privacy, terms, refunds).
+(fit-out, holiday homes, areas, projects, privacy, terms, refunds).
 Run:  python build-pages.py   then   python minify.py
 Safe to run again: every step checks before it changes anything."""
 import os, re, glob, datetime, html
@@ -19,7 +19,7 @@ WA = "https://wa.me/971505330132?text=Hi%20Nuwah%2C%20I%27d%20like%20to%20furnis
 FOOTER = """<footer class="footer">
   <div class="wrap">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
-    <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
+    <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
     <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971505330132">+971 50 533 0132</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
     <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
@@ -56,7 +56,16 @@ def patch(h, rel):
         for name, slug in [("Palm Jumeirah", "palm-jumeirah"), ("Emaar Beachfront", "emaar-beachfront"), ("Dubai Hills", "dubai-hills"),
                            ("Downtown", "downtown-dubai"), ("Business Bay", "business-bay")]:
             h = h.replace("<span>%s</span>" % name, '<span><a href="/areas/%s/">%s</a></span>' % (slug, name))
-    if rel.replace("\\", "/") == "enquire/index.html" and "consent" not in h:
+    # links to the project pages (case studies)
+    key = rel.replace("\\", "/")
+    if key == "index.html" and "/projects/" not in h.split("<footer")[0]:
+        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 88 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 88 photos</a></div>')
+    if key == "portfolio/index.html" and "/projects/" not in h.split("<footer")[0]:
+        h = h.replace("Tap any image to view it full size.</p>", 'Tap any image to view it full size, or <a href="/projects/" style="color:var(--olive);font-weight:600">see selected projects room by room</a>.</p>')
+        for name, slug in [("Belgravia Heights", "belgravia-heights"), ("Grande Downtown", "grande-downtown"), ("Lawnz by Danube", "lawnz-by-danube"),
+                           ("Azizi Fawad", "azizi-fawad"), ("Onyx", "onyx"), ("Office, Deira · 6,000 sqft", "deira-office")]:
+            h = h.replace("<span>%s</span>" % name, '<span><a href="/projects/%s/">%s</a></span>' % (slug, name))
+    if key == "enquire/index.html" and "consent" not in h:
         h = h.replace('<p class="error" id="error">', '<p class="hint consent" style="margin:14px 0 0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. We use your details only to reply to your enquiry.</p>\n          <p class="error" id="error">', 1)
     return h
 
@@ -117,7 +126,7 @@ vis, ld = faq([
     ("What does a fit-out with Nuwah cover?", "Civil works, partitions, ceilings, flooring, painting, HVAC, electrical and plumbing installations, kitchens, bathrooms and fitted joinery. Design, 3D visualisation and technical drawings come from the same team."),
     ("How is a fit-out priced?", "Every fit-out is quoted after a site visit, as an itemised quotation for the agreed scope. Furniture packages have fixed starting prices; fit-out depends on the unit and the works, so we do not publish a rate."),
     ("Can you renovate and furnish in one project?", "Yes. The same team handles the renovation, builds the joinery in our Ajman factory and delivers the loose furniture, so there is one contractor and one handover."),
-    ("Do you take commercial projects?", "Yes. We fit out offices and hospitality spaces as well as homes, including a 6,000 sq ft office in Deira."),
+    ("Do you take commercial projects?", "Yes. We fit out offices and hospitality spaces as well as homes, including <a href=\"/projects/deira-office/\">a 6,000 sq ft office in Deira</a>."),
     ("Which areas do you cover?", "All of Dubai, apartments and villas."),
 ])
 page("/fit-out/", "Interior Fit-Out & Renovation in Dubai | Nuwah Interiors",
@@ -276,7 +285,7 @@ AREAS = [
       desc="Furniture packages and interior fit-out for Downtown Dubai apartments. Nuwah Interiors has furnished units at Grande and Address Dubai Mall. Ready from 15 days.",
       h1="Furniture packages for Downtown Dubai.",
       p1="Downtown apartments compete on finish. Whether the unit is for short stays near Burj Khalifa and Dubai Mall or for your own use, the interior has to look the part in photos and in person.",
-      p2="We have furnished apartments in Downtown including at Grande and Address Dubai Mall. Most owners here choose the Premium or Lux tier, with a feature wall and upgraded lighting.",
+      p2="We have furnished apartments in Downtown including at <a href=\"/projects/grande-downtown/\">Grande</a> and Address Dubai Mall. Most owners here choose the Premium or Lux tier, with a feature wall and upgraded lighting.",
       cards=[("Premium and Lux tiers", "Higher furniture grade, richer finishes and a statement feature wall built in our factory."),
              ("Short stays", "Styled and photographed at handover, with the household and DTCM add-on available."),
              ("Refresh and renovate", "Painting, flooring, joinery and bathroom updates for units that need more than new furniture.")]),
@@ -292,7 +301,7 @@ AREAS = [
       desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let from 15 days by Nuwah Interiors, with Tamara instalments.",
       h1="Furniture packages for JVC.",
       p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages have clear prices and are delivered from 15 days after confirmation.",
-      p2="We have furnished units in JVC including at Belgravia Heights. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 with Tamara.",
+      p2="We have furnished units in JVC including at <a href=\"/projects/belgravia-heights/\">Belgravia Heights</a>. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 with Tamara.",
       cards=[("Investor units", "The Standard tier covers every room with a complete, durable set at the lowest price."),
              ("Upgrades", "Move up to Premium for a feature wall and higher furniture grade when the building supports a higher rent."),
              ("Holiday lets", "Add the household and DTCM items and the unit is ready for inspection and listing.")]),
@@ -368,6 +377,158 @@ page("/areas/", "Areas We Cover in Dubai | Nuwah Interiors",
 </section>
 
 """ + cta("Your space. Our next project.", "Tell us the unit type and location. We'll come back with scope and a site visit."))
+
+# ───────────────────────── 5b. project pages (case studies) ─────────────────────────
+# Photos: NUWAH PORTFOLIO.pdf (named projects). Rules: interiors only, building names are fine,
+# never a client's name, a unit number or a single villa. Only state what the documents or photos show.
+PROJECTS = [
+ dict(slug="belgravia-heights", name="Belgravia Heights", place="Belgravia Heights, JVC", kind="Furnished apartment", shape="land",
+      title="Belgravia Heights, JVC Apartment | Nuwah Interiors",
+      desc="Inside a furnished apartment at Belgravia Heights in JVC, Dubai: black feature wall, open living and dining, and a calm white bedroom by Nuwah Interiors.",
+      h1="Black and white at Belgravia Heights.",
+      p=["One dark wall sets the tone for this apartment in Jumeirah Village Circle. It carries a large textured artwork, with a black dining table and chairs set in front of it.",
+         "Everything else stays light: a cream sofa, a stone-look coffee table, a pale rug and full-length curtains. The bedroom keeps the same palette, with slim black wall lights and floating bedside shelves."],
+      rooms="Living and dining, kitchen, bedroom",
+      pics=[("living-dining", "Living and dining", "Living and dining room with black feature wall, large artwork and cream sofa"),
+            ("open-plan", "Living and kitchen", "Cream sofa in front of the black wall, with the open kitchen behind"),
+            ("bedroom", "Bedroom", "White bedroom with slim black wall lights and striped cushions")],
+      more=("/areas/jvc/", "Furnishing in JVC")),
+ dict(slug="grande-downtown", name="Grande, Downtown", place="Grande, Downtown Dubai", kind="Furnished apartment", shape="land",
+      title="Grande, Downtown Dubai Apartment | Nuwah Interiors",
+      desc="Inside a furnished apartment at Grande in Downtown Dubai: slatted TV wall, wood-panelled bedroom and marble-look vanity shelf by Nuwah Interiors.",
+      h1="Warm neutrals at Grande, Downtown.",
+      p=["This Downtown apartment is built on texture more than colour. The bedroom pairs an upholstered bed and panelled headboard wall with a wood-panelled wall opposite, where a floating marble-look shelf and tall mirror make a dressing area.",
+         "In the living area, a slatted wall frames the television above a floating unit. A round dining table sits between it and the kitchen."],
+      rooms="Bedroom with dressing area, living, dining",
+      pics=[("bedroom", "Bedroom", "Bedroom with upholstered bed, panelled wall and sculptural pendant light"),
+            ("tv-wall", "Living and dining", "Slatted TV wall with floating unit, dining table and kitchen beyond"),
+            ("dressing-area", "Dressing area", "Wood-panelled bedroom wall with floating shelf, tall mirror and wall light")],
+      more=("/areas/downtown-dubai/", "Furnishing in Downtown")),
+ dict(slug="lawnz-by-danube", name="Lawnz by Danube", place="Lawnz by Danube", kind="Furnished apartment interiors", shape="port",
+      title="Lawnz by Danube Apartment Interiors | Nuwah Interiors",
+      desc="Furnished interiors at Lawnz by Danube, Dubai: a teal and terracotta living room, a sage green bedroom and a blush bedroom by Nuwah Interiors.",
+      h1="Colour, room by room, at Lawnz by Danube.",
+      p=["Not every apartment has to be beige. The living room at Lawnz by Danube is led by a teal corner sofa with terracotta cushions and throws, next to a round dining table for four.",
+         "The bedrooms each have their own accent. One is sage and olive green with a framed landscape over the bed. The other has a blush pink armchair, an arched mirror and globe wall lights. Brass-toned chandeliers tie the rooms together."],
+      rooms="Living and dining, two bedroom schemes",
+      pics=[("living-dining", "Living and dining", "Living and dining room with teal corner sofa, round table and brass-toned chandelier"),
+            ("teal-sofa", "Living", "Teal corner sofa with terracotta throw facing a floating TV unit"),
+            ("dining", "Dining", "Round dining table set for four with tulips and gold cutlery"),
+            ("green-bedroom", "Green bedroom", "Bedroom with sage green wall, olive throw and framed landscape"),
+            ("green-bedroom-wardrobe", "Green bedroom", "Green bedroom seen from the side, with white fitted wardrobe"),
+            ("blush-bedroom", "Blush bedroom", "Bedroom with arched mirror, long floating console and patterned cushions"),
+            ("blush-corner", "Blush bedroom", "Blush armchair beside an arched mirror and globe wall lights")],
+      more=("/packages/", "Furniture packages")),
+ dict(slug="azizi-fawad", name="Azizi Fawad", place="Azizi Fawad", kind="Furnished apartment", shape="land",
+      title="Azizi Fawad Apartment, Dubai | Nuwah Interiors",
+      desc="Inside a furnished apartment at Azizi Fawad, Dubai: a tall oak-tone bookcase, floating TV unit and clear dining set by Nuwah Interiors.",
+      h1="Oak tones and open space at Azizi Fawad.",
+      p=["A tall open bookcase in a warm oak tone is the centrepiece of this living and dining room. It gives the space storage and display without closing it in.",
+         "The same wood tone returns in the floating TV unit, lit from below. A glass dining table, clear chairs and a clear coffee table keep the room feeling open, with a soft grey sofa and linen-look curtains around them."],
+      rooms="Living and dining",
+      pics=[("living", "Living", "Living room with floating oak-tone TV unit, grey sofa and sheer curtains"),
+            ("living-dining", "Living and dining", "Living and dining room with tall oak-tone bookcase and clear chairs"),
+            ("bookcase", "Bookcase", "Open oak-tone bookcase styled with vases, books and ornaments")],
+      more=("/packages/", "Furniture packages")),
+ dict(slug="onyx", name="Onyx", place="Onyx", kind="Furnished apartment", shape="port",
+      title="Onyx Apartment, Dubai | Nuwah Interiors",
+      desc="Inside a furnished apartment at Onyx, Dubai: dark wood TV wall with a light strip, a sculptural coffee table and a taupe bedroom by Nuwah Interiors.",
+      h1="An evening mood at Onyx.",
+      p=["Lighting does much of the work in this apartment. A dark wood TV wall is edged with a warm light strip, and black track-style pendants run across the ceiling.",
+         "Below, the furniture is soft and rounded: a white pebble-shaped coffee table, a round dining table with curved chairs and a low taupe sofa. The bedroom continues in taupe, with an upholstered bed and patterned cushions."],
+      rooms="Living and dining, bedroom",
+      pics=[("living-dining", "Living and dining", "Round dining table and pebble-shaped coffee table in front of a lit dark wood TV wall"),
+            ("tv-wall", "Living", "Dark wood TV wall edged with a warm light strip"),
+            ("bedroom", "Bedroom", "Taupe bedroom with upholstered bed, artwork and black pendant light"),
+            ("living", "Living", "Long view of the living room with taupe sofa and slatted wall panel")],
+      more=("/packages/", "Furniture packages")),
+ dict(slug="deira-office", name="Office, Deira", place="Deira", kind="Office, 6,000 sq ft", shape="port",
+      title="6,000 sq ft Office in Deira, Dubai | Nuwah Interiors",
+      desc="A 6,000 sq ft office in Deira, Dubai by Nuwah Interiors: reception, open workspace, glass-fronted private offices and a games area.",
+      h1="A 6,000 sq ft office in Deira.",
+      p=["Visitors arrive at a white reception desk under a cluster of pendant lights, with a round seat built around an indoor tree. Behind it, open-plan desks run beneath an exposed ceiling painted black.",
+         "Private offices sit behind glass, which keeps them bright and open to the room. Blue and orange stools on a green carpet and a pool table give the team somewhere to take a break."],
+      rooms="Reception, open workspace, private office, games area",
+      pics=[("reception", "Reception", "Office reception with white desk, cluster of pendant lights and indoor tree"),
+            ("breakout", "Breakout area", "Blue and orange stools on green carpet beside a round seat with an indoor tree"),
+            ("private-office", "Private office", "Glass-fronted private office with dark desk and cream chair"),
+            ("games-area", "Games area", "Pool table in front of glass-fronted offices with warm ceiling lighting")],
+      more=("/fit-out/", "Fit-out services")),
+]
+
+def case_img(p, i, lazy=True):
+    from PIL import Image
+    f = "/assets/web/case-%s-%s" % (p["slug"], p["pics"][i][0])
+    w, h = Image.open(os.path.join(root, f.strip("/").replace("/", os.sep) + ".webp")).size
+    small = os.path.exists(os.path.join(root, f.strip("/").replace("/", os.sep) + "-800.webp"))
+    srcset = ' srcset="%s-800.webp 800w, %s.webp %dw" sizes="(max-width: 820px) 92vw, 560px"' % (f, f, w) if small else ""
+    return '<img src="%s.webp"%s width="%d" height="%d" alt="%s"%s />' % (f, srcset, w, h, html.escape(p["pics"][i][2], quote=True), ' loading="lazy"' if lazy else "")
+
+def case_card(p):
+    return '<a class="case-card" href="/projects/%s/"><figure>%s</figure><h3>%s</h3><p>%s</p></a>' % (p["slug"], case_img(p, 0), p["name"], p["kind"])
+
+def case_crumbs(items):
+    import json
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n + 1, "name": name, "item": "https://nuwahinteriors.ae" + path} for n, (name, path) in enumerate(items)]}, separators=(",", ":"))
+
+for n, p in enumerate(PROJECTS):
+    path = "/projects/%s/" % p["slug"]
+    others = [PROJECTS[(n + k) % len(PROJECTS)] for k in (1, 2, 3)]
+    page(path, p["title"], p["desc"], """<section class="section case-top">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow"><a href="/projects/" style="text-decoration:none">Projects</a> · """ + p["name"] + """</p>
+      <h1 style="margin-bottom:22px">""" + p["h1"] + """</h1>
+""" + "\n".join('      <p class="lede">%s</p>' % x for x in p["p"]) + """
+      <dl class="case-facts">
+        <div><dt>Location</dt><dd>""" + p["place"] + """</dd></div>
+        <div><dt>Project</dt><dd>""" + p["kind"] + """</dd></div>
+        <div><dt>Shown here</dt><dd>""" + p["rooms"] + """</dd></div>
+      </dl>
+    </div>
+    <figure class="case-lead">""" + case_img(p, 0, lazy=False) + """</figure>
+  </div>
+</section>
+
+<section class="section-tight" style="background:var(--sand)">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">A closer look.</h2>
+    <div class="case-grid """ + p["shape"] + """">
+""" + "\n".join('      <figure>%s<figcaption>%s</figcaption></figure>' % (case_img(p, i), p["pics"][i][1]) for i in range(1, len(p["pics"]))) + """
+    </div>
+    <p style="margin:32px 0 0"><a class="btn btn-ghost" href=\"""" + p["more"][0] + """\">""" + p["more"][1] + """</a></p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <p class="eyebrow">More projects</p>
+    <div class="case-cards">
+      """ + "\n      ".join(case_card(o) for o in others) + """
+    </div>
+  </div>
+</section>
+
+""" + cta("Have a space like this?", "Tell us the unit type and location. We'll come back with scope and a site visit."),
+        case_crumbs([("Home", "/"), ("Projects", "/projects/"), (p["name"], path)]))
+
+page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
+     "A closer look at homes and an office delivered by Nuwah Interiors in Dubai, from Grande in Downtown and Belgravia Heights in JVC to a 6,000 sq ft office in Deira.",
+"""<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h1 style="margin-bottom:18px">A closer look at our work.</h1>
+    <p class="lede" style="margin-bottom:36px">Five homes and one office, room by room. Every photo is from a project we delivered, and we never share a client's name or unit number.</p>
+    <div class="case-cards">
+      """ + "\n      ".join(case_card(p) for p in PROJECTS) + """
+    </div>
+    <p style="margin:36px 0 0"><a class="btn btn-ghost" href="/portfolio/">See the full portfolio</a></p>
+  </div>
+</section>
+
+""" + cta("Your space. Our next project.", "Tell us the unit type and location. We'll come back with scope and a site visit."),
+     case_crumbs([("Home", "/"), ("Projects", "/projects/")]))
 
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
@@ -460,6 +621,7 @@ legal("/refunds/", "Refund & Cancellation Policy | Nuwah Interiors", "When a Nuw
 old_dates = dict(re.findall(r"<loc>https://nuwahinteriors\.ae(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", rd("sitemap.xml")))
 urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes/", "0.8"), ("/fit-out/", "0.8"), ("/portfolio/", "0.8"),
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
+       [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
 keep = {"/book/"}   # pages whose visible content did not change in this pass keep their date
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
