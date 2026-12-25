@@ -140,6 +140,163 @@ p { margin: 0 0 1em; }
   .hero-bleed::before { background: linear-gradient(180deg, rgba(30,27,23,.55) 0%, rgba(30,27,23,.72) 100%); }
 }
 
+/* ─── Home: intro card and size picker ────────────────────────── */
+.two { padding-bottom: 0; }
+.two-cards { display: grid; grid-template-columns: 1fr 1fr; }
+.two-cards > div { padding: clamp(26px, 3.4vw, 44px); }
+.intro { background: var(--white); border: 1px solid var(--line); border-right: 0; border-radius: 2px 0 0 2px; display: flex; flex-direction: column; justify-content: space-between; }
+.intro h2 { margin-bottom: 14px; }
+.intro .lede { margin: 0; }
+.size-pick { background: var(--olive); color: var(--white); border-radius: 0 2px 2px 0; }
+.size-pick h2 { font-size: clamp(28px, 2.6vw, 34px); margin-bottom: 20px; }
+.size-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.size-tabs button { grid-column: span 2; min-height: 48px; padding: 6px 4px; background: transparent; color: var(--white); border: 1px solid #B4BEA2; border-radius: 2px; font: 500 15px/1.2 "Manrope", system-ui, sans-serif; cursor: pointer; }
+.size-tabs button:nth-child(n+4) { grid-column: span 3; }
+.size-tabs button:hover { background: var(--olive-deep); }
+.size-tabs button.on { background: var(--paper); border-color: var(--paper); color: var(--ink); font-weight: 700; }
+.size-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 0; }
+.size-prices dt { color: var(--olive-tint); font-weight: 500; }
+.size-prices dd { margin: 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.size-foot { display: flex; justify-content: space-between; align-items: center; gap: 4px 24px; flex-wrap: wrap; margin: 16px 0 0; font-size: 15px; color: var(--olive-tint); }
+.size-foot a { color: var(--white); font-weight: 600; text-underline-offset: 4px; padding: 10px 0; }
+@media (max-width: 820px) {
+  .two-cards { grid-template-columns: 1fr; }
+  .intro { border-right: 1px solid var(--line); border-bottom: 0; border-radius: 2px 2px 0 0; }
+  .size-pick { border-radius: 0 0 2px 2px; }
+}
+@media (max-width: 560px) {
+  .size-prices { grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
+  .size-prices div { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; }
+  .size-prices div + div { border-top: 1px solid #7F8D6B; }
+  .size-foot { margin-top: 8px; }
+}
+
+/* ─── Home: what's in the room ────────────────────────────────── */
+.room { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.room-photo { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px; background: var(--sand); }
+.room-photo img { width: 100%; height: 100%; object-fit: cover; }
+.room-photo button { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; background: none; border: 0; cursor: pointer; }
+.room-photo button::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--white); border: 5px solid var(--olive); }
+.room-photo button:hover::before { background: var(--olive-tint); }
+.room-ring { position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 200vmax rgba(30,27,23,.62); opacity: 0; pointer-events: none; }
+.room-ring.on { opacity: 1; }
+.room-text h2 { margin-bottom: 16px; }
+.room-text > p:last-child { color: var(--ink-soft); margin: 22px 0 0; max-width: 52ch; }
+.room-list { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.room-list li { border-bottom: 1px solid var(--line); }
+.room-list button { display: block; width: 100%; min-height: 52px; padding: 8px 0; background: none; border: 0; color: var(--ink); text-align: left; font: 500 clamp(22px, 2vw, 26px)/1.2 "Cormorant Garamond", Georgia, serif; cursor: pointer; }
+.room-list button:hover { color: var(--olive); }
+.room-list button[aria-pressed=true] { background: var(--olive); color: var(--white); padding-left: 16px; }
+.walk { margin-top: clamp(48px, 6vw, 80px); }
+.walk-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 28px; margin-bottom: 20px; }
+.walk-head p { margin: 0; display: flex; gap: 28px; }
+.walk-head a, .levels-foot a { color: var(--olive-deep); font-weight: 600; text-underline-offset: 4px; }
+.walk-head a { padding: 8px 0; }
+.walk-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.walk-rail figure { margin: 0; }
+.walk-rail img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+.walk-rail figcaption, .made figcaption { margin-top: 10px; font-size: 15px; color: var(--ink-soft); }
+
+/* ─── Home: package levels ────────────────────────────────────── */
+.levels { background: var(--sand); }
+.levels-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px 40px; margin-bottom: 36px; }
+.levels-head h2 { max-width: 14em; }
+.levels-size { margin: 0; font-size: 17px; }
+.levels-size select { width: auto; min-height: 48px; margin-left: 8px; padding: 8px 44px 8px 14px; font-size: 17px; font-weight: 600; background-color: var(--white); border-color: var(--ink-soft); }
+.stairs { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; }
+.stair { display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 36px); background: var(--white); min-height: 370px; }
+.stair[data-tier=lux] { min-height: 470px; border-radius: 0 2px 2px 0; background: var(--olive-tint); }
+.stair[data-tier=premium] { min-height: 420px; }
+.stair[data-tier=standard] { background: var(--paper); }
+.stair h3 { font-size: clamp(30px, 3vw, 38px); }
+.stair-price { margin: 14px 0 0; color: var(--ink-soft); }
+.stair-price b { font-size: clamp(30px, 3.2vw, 42px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stair-pay { margin: 0; color: var(--olive-deep); font-weight: 600; }
+.stair ul { margin: 20px 0 24px; padding: 0; list-style: none; }
+.stair li { padding: 7px 0; }
+.stair li + li { border-top: 1px solid var(--line); }
+.stair .btn { margin-top: auto; text-align: center; }
+.levels-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(32px, 6vw, 80px); margin-top: 32px; font-size: 15px; color: var(--ink-soft); }
+.levels-foot p { margin: 0; }
+.levels-foot strong { color: var(--ink); }
+
+/* ─── Home: joinery, from factory to home ─────────────────────── */
+.made { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 4vw, 48px) clamp(32px, 6vw, 80px); }
+.made figure { margin: 0; }
+.made img { width: 100%; object-fit: cover; border-radius: 2px; }
+.made-home { grid-row: span 2; }
+.made-home img { aspect-ratio: 4 / 5; }
+.made-text { align-self: center; }
+.made-text h2 { margin-bottom: 18px; }
+.made-factory { align-self: end; }
+.made-factory img { aspect-ratio: 4 / 3; object-position: 50% 62%; }
+
+/* ─── Home: the five steps ────────────────────────────────────── */
+.path { background: var(--olive); color: var(--white); }
+.path-steps { list-style: none; margin: clamp(36px, 5vw, 60px) 0 44px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.path-steps li { position: relative; padding: 30px 22px 0 0; border-top: 1px solid #B4BEA2; }
+.path-steps li::before { content: ""; position: absolute; top: -8px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--olive); border: 2px solid #B4BEA2; }
+.path-steps li:first-child::before { background: var(--white); border-color: var(--white); }
+.path-steps h3 { font-size: clamp(23px, 2vw, 27px); margin-bottom: 10px; }
+.path-steps p { margin: 0; color: var(--olive-tint); }
+.btn-light { background: var(--paper); color: var(--ink); }
+.btn-light:hover { background: var(--white); color: var(--ink); }
+
+/* ─── Home: other services, closing ───────────────────────────── */
+.more { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.more-list { list-style: none; margin: 34px 0 0; padding: 0; }
+.more-list a { display: block; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.more-list li:last-child a { border-bottom: 1px solid var(--line); }
+.more-list b { display: block; font: 500 clamp(28px, 3vw, 38px)/1.1 "Cormorant Garamond", Georgia, serif; }
+.more-list span { display: block; margin-top: 6px; color: var(--ink-soft); }
+.more-list a:hover b { color: var(--olive); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.more-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 2px; overflow: hidden; background: var(--sand); }
+.more-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.more-photo img.on { opacity: 1; }
+.areas { margin-top: 28px; color: var(--ink-soft); }
+.areas a { color: var(--olive-deep); font-weight: 600; text-underline-offset: 4px; }
+.close { background: var(--olive-tint); }
+.close-in { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.close h2 { margin-bottom: 26px; }
+.close .lede { margin-bottom: 14px; color: var(--ink); }
+.close figure { margin: 0; }
+.close img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.close-sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+.close-sizes a { display: flex; align-items: center; min-height: 52px; padding: 8px 20px; background: var(--white); border: 1px solid var(--olive); border-radius: 2px; font-weight: 600; text-decoration: none; }
+.close-sizes a:hover { background: var(--olive); color: var(--white); }
+.close-note { margin: 20px 0 0; max-width: 52ch; color: var(--ink-soft); }
+.room button:focus-visible, .more-list a:focus-visible, .close-sizes a:focus-visible, .walk-rail:focus-visible { outline: 2px solid var(--olive-deep); outline-offset: 3px; }
+@media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+  .room-ring { transition: opacity .3s, left .45s cubic-bezier(.2,.65,.2,1), top .45s cubic-bezier(.2,.65,.2,1), width .45s cubic-bezier(.2,.65,.2,1); }
+  .more-photo img { transition: opacity .4s; }
+}
+@media (max-width: 820px) {
+  .room, .made, .more, .close-in, .levels-foot { grid-template-columns: 1fr; }
+  .room { gap: 18px; }
+  .room-text { display: contents; }
+  .room-text h2 { order: -2; margin: 0; }
+  .room-text .lede { order: -1; margin: 0; }
+  .room-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin: 0; }
+  .room-list button { font-size: 20px; line-height: 1.1; height: 100%; }
+  .room-list button[aria-pressed=true] { padding-left: 10px; }
+  .room-text > p:last-child { margin: 0; }
+  .more-photo { display: none; }
+  .walk-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
+  .walk-rail figure { flex: 0 0 68%; scroll-snap-align: start; }
+  .stairs { grid-template-columns: 1fr; }
+  .stair, .stair[data-tier] { min-height: 0; }
+  .stair ul { margin: 12px 0 18px; }
+  .made-home { grid-row: auto; order: 2; }
+  .made-factory { order: 3; }
+  .made-home img { aspect-ratio: 1; object-position: 50% 45%; }
+  .path-steps { grid-template-columns: 1fr; margin-bottom: 32px; }
+  .path-steps li { border-top: 0; border-left: 1px solid #B4BEA2; padding: 0 0 26px 26px; }
+  .path-steps li:last-child { border-color: transparent; padding-bottom: 0; }
+  .path-steps li::before { top: 5px; left: -8px; }
+  .path-steps h3 { margin-bottom: 4px; }
+  .close img { aspect-ratio: 1; object-position: 50% 60%; }
+}
+
 /* ─── Package cards (home) ────────────────────────────────────── */
 .pkgs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .pkg { display: block; text-decoration: none; color: inherit; background: var(--white); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; transition: transform .2s, box-shadow .2s, border-color .2s; }

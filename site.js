@@ -13,8 +13,12 @@
   var groups = [
     { sel: '.hero .eyebrow, .hero h1, .hero .lede, .hero-actions', dir: 'left',  stagger: 110 },
     { sel: '.hero-img',                                             dir: 'right', stagger: 0, delay: 200 },
+    // home page
+    { sel: '.intro, .room-photo, .made-home',                          dir: 'left',  stagger: 0 },
+    { sel: '.size-pick, .room-text, .made-text, .made-factory, .more-photo, .close figure', dir: 'right', stagger: 0, delay: 120 },
+    { sel: '.walk-rail figure, .stairs > .stair, .path-steps > li, .more-list > li, .close-sizes > a', dir: 'up', stagger: 110 },
     { sel: '.band .stat',                                           dir: 'up',    stagger: 90 },
-    { sel: '.section .eyebrow, .section h1, .section h2, .section .lede, .section-tight .eyebrow, .section-tight h2', dir: 'up', stagger: 80, skipIn: '.split, .form-card, .card, .tier' },
+    { sel: '.section .eyebrow, .section h1, .section h2, .section .lede, .section-tight .eyebrow, .section-tight h2', dir: 'up', stagger: 80, skipIn: '.split, .form-card, .card, .tier, .intro, .size-pick, .room, .made' },
     { sel: '.grid-3 > .card, .grid-2 > .card, .tiers > .tier, .extras > .extra, .values > *, .pkgs > .pkg', dir: 'up', stagger: 110 },
     { sel: '.split > .img',                                         dir: 'left',  stagger: 0 },
     { sel: '.split > :first-child',                                 dir: 'left',  stagger: 0 },
@@ -22,7 +26,7 @@
     { sel: '.gallery figure, .home-gallery > a',                    dir: 'up',    stagger: 70, wrap: 6 },
     { sel: '.strip span',                                           dir: 'up',    stagger: 30 },
     { sel: '.form-card, .tier-tabs, .profile, .ptable, .hint',               dir: 'up',    stagger: 0, skipIn: '.form-card .hint' },
-    { sel: '.section .btn',                                         dir: 'up',    stagger: 0, delay: 150, skipIn: '.tier, .card' }
+    { sel: '.section .btn',                                         dir: 'up',    stagger: 0, delay: 150, skipIn: '.tier, .card, .intro, .stair, .made' }
   ];
 
   var seen = new Set();

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612241920" />
+<link rel="stylesheet" href="/styles.min.css?v=202612251446" />
 <!-- seo:start -->
 <link rel="canonical" href="https://nuwahinteriors.ae/enquire/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -43,7 +43,7 @@
 .choices.start{grid-template-columns:1fr}
 @media (min-width:560px){.choices.start{grid-template-columns:repeat(3,1fr)}}
 </style>
-<!-- seo:end --><script src="/site.min.js?v=202612241920" defer></script>
+<!-- seo:end --><script src="/site.min.js?v=202612251446" defer></script>
 </head>
 <body>
 
@@ -261,6 +261,15 @@
       track("enquiry_send_failed", { error_message: String((err && err.message) || err).slice(0, 90) });
     }
   });
+
+  // Arriving with a unit from the home page (/enquire/?unit=b2): that choice is already made.
+  (function () {
+    const unit = { studio: "Studio", b1: "1 Bedroom", b2: "2 Bedroom", b3: "3 Bedroom", b4: "4 or more Bedrooms" }[new URLSearchParams(window.location.search).get("unit")];
+    if (!unit) return;
+    const input = form.querySelector('input[name="unitType"][value="' + unit + '"]');
+    input.checked = true; input.closest(".choice").classList.add("selected");
+    updateProgress();
+  })();
 </script>
 </body>
 </html>
