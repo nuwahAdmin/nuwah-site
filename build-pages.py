@@ -532,6 +532,7 @@ page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
 
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
+UPDATED_ON = {"/privacy/": "25 December 2026"}   # pages changed since then
 def legal(path, title, desc, h1, body):
     page(path, title, desc, """<section class="section still">
   <div class="wrap prose">
@@ -541,7 +542,7 @@ def legal(path, title, desc, h1, body):
 %s
     <p class="hint" style="margin-top:36px"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a></p>
   </div>
-</section>""" % (h1, UPDATED, body))
+</section>""" % (h1, UPDATED_ON.get(path, UPDATED), body))
 
 legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors collects, uses and protects the personal details you share through our website, enquiry form, bookings and payments.", "Privacy policy", """
     <p>This policy explains what personal data Nuwah Interiors collects through nuwahinteriors.ae, why, and what you can ask us to do with it. Nuwah Interiors is the trading name of Nuwah Technical Services L.L.C, Business Bay, Dubai, United Arab Emirates ("Nuwah", "we").</p>
@@ -550,14 +551,14 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
       <li><strong>Enquiries.</strong> Your name, contact number, email if you give it, unit type, location and anything you write in the message.</li>
       <li><strong>Bookings and payments.</strong> Your name, phone, email, area and address of the unit, the package chosen, notes, and the status and reference of your payment. Card details are entered with Stripe or Tamara and never reach Nuwah.</li>
       <li><strong>Messages.</strong> What you send us by WhatsApp, phone or email.</li>
-      <li><strong>Website use.</strong> Google Analytics records pages visited, device and browser type, approximate location and how you reached the site, using cookies.</li>
+      <li><strong>Website use.</strong> We use Google Analytics cookies to collect general information about how visitors use the site, such as pages viewed, buttons tapped and forms started, together with device and browser type, approximate location and how you reached the site. We collect only what we need to improve your experience and measure our advertising.</li>
     </ul>
     <h2>How we use it</h2>
     <ul>
       <li>To reply to your enquiry, arrange a site visit and prepare a quotation.</li>
       <li>To process your booking, payment, delivery and any refund.</li>
       <li>To keep the accounting and tax records the law requires.</li>
-      <li>To understand how the website is used and measure our advertising.</li>
+      <li>To understand how the website is used, improve your experience and measure our advertising.</li>
     </ul>
     <p>We do not sell your data.</p>
     <h2>Photos and videos of our work</h2>
@@ -569,7 +570,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <h2>How long we keep it</h2>
     <p>Enquiries are kept for as long as we need them to follow up with you. Project, booking and payment records are kept for as long as UAE accounting and tax rules require.</p>
     <h2>Cookies</h2>
-    <p>The site uses Google Analytics cookies to count visits and measure advertising. You can block or delete cookies in your browser settings and the site will still work.</p>
+    <p>The site uses Google Analytics cookies to understand how it is used, improve your experience and measure advertising. You can block or delete cookies in your browser settings and the site will still work.</p>
     <h2>Your choices</h2>
     <p>You can ask for a copy of the data we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971505330132">+971 50 533 0132</a>. We handle personal data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.</p>
     <h2>Changes</h2>
