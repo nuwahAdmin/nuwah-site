@@ -1,3 +1,7 @@
+/* Visitor tracking lives in its own file so it survives layout changes. Any page without site.js needs
+   <script src="/track.js" defer></script> instead. */
+(function () { var s = document.createElement('script'); s.src = '/track.js'; document.head.appendChild(s); })();
+
 /* Nuwah Interiors — scroll-reveal animations.
    Elements are only hidden once this script runs, so if JS fails the page shows normally. */
 (function () {
