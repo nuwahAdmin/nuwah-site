@@ -19,7 +19,7 @@ WA = "https://wa.me/971585511964?text=Hi%20Nuwah%2C%20I%27m%20messaging%20from%2
 FOOTER = """<footer class="footer">
   <div class="wrap">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
-    <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
+    <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/guides/cost-to-furnish-1-bedroom-dubai/">1-bedroom cost guide</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
     <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971505330132">+971 50 533 0132</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
     <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
@@ -65,6 +65,8 @@ def patch(h, rel):
         for name, slug in [("Belgravia Heights", "belgravia-heights"), ("Grande Downtown", "grande-downtown"), ("Lawnz by Danube", "lawnz-by-danube"),
                            ("Azizi Fawad", "azizi-fawad"), ("Onyx", "onyx"), ("Office, Deira · 6,000 sqft", "deira-office")]:
             h = h.replace("<span>%s</span>" % name, '<span><a href="/projects/%s/">%s</a></span>' % (slug, name))
+    if key == "packages/index.html" and "/guides/" not in h.split("<footer")[0]:
+        h = h.replace("Fit-out works are not included in furniture packages and are quoted separately.</p>", 'Fit-out works are not included in furniture packages and are quoted separately. Working out a budget? <a href="/guides/cost-to-furnish-1-bedroom-dubai/" style="color:var(--olive);font-weight:600">See what a 1-bedroom costs in full</a>.</p>', 1)
     if key == "enquire/index.html" and "consent" not in h:
         h = h.replace('<p class="error" id="error">', '<p class="hint consent" style="margin:14px 0 0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. We use your details only to reply to your enquiry.</p>\n          <p class="error" id="error">', 1)
     return h
@@ -215,7 +217,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
     <p class="eyebrow">What you get</p>
     <h2 style="margin-bottom:28px">Everything a guest-ready unit needs.</h2>
     <div class="grid-3">
-      <div class="card"><h3>Complete furniture</h3><ul><li>Bed, mattress and linen</li><li>Sofa and dining</li><li>Curtains and carpet</li><li>Lighting, artwork and styling</li></ul></div>
+      <div class="card"><h3>Complete furniture</h3><ul><li>Bed and mattress</li><li>Sofa and dining</li><li>Curtains and carpet</li><li>Lighting, artwork and styling</li></ul></div>
       <div class="card"><h3>Household and DTCM add-on</h3><ul><li>Kitchenware</li><li>Safe box</li><li>First-aid kit</li><li>Iron and iron board</li></ul></div>
       <div class="card"><h3>Ready for listing</h3><ul><li>Property staging</li><li>Photographed at handover</li><li>Furnished to holiday-home standard</li><li>Batch furnishing for operators</li></ul></div>
     </div>
@@ -530,6 +532,161 @@ page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
 """ + cta("Your space. Our next project.", "Tell us the unit type and location. We'll come back with scope and a site visit."),
      case_crumbs([("Home", "/"), ("Projects", "/projects/")]))
 
+# ───────────────────────── 5c. cost guide: 1 bedroom ─────────────────────────
+# Package prices and the furniture list follow the 1BHK package PDF (Dec 2026).
+# IKEA prices were read on ikea.com/ae on GUIDE_CHECKED: re-check them when updating, then change both dates.
+GUIDE = "/guides/cost-to-furnish-1-bedroom-dubai/"
+GUIDE_DATE, GUIDE_CHECKED = "2026-12-26", "26 December 2026"
+B1 = {"Standard": 22000, "Premium": 26000, "Lux": 38000}
+B1_EXTRAS = [("Small appliances", 3200, "Smart TV, microwave, kettle, toaster, espresso machine, vacuum cleaner, iron and hair dryer"),
+             ("Big appliances", 7000, "Fridge, washing machine, dishwasher and gas cooker"),
+             ("Household and DTCM items", 2800, "Pots and pans, duvet and protectors, safe box, first-aid kit, luggage rack, ironing board, drying rack, cleaning kit and more")]
+BASKET = [  # item, lower price, its product, higher price, its product
+    ("3-seat sofa", 995, "Saltmyran", 3495, "Äpplaryd"),
+    ("Armchair", 245, "Poäng", 995, "Stockholm 2025"),
+    ("Coffee table", 249, "Holmerud", 799, "Tonstad"),
+    ("Side table", 129, "Burvik", 295, "Äsperöd"),
+    ("Dining table and 6 chairs", 1185, "Vihals", 3165, "Tonstad / Krylbo"),
+    ("TV bench", 395, "Kallax", 1295, "Tonstad"),
+    ("Double bed, 160 cm", 695, "Slattum", 1995, "Malm ottoman"),
+    ("Mattress, 160 cm", 895, "Vesteröy", 1795, "Vågstranda"),
+    ("Chest of drawers and mirror", 549 + 145, "Lillberget, Lindbyn", 1195 + 345, "Rådmansö, Hovet"),
+    ("2 bedside lamps", 2 * 49, "Storsegel", 2 * 179, "Dejsa"),
+    ("2 large rugs", 2 * 399, "Växelfel", 2 * 1199, "Vollerslev"),
+    ("Blackout and sheer curtains, 3 pairs of each", 3 * (149 + 119), "Majgull, Hällebräcka", 3 * (349 + 119), "Lönnstävmal, Hällebräcka"),
+    ("2 pendant lights", 2 * 99, "Sjömakt", 2 * 299, "Skymningen"),
+]
+aed = lambda n: "AED\u00a0{:,}".format(n)   # no line break inside a price
+low, high = sum(b[1] for b in BASKET), sum(b[3] for b in BASKET)
+about = lambda n: aed(int(round(n, -2)))
+extras = sum(x[1] for x in B1_EXTRAS)
+
+vis, ld = faq([
+    ("How much does it cost to furnish a 1-bedroom apartment in Dubai?", "With a Nuwah package, from %s for the furniture, curtains, rugs, lighting and styling, or from %s with every appliance and household item added. Buying the main pieces yourself at IKEA comes to about %s to %s before delivery, assembly, artwork and appliances, at prices checked on %s." % (aed(B1["Standard"]), aed(B1["Standard"] + extras), about(low), about(high), GUIDE_CHECKED)),
+    ("Is the TV included?", "The TV wall is included in every tier. The TV itself comes with the small appliances add-on, at %s for a 1-bedroom." % aed(B1_EXTRAS[0][1])),
+    ("How long does it take?", "From 15 days after you confirm. Your delivery date is agreed once the scope is confirmed."),
+    ("Can I pay in instalments?", "Yes. You can pay for a 1-bedroom package online in one go or split it in 2, 3 or 4 payments with Tamara, with no interest and no late fees. In 4 payments, Standard is %s each time." % aed(B1["Standard"] // 4)),
+    ("Is VAT included?", "Yes. All our package prices include 5% VAT. Your final price is confirmed in your quotation after the site visit."),
+    ("What if my apartment has a study or a maid's room?", "Tell us when you enquire. The 1-bedroom package covers the living and dining area and one bedroom, so an extra room is quoted separately."),
+])
+
+def guide_article():
+    import json
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@type": "Article",
+        "headline": "What it costs to furnish a 1-bedroom in Dubai", "datePublished": GUIDE_DATE, "dateModified": GUIDE_DATE,
+        "image": "https://nuwahinteriors.ae/assets/web/work-66.webp", "mainEntityOfPage": "https://nuwahinteriors.ae" + GUIDE,
+        "author": {"@type": "Organization", "name": "Nuwah Interiors", "url": "https://nuwahinteriors.ae/"},
+        "publisher": {"@id": "https://nuwahinteriors.ae/#business"}}, separators=(",", ":"))
+
+page(GUIDE, "Cost to Furnish a 1-Bedroom in Dubai | Nuwah Interiors",
+     "What it costs to furnish a 1-bedroom apartment in Dubai: real package prices from %s, a priced shopping list for doing it yourself, and the extras to budget for." % aed(B1["Standard"]).replace("\u00a0", " "),
+"""<section class="section case-top">
+  <div class="wrap split">
+    <div>
+      <h1 style="margin-bottom:22px">What it costs to furnish a <span class="nb">1-bedroom</span> in Dubai.</h1>
+      <p class="lede">Our complete 1-bedroom packages cost <strong>""" + aed(B1["Standard"]) + " to " + aed(B1["Lux"]) + """</strong>, including VAT, delivery and installation. With all appliances and household items, the total starts at """ + aed(B1["Standard"] + extras) + """.</p>
+      <p class="lede">You can spend less by shopping yourself. We priced that too, so you can compare the two.</p>
+      <div class="hero-actions"><a class="btn" href="/enquire/?unit=b1">Get a price for your unit</a><a class="btn btn-ghost" href="/packages/#b1">See the 1-bedroom packages</a></div>
+      <p class="hint" style="margin:22px 0 0">Prices checked """ + GUIDE_CHECKED + """.</p>
+    </div>
+    <div class="img"><img src="/assets/web/work-66-800.webp" alt="Open living and dining area with a round table, cream sofa and green cushions, furnished by Nuwah Interiors" /></div>
+  </div>
+</section>
+
+<section class="section-tight" style="background:var(--sand)">
+  <div class="wrap">
+    <h2 style="margin-bottom:14px">Three levels, one furniture list.</h2>
+    <p class="lede" style="margin-bottom:28px">Every tier has the same pieces. You pay more for better materials and more joinery.</p>
+    <div><table class="ptable gtiers">
+      <thead><tr><td></td><th scope="col">Standard</th><th scope="col">Premium</th><th scope="col">Lux</th></tr></thead>
+      <tbody>
+        <tr class="gprice"><th scope="row">Price</th>""" + "".join("<td>%s</td>" % aed(v) for v in B1.values()) + """</tr>
+        <tr><th scope="row">In 4 payments</th>""" + "".join("<td>4 × %s</td>" % aed(v // 4) for v in B1.values()) + """</tr>
+        <tr><th scope="row">Furniture</th><td>Standard grade</td><td>Premium grade</td><td>Premium grade</td></tr>
+        <tr><th scope="row">Table tops</th><td>Wood or ceramic</td><td>High-end ceramic or wood veneer</td><td>Marble and micro-topping</td></tr>
+        <tr><th scope="row">Living room wall</th><td>Joinery with LED lighting</td><td>Joinery with LED lighting</td><td>Joinery with LED lighting</td></tr>
+        <tr><th scope="row">Behind the bed</th><td>Artwork</td><td>PVC panelling</td><td>Wood and PVC panelling</td></tr>
+        <tr><th scope="row">Bedroom console</th><td>Ready-made</td><td>Designed for the room</td><td>Designed for the room, all wood</td></tr>
+      </tbody>
+    </table></div>
+    <p class="ghint">Premium is """ + aed(B1["Premium"] - B1["Standard"]) + """ more than Standard and changes the furniture grade, the bed wall and the console. For most 1-bedrooms, that is the upgrade to look at first. Your final price is confirmed in your quotation after the site visit.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">What you get for that price.</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Living and dining</h3><ul><li>3-seater sofa and accent chair</li><li>Coffee table and end table</li><li>Dining table with 6 chairs</li><li>Chandelier and carpet</li><li>Sheer and blackout curtains</li><li>Cushions and decoration</li></ul></div>
+      <div class="card"><h3>Bedroom</h3><ul><li>Double bed</li><li>Pillow-top spring mattress</li><li>Console with mirror</li><li>2 side lamps, chandelier and carpet</li><li>Sheer and blackout curtains</li><li>Cushions and decoration</li></ul></div>
+      <div class="card"><h3>Not included</h3><ul><li>TV and kitchen appliances</li><li>Bed linen</li><li>Kitchenware and household items</li><li>Wardrobes, if your unit has none</li><li>Painting, flooring and other fit-out works</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="background:var(--olive-tint)">
+  <div class="wrap">
+    <h2 style="margin-bottom:14px">The full move-in cost.</h2>
+    <p class="lede" style="margin-bottom:28px">An empty unit needs more than furniture. These are our add-on prices for a 1-bedroom. Take only what you need.</p>
+    <table class="ptable gsum">
+      <tbody>
+        <tr><th scope="row">Standard package<small>All the furniture above, delivered and installed</small></th><td>""" + aed(B1["Standard"]) + """</td></tr>
+""" + "\n".join('        <tr><th scope="row">%s<small>%s</small></th><td>%s</td></tr>' % (n, d, aed(v)) for n, v, d in B1_EXTRAS) + """
+      </tbody>
+      <tfoot><tr><th scope="row">Ready to move in</th><td>""" + aed(B1["Standard"] + extras) + """</td></tr></tfoot>
+    </table>
+    <p class="ghint">The same extras bring Premium to """ + aed(B1["Premium"] + extras) + """ and Lux to """ + aed(B1["Lux"] + extras) + """. Many new apartments already have some kitchen appliances, so check before you budget for them.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap gdiy">
+    <div>
+      <h2 style="margin-bottom:18px">What if you shop for it yourself?</h2>
+      <p class="lede">We put a similar list together on IKEA's UAE website on """ + GUIDE_CHECKED + """, once with lower-priced pieces and once with nicer ones.</p>
+      <p class="lede">The lower-priced list came to <strong>about """ + about(low) + """</strong>, and the nicer one to <strong>about """ + about(high) + """</strong>.</p>
+      <p>That does not cover:</p>
+      <ul class="glist"><li>Delivery and assembly</li><li>Curtain rails, and someone to fit them</li><li>Hanging the lights, mirror and artwork</li><li>Artwork, cushions and decoration</li><li>A built-in TV wall with lighting</li><li>Your time choosing, ordering and waiting in for deliveries</li></ul>
+      <p>If the budget is tight and you have the time, doing it yourself is the cheaper way. If you want nicer pieces, a finished look and one team to deal with, a package costs about the same.</p>
+    </div>
+    <table class="ptable gbasket">
+      <caption>IKEA UAE list prices in AED</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Lower</th><th scope="col">Nicer</th></tr></thead>
+      <tbody>
+""" + "\n".join('        <tr><th scope="row">%s</th><td>%s<small>%s</small></td><td>%s<small>%s</small></td></tr>' % (n, "{:,}".format(a), an, "{:,}".format(b), bn) for n, a, an, b, bn in BASKET) + """
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>""" + "{:,}".format(low) + "</td><td>" + "{:,}".format(high) + """</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="section-tight" style="background:var(--sand)">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Which budget fits your plan?</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Renting it out long term</h3><p>Standard covers every room at the lowest price. A tenant may bring their own household items, so you can often skip that add-on.</p><p class="gfrom">From """ + aed(B1["Standard"]) + """</p></div>
+      <div class="card"><h3>Running a holiday home</h3><p>Guests choose from photos, so Premium with all three add-ons is a good starting point. Budget separately for the <a href="https://www.dubaidet.gov.ae/en/our-services/for-consumers-and-students/apply-for-a-holiday-home-permit" target="_blank" rel="noopener">Dubai holiday home permit</a> and insurance.</p><p class="gfrom">About """ + aed(B1["Premium"] + extras) + """</p></div>
+      <div class="card"><h3>Living in it yourself</h3><p>Spend on what you touch every day: the sofa, the mattress and the table. Choose Premium or Lux, and add only the appliances you are missing.</p><p class="gfrom">From """ + aed(B1["Premium"]) + """</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2 style="margin-bottom:18px">Comparing quotes? Ask these five things.</h2>
+      <ol class="glist"><li>Does the price include VAT, delivery and installation?</li><li>Are curtains, rugs and lights in it, or only furniture?</li><li>Is there a mattress, and what type is it?</li><li>How long is the warranty, and what does it cover?</li><li>What is the handover date, and when does the clock start?</li></ol>
+      <p style="margin-top:18px">Our answers: yes, all of them, a pillow-top spring mattress, one year on everything we supply, and from 15 days after you confirm.</p>
+    </div>
+    <div>
+""" + vis + """
+    </div>
+  </div>
+</section>
+
+""" + cta('Want a price for your <span class="nb">1-bedroom</span>?', "Tell us the building and what you plan to do with the unit. We'll recommend a tier and arrange a site visit.").replace('href="/enquire/"', 'href="/enquire/?unit=b1"'),
+     ld + guide_article() + case_crumbs([("Home", "/"), ("1-bedroom cost guide", GUIDE)]))
+
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
 UPDATED_ON = {"/privacy/": "25 December 2026"}   # pages changed since then
@@ -623,10 +780,10 @@ old_dates = dict(re.findall(r"<loc>https://nuwahinteriors\.ae(/[^<]*)</loc><last
 urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes/", "0.8"), ("/fit-out/", "0.8"), ("/portfolio/", "0.8"),
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
-       [("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-keep = {"/book/"}   # pages whose visible content did not change in this pass keep their date
+       [(GUIDE, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
+changed = {GUIDE, "/packages/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-   "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, old_dates.get(u, today) if u in keep else today, p) for u, p in urls) + "</urlset>\n")
+   "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")
 
 # ───────────────────────── 8. styles for the new pieces ─────────────────────────

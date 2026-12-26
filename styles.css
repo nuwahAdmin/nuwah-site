@@ -580,3 +580,38 @@ input:autofill, select:autofill, textarea:autofill { color: var(--ink); backgrou
 
 /* Small labels above the boxes on Book */
 .fl { display: block; margin: 0 0 6px; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
+
+/* ─── Cost guide ──────────────────────────────────────────────── */
+.nb { white-space: nowrap; }
+.gtiers { min-width: 0; table-layout: fixed; }
+.ptable tbody tr:last-child th { border-bottom: 0; }
+.ptable tbody th, .ptable tfoot th { font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--ink); vertical-align: top; }
+.gtiers td { vertical-align: top; }
+.ptable.gtiers thead tr td { border-bottom: 1px solid var(--line); }
+.gtiers thead th { font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gprice td { white-space: nowrap; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ghint { margin: 18px 0 0; max-width: 68ch; }
+.gsum { max-width: 760px; min-width: 0; }
+.gsum td, .gbasket td, .gbasket thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.gsum td { white-space: nowrap; vertical-align: top; font-weight: 600; }
+.ptable small { display: block; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--ink-soft); }
+.gsum tfoot, .gbasket tfoot { background: var(--olive); }
+.ptable tfoot th, .ptable tfoot td { color: var(--white); font-size: 18px; font-weight: 600; border: 0; }
+.gbasket { min-width: 0; }
+.gbasket caption { text-align: left; font-size: 14px; color: var(--ink-soft); padding-bottom: 10px; }
+.gbasket th, .gbasket td { padding: 9px 14px; }
+.gbasket td { vertical-align: top; }
+.gdiy { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.glist { margin: 0 0 1.2em; padding-left: 20px; }
+.glist li { margin-bottom: 6px; }
+.card .gfrom { margin: 16px 0 0; font-weight: 600; color: var(--olive-deep); }
+.card p { color: var(--ink-soft); font-size: 15px; margin: 0; }
+.card p a { color: var(--olive); font-weight: 600; }
+@media (max-width: 820px) {
+  .gdiy { grid-template-columns: 1fr; }
+  .gtiers th, .gtiers td { padding: 10px 6px; }
+  .gtiers thead th { font-size: 14px; }
+  .gtiers tbody th, .gtiers td { font-size: 13px; line-height: 1.4; overflow-wrap: break-word; }
+  .gtiers .gprice td { font-size: 13px; }
+  .gsum th, .gsum td, .gbasket th, .gbasket td { padding: 9px 10px; }
+}
