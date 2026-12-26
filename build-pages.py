@@ -68,7 +68,7 @@ def patch(h, rel):
     if key == "packages/index.html" and "/guides/" not in h.split("<footer")[0]:
         h = h.replace("Fit-out works are not included in furniture packages and are quoted separately.</p>", 'Fit-out works are not included in furniture packages and are quoted separately. Working out a budget? <a href="/guides/cost-to-furnish-1-bedroom-dubai/" style="color:var(--olive);font-weight:600">See what a 1-bedroom costs in full</a>.</p>', 1)
     if key == "enquire/index.html" and "consent" not in h:
-        h = h.replace('<p class="error" id="error">', '<p class="hint consent" style="margin:14px 0 0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. We use your details only to reply to your enquiry.</p>\n          <p class="error" id="error">', 1)
+        h = h.replace('<p class="error" id="error">', '<p class="hint consent" style="margin:14px 0 0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. We use your contact details only to reply to your enquiry.</p>\n          <p class="error" id="error">', 1)
     return h
 
 for rel in existing:
@@ -689,7 +689,7 @@ page(GUIDE, "Cost to Furnish a 1-Bedroom in Dubai | Nuwah Interiors",
 
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
-UPDATED_ON = {"/privacy/": "25 December 2026"}   # pages changed since then
+UPDATED_ON = {"/privacy/": "26 December 2026"}   # pages changed since then
 def legal(path, title, desc, h1, body):
     page(path, title, desc, """<section class="section still">
   <div class="wrap prose">
@@ -705,7 +705,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <p>This policy explains what personal data Nuwah Interiors collects through nuwahinteriors.ae, why, and what you can ask us to do with it. Nuwah Interiors is the trading name of Nuwah Technical Services L.L.C, Business Bay, Dubai, United Arab Emirates ("Nuwah", "we").</p>
     <h2>What we collect</h2>
     <ul>
-      <li><strong>Enquiries.</strong> Your name, contact number, email if you give it, unit type, location and anything you write in the message.</li>
+      <li><strong>Enquiries.</strong> Your name, contact number, email if you give it, unit type, location and anything you write in the message. We also keep a note of how you reached our site, such as a search or an advert.</li>
       <li><strong>Bookings and payments.</strong> Your name, phone, email, area and address of the unit, the package chosen, notes, and the status and reference of your payment. Card details are entered with Stripe or Tamara and never reach Nuwah.</li>
       <li><strong>Messages.</strong> What you send us by WhatsApp, phone or email.</li>
       <li><strong>Website use.</strong> We use Google Analytics cookies to collect general information about how visitors use the site, such as pages viewed, buttons tapped and forms started, together with device and browser type, approximate location and how you reached the site. We collect only what we need to improve your experience and measure our advertising.</li>
@@ -727,7 +727,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <h2>How long we keep it</h2>
     <p>Enquiries are kept for as long as we need them to follow up with you. Project, booking and payment records are kept for as long as UAE accounting and tax rules require.</p>
     <h2>Cookies</h2>
-    <p>The site uses Google Analytics cookies to understand how it is used, improve your experience and measure advertising. You can block or delete cookies in your browser settings and the site will still work.</p>
+    <p>The site uses Google Analytics cookies to understand how it is used, improve your experience and measure advertising. Your browser also remembers how you reached the site for up to 30 days. You can block or delete cookies and this note in your browser settings and the site will still work.</p>
     <h2>Your choices</h2>
     <p>You can ask for a copy of the data we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971505330132">+971 50 533 0132</a>. We handle personal data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.</p>
     <h2>Changes</h2>

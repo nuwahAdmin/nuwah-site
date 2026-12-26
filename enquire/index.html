@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="/styles.min.css?v=202612261750" />
+<link rel="stylesheet" href="/styles.min.css?v=202612262158" />
 <!-- seo:start -->
 <link rel="canonical" href="https://nuwahinteriors.ae/enquire/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -43,7 +43,7 @@
 .choices.start{grid-template-columns:1fr}
 @media (min-width:560px){.choices.start{grid-template-columns:repeat(3,1fr)}}
 </style>
-<!-- seo:end --><script src="/site.min.js?v=202612261750" defer></script>
+<!-- seo:end --><script src="/site.min.js?v=202612262158" defer></script>
 </head>
 <body>
 
@@ -132,7 +132,7 @@
           <div class="field"><label class="q" for="message">Anything you'd like to add <span class="opt">Optional</span></label><textarea id="message" name="message" placeholder="Project, timeline, floor plan details…"></textarea></div>
 
           <button type="submit" class="btn submit" id="submitBtn">Send enquiry</button>
-          <p class="hint consent" style="margin:14px 0 0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. We use your details only to reply to your enquiry.</p>
+          <p class="hint consent" style="margin:14px 0 0">By sending this form you agree to our <a href="/privacy/">privacy policy</a>. We use your contact details only to reply to your enquiry.</p>
           <p class="error" id="error">Please complete the required fields before sending.</p>
         </form>
       </div>
@@ -244,6 +244,8 @@
     payload.append("email", email);
     payload.append("message", message);
     payload.append("submittedAt", new Date().toISOString());
+    // How the visitor reached the site (track.js); covered in the privacy policy. Must never stop an enquiry.
+    try { payload.append("source", window.nuwahSource ? window.nuwahSource() : ""); } catch (e3) {}
 
     try {
       // The script replies "ok" only after the enquiry is saved in the sheet. Anything else counts as not sent.

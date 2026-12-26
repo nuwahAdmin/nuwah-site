@@ -2,6 +2,7 @@
    Loaded on every page. It listens to the page as a whole, so it keeps working when the layout changes.
 
    PRIVACY: only which field was used is ever sent, never what was typed. Do not add names, numbers, emails or messages.
+   The one thing kept for an enquiry is how the visitor reached the site (see "How this visitor reached the site").
    GOOGLE ADS: these events are for GA4 reports only. Do not mark them as key events or import them into Google Ads.
 
    Events
@@ -63,6 +64,50 @@
     var s = el.closest('section, [data-track-section]');
     return (s && sectionName(s)) || 'page';
   }
+
+  // ---- How this visitor reached the site (ad, search, other site) ----
+  // Kept in this browser for 30 days and sent only with an enquiry the visitor submits (see /enquire/).
+  // Never sent to GA4. Click ids (gclid etc.) are not kept. The privacy page describes this: keep them in step.
+  var CAMPAIGNS = { '24665255481': 'Search - Furniture packages Dubai', '24582233453': 'Furnish Now, Pay Later' };
+  var KEEP = 30 * 24 * 60 * 60 * 1000;
+  function arrival() {
+    var q = new URLSearchParams(location.search), id = q.get('gad_campaignid') || '';
+    var tidy = function (v) { return clean(v).replace(/[^\w .,&+-]/g, '').slice(0, 60); };
+    if (id || q.get('gclid') || q.get('gbraid') || q.get('wbraid')) {
+      return { ad: true, name: 'Google ad: ' + (CAMPAIGNS[id] || (/^\d+$/.test(id) ? 'campaign ' + id : 'campaign not given')) };
+    }
+    if (q.get('utm_source')) {
+      return { name: 'Link: ' + ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return tidy(q.get(k)); }).filter(Boolean).join(' / ') };
+    }
+    var host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+    if (!host || host === location.hostname.replace(/^www\./, '') || /(^|\.)(stripe\.com|tamara\.co)$/.test(host)) return null;
+    if (/^google\.[a-z.]+$/.test(host)) return { name: 'Google search (not an ad)' };
+    return { name: 'Website: ' + host.slice(0, 60) };
+  }
+  function readSource() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem('nuwah_source')) || {}; } catch (e) {}
+    ['last', 'ad'].forEach(function (k) { if (s[k] && !(Date.now() - s[k].at < KEEP)) delete s[k]; });
+    return s;
+  }
+  var saved = readSource(), came = paymentPage ? null : arrival();
+  if (came) {
+    saved.last = { name: came.name, page: path.slice(0, 60), at: Date.now() };
+    if (came.ad) saved.ad = saved.last;
+  }
+  try { localStorage.setItem('nuwah_source', JSON.stringify(saved)); } catch (e) {}
+  // One line for the enquiry sheet, times in Dubai.
+  window.nuwahSource = function () {
+    function line(v) {
+      var when = new Date(v.at).toLocaleString('en-GB', { timeZone: 'Asia/Dubai', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      return v.name + ', opened ' + v.page + ' on ' + when;
+    }
+    if (!saved.last) return 'Direct or unknown';
+    var out = line(saved.last);
+    if (saved.ad && saved.ad.at !== saved.last.at) out += '; earlier ' + line(saved.ad);
+    return out;
+  };
 
   // Which package an element belongs to: attributes first, then the link, then the card's own wording.
   function packageOf(el) {
