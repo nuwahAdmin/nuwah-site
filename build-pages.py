@@ -14,7 +14,7 @@ def wr(p, s):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f: f.write(s)
 
-WA = "https://wa.me/971505330132?text=Hi%20Nuwah%2C%20I%27d%20like%20to%20furnish%20my%20unit."
+WA = "https://wa.me/971585511964?text=Hi%20Nuwah%2C%20I%27m%20messaging%20from%20your%20website.%20I%27d%20like%20to%20furnish%20my%20unit."
 
 FOOTER = """<footer class="footer">
   <div class="wrap">
