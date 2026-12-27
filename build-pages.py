@@ -59,7 +59,7 @@ def patch(h, rel):
     # links to the project pages (case studies)
     key = rel.replace("\\", "/")
     if key == "index.html" and "/projects/" not in h.split("<footer")[0]:
-        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 50 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 50 photos</a></div>')
+        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 57 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 57 photos</a></div>')
     if key == "portfolio/index.html" and "/projects/" not in h.split("<footer")[0]:
         h = h.replace("Tap any image to view it full size.</p>", 'Tap any image to view it full size, or <a href="/projects/" style="color:var(--olive);font-weight:600">see selected projects room by room</a>.</p>')
         for name, slug in [("Belgravia Heights", "belgravia-heights"), ("Grande Downtown", "grande-downtown"), ("Lawnz by Danube", "lawnz-by-danube"),
@@ -208,7 +208,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
       <p class="lede">Over four years we have furnished more than 400 units for landlords and holiday-home operators across Dubai.</p>
       <div class="hero-actions"><a class="btn" href="/packages/">See the packages</a><a class="btn btn-ghost" href="/enquire/">Start an enquiry</a></div>
     </div>
-    <div class="img"><img src="/assets/web/work-46-800.webp" alt="Furnished studio bedroom prepared for holiday letting by Nuwah Interiors" /></div>
+    <div class="img"><img src="/assets/web/work-91-800.webp" alt="Furnished bedroom prepared for holiday letting by Nuwah Interiors" /></div>
   </div>
 </section>
 
@@ -259,7 +259,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
 
 # ───────────────────────── 5. area pages ─────────────────────────
 AREAS = [
- dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(22, 47, 79, 42),
+ dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(22, 93, 79, 42),
       desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished from 15 days by Nuwah Interiors, from AED 16,000.",
       h1="Furnishing and fit-out on Palm Jumeirah.",
       p1="Palm Jumeirah is one of the strongest short-stay addresses in Dubai, and guests paying Palm rates expect the interior to match the view. We furnish apartments along the trunk and villas on the fronds as complete packages, styled and photographed at handover.",
@@ -267,7 +267,7 @@ AREAS = [
       cards=[("Sea-view apartments", "Premium and Lux tiers suit most Palm apartments: upgraded furniture grade, feature walls and lighting built around the view."),
              ("Older units", "Renovation and furnishing as one project, so a dated apartment is brought up to standard and let without a second contractor."),
              ("Holiday lets", "Household and DTCM add-on included on request, so the unit is ready for inspection and guests.")]),
- dict(slug="emaar-beachfront", name="Emaar Beachfront", photos=(33, 63, 71, 10),
+ dict(slug="emaar-beachfront", name="Emaar Beachfront", photos=(33, 92, 71, 10),
       desc="Just received keys at Emaar Beachfront? Nuwah Interiors furnishes 1 to 4-bedroom apartments from 15 days, with complete packages and clear prices in AED.",
       h1="Furniture packages for Emaar Beachfront.",
       p1="Emaar Beachfront apartments are handed over unfurnished, and most owners want them earning quickly. We deliver the full set from 15 days after confirmation: beds, sofas, dining, curtains, lighting, artwork and styling.",
@@ -275,7 +275,7 @@ AREAS = [
       cards=[("New handovers", "Book a site visit as soon as you have keys. We measure, confirm the tier and start production."),
              ("Short-term rentals", "Furnished to holiday-home standard, with the household add-on and photos ready for your listing."),
              ("Owner-occupied", "Prefer something more personal? Our design team can adapt a package or design the unit from scratch.")]),
- dict(slug="dubai-hills", name="Dubai Hills Estate", photos=(27, 53, 72, 20),
+ dict(slug="dubai-hills", name="Dubai Hills Estate", photos=(27, 94, 72, 20),
       desc="Furnishing and fit-out for Dubai Hills Estate apartments and villas. Complete furniture packages, bespoke joinery and renovation by Nuwah Interiors.",
       h1="Furnishing and fit-out in Dubai Hills Estate.",
       p1="Dubai Hills Estate is a family community of park-side apartments, townhouses and villas, with many owners living in the home themselves or letting long-term. We have furnished units here including at Park Point.",
@@ -299,7 +299,7 @@ AREAS = [
       cards=[("Studios and 1-beds", "Standard packages from AED 16,000 for a studio and AED 22,000 for a one-bedroom."),
              ("Batch furnishing", "Several units in one building furnished together for operators and landlords."),
              ("Office fit-out", "Partitions, ceilings, reception and meeting-room joinery, built to drawing.")]),
- dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(38, 54, 78, 21),
+ dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(90, 54, 78, 21),
       desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let from 15 days by Nuwah Interiors, with Tamara instalments.",
       h1="Furniture packages for JVC.",
       p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages have clear prices and are delivered from 15 days after confirmation.",
