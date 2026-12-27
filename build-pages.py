@@ -59,7 +59,7 @@ def patch(h, rel):
     # links to the project pages (case studies)
     key = rel.replace("\\", "/")
     if key == "index.html" and "/projects/" not in h.split("<footer")[0]:
-        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 88 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 88 photos</a></div>')
+        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 50 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 50 photos</a></div>')
     if key == "portfolio/index.html" and "/projects/" not in h.split("<footer")[0]:
         h = h.replace("Tap any image to view it full size.</p>", 'Tap any image to view it full size, or <a href="/projects/" style="color:var(--olive);font-weight:600">see selected projects room by room</a>.</p>')
         for name, slug in [("Belgravia Heights", "belgravia-heights"), ("Grande Downtown", "grande-downtown"), ("Lawnz by Danube", "lawnz-by-danube"),
@@ -237,7 +237,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
   <div class="wrap">
     <p class="eyebrow">Delivered units</p>
     <div class="gallery">
-      """ + photo(8, "Living room furnished for a holiday rental by Nuwah Interiors") + photo(52, "Bedroom furnished for a holiday rental by Nuwah Interiors") + photo(70, "Dining area and kitchen furnished by Nuwah Interiors") + """
+      """ + photo(8, "Living room furnished for a holiday rental by Nuwah Interiors") + photo(62, "Bedroom furnished for a holiday rental by Nuwah Interiors") + photo(70, "Dining area and kitchen furnished by Nuwah Interiors") + """
     </div>
   </div>
 </section>
@@ -259,7 +259,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
 
 # ───────────────────────── 5. area pages ─────────────────────────
 AREAS = [
- dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(5, 47, 67),
+ dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(22, 47, 79, 42),
       desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished from 15 days by Nuwah Interiors, from AED 16,000.",
       h1="Furnishing and fit-out on Palm Jumeirah.",
       p1="Palm Jumeirah is one of the strongest short-stay addresses in Dubai, and guests paying Palm rates expect the interior to match the view. We furnish apartments along the trunk and villas on the fronds as complete packages, styled and photographed at handover.",
@@ -267,7 +267,7 @@ AREAS = [
       cards=[("Sea-view apartments", "Premium and Lux tiers suit most Palm apartments: upgraded furniture grade, feature walls and lighting built around the view."),
              ("Older units", "Renovation and furnishing as one project, so a dated apartment is brought up to standard and let without a second contractor."),
              ("Holiday lets", "Household and DTCM add-on included on request, so the unit is ready for inspection and guests.")]),
- dict(slug="emaar-beachfront", name="Emaar Beachfront", photos=(9, 49, 69),
+ dict(slug="emaar-beachfront", name="Emaar Beachfront", photos=(33, 63, 71, 10),
       desc="Just received keys at Emaar Beachfront? Nuwah Interiors furnishes 1 to 4-bedroom apartments from 15 days, with complete packages and clear prices in AED.",
       h1="Furniture packages for Emaar Beachfront.",
       p1="Emaar Beachfront apartments are handed over unfurnished, and most owners want them earning quickly. We deliver the full set from 15 days after confirmation: beds, sofas, dining, curtains, lighting, artwork and styling.",
@@ -275,7 +275,7 @@ AREAS = [
       cards=[("New handovers", "Book a site visit as soon as you have keys. We measure, confirm the tier and start production."),
              ("Short-term rentals", "Furnished to holiday-home standard, with the household add-on and photos ready for your listing."),
              ("Owner-occupied", "Prefer something more personal? Our design team can adapt a package or design the unit from scratch.")]),
- dict(slug="dubai-hills", name="Dubai Hills Estate", photos=(11, 53, 72),
+ dict(slug="dubai-hills", name="Dubai Hills Estate", photos=(27, 53, 72, 20),
       desc="Furnishing and fit-out for Dubai Hills Estate apartments and villas. Complete furniture packages, bespoke joinery and renovation by Nuwah Interiors.",
       h1="Furnishing and fit-out in Dubai Hills Estate.",
       p1="Dubai Hills Estate is a family community of park-side apartments, townhouses and villas, with many owners living in the home themselves or letting long-term. We have furnished units here including at Park Point.",
@@ -283,7 +283,7 @@ AREAS = [
       cards=[("Apartments", "Studio to 3-bedroom packages in three tiers, delivered from 15 days after confirmation."),
              ("Villas and townhouses", "Wardrobes, TV walls, kitchens and loose furniture designed for the house and built in our own joinery."),
              ("Long-term lets", "Durable, neutral schemes in the Standard tier that photograph well and hold up between tenants.")]),
- dict(slug="downtown-dubai", name="Downtown Dubai", photos=(13, 55, 74),
+ dict(slug="downtown-dubai", name="Downtown Dubai", photos=(13, 56, 68, 14),
       desc="Furniture packages and interior fit-out for Downtown Dubai apartments. Nuwah Interiors has furnished units at Grande and Address Dubai Mall. Ready from 15 days.",
       h1="Furniture packages for Downtown Dubai.",
       p1="Downtown apartments compete on finish. Whether the unit is for short stays near Burj Khalifa and Dubai Mall or for your own use, the interior has to look the part in photos and in person.",
@@ -291,7 +291,7 @@ AREAS = [
       cards=[("Premium and Lux tiers", "Higher furniture grade, richer finishes and a statement feature wall built in our factory."),
              ("Short stays", "Styled and photographed at handover, with the household and DTCM add-on available."),
              ("Refresh and renovate", "Painting, flooring, joinery and bathroom updates for units that need more than new furniture.")]),
- dict(slug="business-bay", name="Business Bay", photos=(16, 57, 76),
+ dict(slug="business-bay", name="Business Bay", photos=(7, 65, 76, 17),
       desc="Furnish a Business Bay studio or apartment from 15 days, or fit out an office. Furniture packages from AED 16,000 and commercial fit-out by Nuwah Interiors.",
       h1="Furnishing and fit-out in Business Bay.",
       p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed from 15 days after confirmation, at a clear package price.",
@@ -299,7 +299,7 @@ AREAS = [
       cards=[("Studios and 1-beds", "Standard packages from AED 16,000 for a studio and AED 22,000 for a one-bedroom."),
              ("Batch furnishing", "Several units in one building furnished together for operators and landlords."),
              ("Office fit-out", "Partitions, ceilings, reception and meeting-room joinery, built to drawing.")]),
- dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(18, 59, 78),
+ dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(38, 54, 78, 21),
       desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let from 15 days by Nuwah Interiors, with Tamara instalments.",
       h1="Furniture packages for JVC.",
       p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages have clear prices and are delivered from 15 days after confirmation.",
@@ -355,7 +355,7 @@ for a in AREAS:
   <div class="wrap">
     <p class="eyebrow">Recent work by Nuwah</p>
     <div class="gallery">
-      """ + photo(a["photos"][1], "Bedroom furnished by Nuwah Interiors") + photo(a["photos"][2], "Dining area and kitchen furnished by Nuwah Interiors") + photo(a["photos"][0] + 1, "Living room furnished by Nuwah Interiors") + """
+      """ + photo(a["photos"][1], "Bedroom furnished by Nuwah Interiors") + photo(a["photos"][2], "Dining area and kitchen furnished by Nuwah Interiors") + photo(a["photos"][3], "Living room furnished by Nuwah Interiors") + """
     </div>
     <p class="hint" style="margin-top:18px">Photos are from our delivered units across Dubai. <a href="/portfolio/" style="color:var(--olive);font-weight:600">See the full portfolio</a></p>
     <p class="hint">Other areas: """ + others + """</p>
@@ -418,8 +418,7 @@ PROJECTS = [
             ("dining", "Dining", "Round dining table set for four with tulips and gold cutlery"),
             ("green-bedroom", "Green bedroom", "Bedroom with sage green wall, olive throw and framed landscape"),
             ("green-bedroom-wardrobe", "Green bedroom", "Green bedroom seen from the side, with white fitted wardrobe"),
-            ("blush-bedroom", "Blush bedroom", "Bedroom with arched mirror, long floating console and patterned cushions"),
-            ("blush-corner", "Blush bedroom", "Blush armchair beside an arched mirror and globe wall lights")],
+            ("blush-bedroom", "Blush bedroom", "Bedroom with arched mirror, long floating console and patterned cushions")],
       more=("/packages/", "Furniture packages")),
  dict(slug="azizi-fawad", name="Azizi Fawad", place="Azizi Fawad", kind="Furnished apartment", shape="land",
       title="Azizi Fawad Apartment, Dubai | Nuwah Interiors",
@@ -450,10 +449,9 @@ PROJECTS = [
       h1="A 6,000 sq ft office in Deira.",
       p=["Visitors arrive at a white reception desk under a cluster of pendant lights, with a round seat built around an indoor tree. Behind it, open-plan desks run beneath an exposed ceiling painted black.",
          "Private offices sit behind glass, which keeps them bright and open to the room. Blue and orange stools on a green carpet and a pool table give the team somewhere to take a break."],
-      rooms="Reception, open workspace, private office, games area",
+      rooms="Reception, open workspace, breakout and games areas",
       pics=[("reception", "Reception", "Office reception with white desk, cluster of pendant lights and indoor tree"),
             ("breakout", "Breakout area", "Blue and orange stools on green carpet beside a round seat with an indoor tree"),
-            ("private-office", "Private office", "Glass-fronted private office with dark desk and cream chair"),
             ("games-area", "Games area", "Pool table in front of glass-fronted offices with warm ceiling lighting")],
       more=("/fit-out/", "Fit-out services")),
 ]
