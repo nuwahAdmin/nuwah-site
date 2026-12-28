@@ -526,6 +526,8 @@ input:autofill, select:autofill, textarea:autofill { color: var(--ink); backgrou
 .wa-float:active { transform: translateY(1px); }
 @media (max-width: 480px) { .wa-float { right: 14px; bottom: 14px; padding: 12px 16px; } }
 @media print { .wa-float { display: none; } }
+/* Visitors from the "Furnish Now, Pay Later" ad don't see WhatsApp: see "WhatsApp buttons" in track.js */
+.no-wa .wa-float, .no-wa .btn[href*="wa.me"], .no-wa .wa-words { display: none; }
 .copy { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 .footer .copy a { display: inline; margin: 0 0 0 18px; font-size: 12.5px; color: var(--sand-deep); }
 .footer .copy .legal a:first-child { margin-left: 0; }

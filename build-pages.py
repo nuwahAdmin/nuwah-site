@@ -27,6 +27,9 @@ FOOTER = """<footer class="footer">
 
 FLOAT = """<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="Message Nuwah Interiors on WhatsApp" onclick="window.gtag&&gtag('event','whatsapp_click',{placement:'float'})"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11.2c0 1.7.6 3.3 1.5 4.6L3.4 20.6l5-1.3c1.1.5 2.3.7 3.6.7 5.1 0 9-3.6 9-8.4S17.1 3 12 3z"/></svg><span>WhatsApp us</span></a>""" % WA
 
+# Hides the WhatsApp buttons for visitors from the "Furnish Now, Pay Later" ad before the page is drawn (see track.js).
+NO_WA = """<!-- no-wa:start --><script>(function(){try{var q=new URLSearchParams(location.search),c=q.get('gad_campaignid'),s=(JSON.parse(localStorage.getItem('nuwah_source'))||{}).last;if(c?c==='24582233453':!(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||q.get('utm_source'))&&s&&s.name==='Google ad: Furnish Now, Pay Later'&&Date.now()-s.at<2592e6)document.documentElement.classList.add('no-wa')}catch(e){}})();</script><!-- no-wa:end -->"""
+
 # ───────────────────────── 1. patch the existing pages ─────────────────────────
 existing = ["index.html", "404.html"] + [os.path.relpath(p, root) for p in
             glob.glob(os.path.join(root, "*", "index.html")) + glob.glob(os.path.join(root, "*", "*", "index.html"))]
@@ -45,6 +48,10 @@ def patch(h, rel):
     # nav: Fit-out after Packages
     if 'href="/fit-out/"' not in h.split("<footer")[0]:
         h = re.sub(r'(<li><a(?: class="active")? href="/packages/">Packages</a></li>)(\s*)', r'\1\2<li><a href="/fit-out/">Fit-out</a></li>\2', h, count=1)
+    # WhatsApp hidden for one ad's visitors, except on customers' own payment pages
+    h = re.sub(r'<!-- no-wa:start -->.*?<!-- no-wa:end -->', "", h, flags=re.S)
+    if not re.match(r'book/(pay|done)/', rel.replace("\\", "/")):
+        h = h.replace("<!-- ga:end -->", "<!-- ga:end -->" + NO_WA, 1)
     # shared footer + floating WhatsApp button
     if "<footer" in h:
         h = re.sub(r'<footer class="footer">.*?</footer>(\s*<a class="wa-float".*?</a>)?', lambda m: FOOTER + "\n" + FLOAT, h, count=1, flags=re.S)

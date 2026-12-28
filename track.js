@@ -68,7 +68,7 @@
   // ---- How this visitor reached the site (ad, search, other site) ----
   // Kept in this browser for 30 days and sent only with an enquiry the visitor submits (see /enquire/).
   // Never sent to GA4. Click ids (gclid etc.) are not kept. The privacy page describes this: keep them in step.
-  var CAMPAIGNS = { '24665255481': 'Search - Furniture packages Dubai', '24582233453': 'Furnish Now, Pay Later' };
+  var CAMPAIGNS = { '24665255481': 'Search - Furniture packages Dubai', '24582233453': 'Furnish Now, Pay Later', '24680742448': 'Search - Villa areas Dubai' };
   var KEEP = 30 * 24 * 60 * 60 * 1000;
   function arrival() {
     var q = new URLSearchParams(location.search), id = q.get('gad_campaignid') || '';
@@ -97,6 +97,13 @@
     if (came.ad) saved.ad = saved.last;
   }
   try { localStorage.setItem('nuwah_source', JSON.stringify(saved)); } catch (e) {}
+  // ---- WhatsApp buttons: hidden for visitors whose latest visit from outside was the "Furnish Now, Pay Later" ad ----
+  // A short script at the top of each page (NO_WA in build-pages.py) does the same before the page is drawn, so the
+  // button never flashes. This one has the final say. Customers' own payment pages always keep the button.
+  // To show WhatsApp to everyone again, remove both.
+  if (!paymentPage) {
+    document.documentElement.classList.toggle('no-wa', !!saved.last && saved.last.name === 'Google ad: ' + CAMPAIGNS['24582233453']);
+  }
   // One line for the enquiry sheet, times in Dubai.
   window.nuwahSource = function () {
     function line(v) {
