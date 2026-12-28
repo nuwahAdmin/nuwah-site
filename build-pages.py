@@ -14,7 +14,7 @@ def wr(p, s):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f: f.write(s)
 
-WA = "https://wa.me/971585511964?text=Hi%20Nuwah%2C%20I%27m%20messaging%20from%20your%20website.%20I%27d%20like%20to%20furnish%20my%20unit."
+WA = "https://wa.me/971585974498?text=Hi%20Nuwah%2C%20I%27m%20messaging%20from%20your%20website.%20I%27d%20like%20to%20furnish%20my%20unit."
 
 FOOTER = """<footer class="footer">
   <div class="wrap">
@@ -29,6 +29,11 @@ FLOAT = """<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-lab
 
 # Hides the WhatsApp buttons for visitors from the "Furnish Now, Pay Later" ad before the page is drawn (see track.js).
 NO_WA = """<!-- no-wa:start --><script>(function(){try{var q=new URLSearchParams(location.search),c=q.get('gad_campaignid'),s=(JSON.parse(localStorage.getItem('nuwah_source'))||{}).last;if(c?c==='24582233453':!(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||q.get('utm_source'))&&s&&s.name==='Google ad: Furnish Now, Pay Later'&&Date.now()-s.at<2592e6)document.documentElement.classList.add('no-wa')}catch(e){}})();</script><!-- no-wa:end -->"""
+
+# WhatsApp number of the day: the three numbers take turns, changing at midnight Dubai time (n[0] on 29 Dec 2026, day 20816).
+# Links are set when the page loads and again on every tap, so a page left open overnight is right too.
+# 058 551 1964 is used until 29 Dec 2026 starts. Without JavaScript the links go to the number in WA above.
+WA_DAY = """<!-- wa-day:start --><script>(function(){var n=['971585974498','971552796977','971505330132'];function fix(a){var d=Math.floor((Date.now()+144e5)/864e5)-20816,h=a.getAttribute('href'),x=h.replace(/wa\\.me\\/\\d+/,'wa.me/'+(d<0?'971585511964':n[d%3]));if(x!==h)a.setAttribute('href',x)}function all(){document.querySelectorAll('a[href*="wa.me/"]').forEach(fix)}function tap(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)fix(a)}document.addEventListener('DOMContentLoaded',all);['pointerdown','click','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,tap,true)})})();</script><!-- wa-day:end -->"""
 
 # ───────────────────────── 1. patch the existing pages ─────────────────────────
 existing = ["index.html", "404.html"] + [os.path.relpath(p, root) for p in
@@ -48,6 +53,9 @@ def patch(h, rel):
     # nav: Fit-out after Packages
     if 'href="/fit-out/"' not in h.split("<footer")[0]:
         h = re.sub(r'(<li><a(?: class="active")? href="/packages/">Packages</a></li>)(\s*)', r'\1\2<li><a href="/fit-out/">Fit-out</a></li>\2', h, count=1)
+    # WhatsApp number of the day, on every page
+    h = re.sub(r'<!-- wa-day:start -->.*?<!-- wa-day:end -->', "", h, flags=re.S)
+    h = h.replace("<!-- ga:end -->", "<!-- ga:end -->" + WA_DAY, 1)
     # WhatsApp hidden for one ad's visitors, except on customers' own payment pages
     h = re.sub(r'<!-- no-wa:start -->.*?<!-- no-wa:end -->', "", h, flags=re.S)
     if not re.match(r'book/(pay|done)/', rel.replace("\\", "/")):
