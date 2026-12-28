@@ -21,7 +21,7 @@ FOOTER = """<footer class="footer">
     <div><a class="wordmark" href="/">Nuwah<small>Interiors</small></a><p style="margin-top:16px">Interior design, fit-out and furniture packages for homes and holiday rentals. Dubai, UAE.</p></div>
     <div><div class="fh">Explore</div><a href="/packages/">Packages</a><a href="/fit-out/">Fit-out</a><a href="/holiday-homes/">Holiday homes</a><a href="/areas/">Areas we cover</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/guides/cost-to-furnish-1-bedroom-dubai/">1-bedroom cost guide</a><a href="/joinery/">Joinery</a><a href="/about/">About</a></div>
     <div><div class="fh">Contact</div><a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a><a href="tel:+971505330132">+971 50 533 0132</a><a href="/enquire/">Enquiry form</a><a href="https://www.instagram.com/nuwah.interiors/" target="_blank" rel="noopener">Instagram @nuwah.interiors</a></div>
-    <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
+    <div class="copy"><span>© 2026 Nuwah Interiors · Nuwah Technical Services L.L.C · Dubai trade licence no. 1400768 · Business Bay, Dubai, UAE</span><span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
   </div>
 </footer>"""
 
@@ -702,7 +702,7 @@ page(GUIDE, "Cost to Furnish a 1-Bedroom in Dubai | Nuwah Interiors",
 
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
-UPDATED_ON = {"/privacy/": "26 December 2026"}   # pages changed since then
+UPDATED_ON = {"/privacy/": "26 December 2026", "/terms/": "28 December 2026", "/refunds/": "28 December 2026"}   # pages changed since then
 def legal(path, title, desc, h1, body):
     page(path, title, desc, """<section class="section still">
   <div class="wrap prose">
@@ -747,7 +747,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <p>If this policy changes, the new version is published on this page with a new date.</p>""")
 
 legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahinteriors.ae and for booking a Nuwah Interiors furniture package online: prices, payment, final quotation and cancellations.", "Terms and conditions", """
-    <p>These terms apply to the website nuwahinteriors.ae and to furniture packages booked through it. The website is operated by Nuwah Technical Services L.L.C, trading as Nuwah Interiors, Business Bay, Dubai, United Arab Emirates. Fit-out and bespoke projects are governed by the quotation or contract signed for that project.</p>
+    <p>These terms apply to the website nuwahinteriors.ae and to furniture packages booked through it. The website is operated by Nuwah Technical Services L.L.C, trading as Nuwah Interiors, Business Bay, Dubai, United Arab Emirates (Dubai trade licence no. 1400768). Fit-out and bespoke projects are governed by the quotation or contract signed for that project.</p>
     <h2>Prices and packages</h2>
     <p>Prices are in UAE dirhams and include 5% VAT. Package prices on the website are indicative and secure your production slot; the final figure is confirmed in your quotation after the site visit. Appliances, household items and any fit-out works are quoted separately. Photos show completed Nuwah projects; the items for your unit are confirmed in your quotation.</p>
     <h2>Booking and payment</h2>
@@ -775,8 +775,8 @@ legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahi
 
 legal("/refunds/", "Refund & Cancellation Policy | Nuwah Interiors", "When a Nuwah Interiors furniture package booking can be cancelled, what is refunded, and how refunds are returned through Tamara or to your card.", "Refund and cancellation policy", """
     <p>This policy covers furniture packages and deposits paid through nuwahinteriors.ae.</p>
-    <h2>Before the site visit</h2>
-    <p>If you cancel in writing before the site visit, everything you paid is refunded.</p>
+    <h2>Before production starts</h2>
+    <p>If you cancel in writing before production has started, everything you paid is refunded. This applies both before and after the site visit.</p>
     <h2>If we cannot proceed</h2>
     <p>If we visit the site and cannot proceed, everything you paid is refunded.</p>
     <h2>After production has started</h2>
@@ -794,7 +794,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {GUIDE, "/packages/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/terms/", "/refunds/", "/book/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")
