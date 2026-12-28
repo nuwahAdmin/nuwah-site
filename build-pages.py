@@ -66,7 +66,7 @@ def patch(h, rel):
     # links to the project pages (case studies)
     key = rel.replace("\\", "/")
     if key == "index.html" and "/projects/" not in h.split("<footer")[0]:
-        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 57 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 57 photos</a></div>')
+        h = h.replace('<a class="btn btn-ghost" href="/portfolio/">See all 63 photos</a>', '<div><a class="btn btn-ghost" href="/projects/">Explore projects</a> &nbsp; <a class="btn btn-ghost" href="/portfolio/">See all 63 photos</a></div>')
     if key == "portfolio/index.html" and "/projects/" not in h.split("<footer")[0]:
         h = h.replace("Tap any image to view it full size.</p>", 'Tap any image to view it full size, or <a href="/projects/" style="color:var(--olive);font-weight:600">see selected projects room by room</a>.</p>')
         for name, slug in [("Belgravia Heights", "belgravia-heights"), ("Grande Downtown", "grande-downtown"), ("Lawnz by Danube", "lawnz-by-danube"),

@@ -136,7 +136,7 @@ p { margin: 0 0 1em; }
 .hero-bleed .btn-ghost:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
 @media (max-width: 820px) {
   .hero-bleed { min-height: 78vh; }
-  .hero-bleed .hero-bg { object-position: 55% 50%; }
+  .hero-bleed .hero-bg { object-position: 66% 50%; }
   .hero-bleed::before { background: linear-gradient(180deg, rgba(30,27,23,.55) 0%, rgba(30,27,23,.72) 100%); }
 }
 
