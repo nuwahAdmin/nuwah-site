@@ -256,3 +256,6 @@ body.formview #enquire{display:block;padding-top:64px}
 }
 @media (min-width:821px){.dock{display:none}}
 @media print{.dock{display:none}}
+
+/* Computers: no snapping, it pulled the row back after each wheel notch. */
+@media (min-width:821px){.walk-rail,.rev-rail{scroll-snap-type:none}}
