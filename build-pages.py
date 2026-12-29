@@ -8,7 +8,7 @@ root = os.path.dirname(os.path.abspath(__file__))
 today = datetime.date.today().isoformat()
 
 def rd(p):
-    with open(os.path.join(root, p), encoding="utf-8", newline="") as f: return f.read()
+    with open(os.path.join(root, p), encoding="utf-8", newline="") as f: return f.read().replace("\r\n", "\n")   # Windows checkouts have CRLF
 def wr(p, s):
     path = os.path.join(root, p)
     os.makedirs(os.path.dirname(path), exist_ok=True)
