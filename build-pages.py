@@ -497,9 +497,9 @@ page("/areas/", "Areas We Cover in Dubai | Nuwah Interiors",
 # Photos: NUWAH PORTFOLIO.pdf (named projects). Rules: interiors only, building names are fine,
 # never a client's name, a unit number or a single villa. Only state what the documents or photos show.
 PROJECTS = [
- dict(slug="the-edge", name="The Edge", place="The Edge, Business Bay", kind="Furnished one-bedroom apartment", shape="port",
-      title="The Edge, Business Bay Apartment | Nuwah Interiors",
-      desc="Inside a furnished one-bedroom apartment at The Edge in Business Bay, Dubai: a backlit TV wall, travertine-look tables and a fluted bedroom wall by Nuwah Interiors.",
+ dict(slug="the-edge", name="Edge by Select Group", place="Edge by Select Group, Business Bay", kind="Furnished one-bedroom apartment", shape="port",
+      title="Edge by Select Group, Business Bay Apartment | Nuwah Interiors",
+      desc="Inside a furnished one-bedroom apartment at Edge by Select Group in Business Bay, Dubai: a backlit TV wall, travertine-look tables and a fluted bedroom wall by Nuwah Interiors.",
       h1="Soft light and warm stone at The Edge.",
       p=["Handed over in December 2026, this one-bedroom apartment is built around a curved TV wall with a warm light behind it. A floating oak-tone unit runs beneath, and an alabaster-style ring pendant hangs over the seating area.",
          "A cream sofa with rust and forest green cushions faces two round travertine-look tables on a pale rug. Rust dining chairs around a black table pick up the terracotta of the kitchen. In the bedroom, a fluted wall with wood panels and hanging globe lights frames an upholstered bed, opposite a floating desk."],
