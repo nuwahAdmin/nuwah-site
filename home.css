@@ -237,6 +237,8 @@ body.formview #enquire{display:block;padding-top:64px}
 /* Photo and review rows scroll sideways when there are more than fit. */
 .walk-rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 58px)/4.3);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px;scrollbar-width:thin}
 .walk-rail figure{scroll-snap-align:start}
+/* sideways only: without this the row also scrolled a few pixels up and down */
+.walk-rail,.rev-rail{overflow-y:hidden;overscroll-behavior-x:contain}
 .walk-rail img{border-radius:20px}
 @media (max-width:820px){
   .walk-rail{grid-auto-columns:64%;gap:12px;margin-right:calc(-1*var(--gutter,20px))}

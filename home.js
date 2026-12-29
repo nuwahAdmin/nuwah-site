@@ -89,3 +89,12 @@
     if (size) { size.textContent = b.textContent.trim(); price.textContent = b.dataset.prices.split('|')[0]; }
   }));
 }
+
+/* Photo and review rows: the mouse wheel moves the row sideways; at either end the page scrolls on as usual. */
+document.querySelectorAll('.walk-rail, .rev-rail').forEach(rail => rail.addEventListener('wheel', e => {
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = rail.scrollWidth - rail.clientWidth, d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+  if (max <= 0 || (d < 0 && rail.scrollLeft <= 0) || (d > 0 && rail.scrollLeft >= max - 1)) return;
+  e.preventDefault();
+  rail.scrollLeft += d;
+}, { passive: false }));
