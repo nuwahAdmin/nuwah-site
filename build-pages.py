@@ -497,6 +497,21 @@ page("/areas/", "Areas We Cover in Dubai | Nuwah Interiors",
 # Photos: NUWAH PORTFOLIO.pdf (named projects). Rules: interiors only, building names are fine,
 # never a client's name, a unit number or a single villa. Only state what the documents or photos show.
 PROJECTS = [
+ dict(slug="the-edge", name="The Edge", place="The Edge, Business Bay", kind="Furnished one-bedroom apartment", shape="port",
+      title="The Edge, Business Bay Apartment | Nuwah Interiors",
+      desc="Inside a furnished one-bedroom apartment at The Edge in Business Bay, Dubai: a backlit TV wall, travertine-look tables and a fluted bedroom wall by Nuwah Interiors.",
+      h1="Soft light and warm stone at The Edge.",
+      p=["Handed over in December 2026, this one-bedroom apartment is built around a curved TV wall with a warm light behind it. A floating oak-tone unit runs beneath, and an alabaster-style ring pendant hangs over the seating area.",
+         "A cream sofa with rust and forest green cushions faces two round travertine-look tables on a pale rug. Rust dining chairs around a black table pick up the terracotta of the kitchen. In the bedroom, a fluted wall with wood panels and hanging globe lights frames an upholstered bed, opposite a floating desk."],
+      rooms="Living and dining, bedroom",
+      pics=[("living-dining", "Living and dining", "Living and dining room with cream sofa, rust dining chairs and backlit TV wall"),
+            ("tv-wall", "TV wall", "Curved backlit TV wall with floating oak-tone unit and ring pendant light"),
+            ("sofa", "Living", "Cream sofa with rust and green cushions facing the balcony doors"),
+            ("dining-kitchen", "Dining", "Round black dining table with four rust chairs, set for four"),
+            ("living", "Living", "Two round travertine-look coffee tables in front of the backlit TV wall"),
+            ("bedroom", "Bedroom", "Bedroom with fluted wall, wood panels, upholstered bed and hanging globe lights"),
+            ("bedroom-desk", "Bedroom", "Bedroom with floating desk under a wall-mounted TV and full-length curtains")],
+      more=("/areas/business-bay/", "Furnishing in Business Bay")),
  dict(slug="belgravia-heights", name="Belgravia Heights", place="Belgravia Heights, JVC", kind="Furnished apartment", shape="land",
       title="Belgravia Heights, JVC Apartment | Nuwah Interiors",
       desc="Inside a furnished apartment at Belgravia Heights in JVC, Dubai: black feature wall, open living and dining, and a calm white bedroom by Nuwah Interiors.",
@@ -632,7 +647,7 @@ page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
   <div class="wrap">
     <p class="eyebrow">Projects</p>
     <h1 style="margin-bottom:18px">A closer look at our work.</h1>
-    <p class="lede" style="margin-bottom:36px">Five homes and one office, room by room. Every photo is from a project we delivered, and we never share a client's name or unit number.</p>
+    <p class="lede" style="margin-bottom:36px">Six homes and one office, room by room. Every photo is from a project we delivered, and we never share a client's name or unit number.</p>
     <div class="case-cards">
       """ + "\n      ".join(case_card(p) for p in PROJECTS) + """
     </div>
