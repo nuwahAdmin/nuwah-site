@@ -617,3 +617,17 @@ input:autofill, select:autofill, textarea:autofill { color: var(--ink); backgrou
   .gtiers .gprice td { font-size: 13px; }
   .gsum th, .gsum td, .gbasket th, .gbasket td { padding: 9px 10px; }
 }
+
+/* ─── Review quotes, cost tables on the guides, two-column cards ───────── */
+.quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.quote blockquote { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 23px; line-height: 1.3; color: var(--ink); }
+.quote figcaption { font-size: 13px; color: var(--ink-soft); }
+.gcost { min-width: 620px; }
+.gcost td, .gcost thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gcost tbody th { font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); white-space: nowrap; }
+.gcost tbody th a { color: inherit; }
+.gcost thead th { white-space: normal; }
+.ptable.glistt td { text-align: left; white-space: normal; font-weight: 400; color: var(--ink-soft); }
+.ptable.glistt th { white-space: nowrap; vertical-align: top; }
+.card .gfrom a { color: var(--olive); }
+@media (max-width: 600px) { .ptable.glistt th, .ptable.glistt td { display: block; white-space: normal; } .ptable.glistt th { border-bottom: 0; padding-bottom: 0; } }
