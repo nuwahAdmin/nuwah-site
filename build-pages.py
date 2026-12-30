@@ -57,14 +57,16 @@ def faq(items):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).replace("\u00a0", " ")}} for q, a in items]})
 
 # Google reviews in the reviewer's own words (… marks words left out), with first name and initial. Add new ones here.
-REVIEWS = [("Highly recommended for anyone looking for beautiful high quality decoration work.", "Abdo M."),
+MEHDI_REVIEW = "https://maps.app.goo.gl/1D85J2oKPMDK6Sqe7"   # Mehdi B agreed to his review and photos being used (30 Dec 2026)
+REVIEWS = [("The renders were beautiful, and I'm delighted to say the real result matches them and is even better. … And all of this was delivered in record time!", 'Mehdi B., one-bedroom at <a href="/projects/the-edge/" style="color:inherit">Edge by Select Group</a>'),
+           ("Highly recommended for anyone looking for beautiful high quality decoration work.", "Abdo M."),
            ("Nuwah interiors are amazing … I love it. I have more project upcoming, I want you do this all my project.", "Huzaifa K.")]
 REVIEWS_HTML = """<!-- reviews:start --><section class="section-tight" style="background:var(--sand)">
   <div class="wrap">
     <p class="eyebrow">Google reviews</p>
     <h2 style="margin-bottom:24px">What clients say.</h2>
     <div class="grid-3">
-""" + "\n".join('      <figure class="card quote"><blockquote>“%s”</blockquote><figcaption>%s · Google review</figcaption></figure>' % r for r in REVIEWS) + """
+""" + "\n".join('      <figure class="card quote"%s><blockquote>“%s”</blockquote><figcaption>%s · Google review</figcaption></figure>' % ((' style="grid-column:1/-1"' if n == 0 else "",) + r) for n, r in enumerate(REVIEWS)) + """
       <div class="card"><h3>Rated 5.0 on Google</h3><p style="color:var(--ink-soft);font-size:15px">Every review so far is five stars. Read them all, or add yours.</p><p style="margin:0"><a href="%s" target="_blank" rel="noopener" style="color:var(--olive);font-weight:600">See our reviews on Google →</a></p></div>
     </div>
   </div>
@@ -504,6 +506,13 @@ PROJECTS = [
       p=["Handed over in December 2026, this one-bedroom apartment is built around a curved TV wall with a warm light behind it. A floating oak-tone unit runs beneath, and an alabaster-style ring pendant hangs over the seating area.",
          "A cream sofa with rust and forest green cushions faces two round travertine-look tables on a pale rug. Rust dining chairs around a black table pick up the terracotta of the kitchen. In the bedroom, a fluted wall with wood panels and hanging globe lights frames an upholstered bed, opposite a floating desk."],
       rooms="Living and dining, bedroom",
+      quote=dict(who="Mehdi B.", role="Owner of this apartment", link=MEHDI_REVIEW, text=[
+          "Halla did an absolutely fantastic job furnishing my one-bedroom apartment in The Edge Tower in Business Bay.",
+          "From the very first conversation, communication was clear, friendly and professional. As an owner based abroad, that made a huge difference. I always knew I was in good hands.",
+          "The renders were beautiful, and I'm delighted to say the real result matches them and is even better. The furniture, colours and finishing touches come together into a warm, elegant home that feels ready to enjoy from day one.",
+          "Halla was always available, listened carefully and was happy to make changes and accommodate our requests, never making anything feel like too much trouble.",
+          "And all of this was delivered in record time!",
+          "I couldn't be happier with the outcome. Thank you Halla, I highly recommend you to anyone looking to furnish their home in Dubai."]),
       pics=[("living-dining", "Living and dining", "Living and dining room with cream sofa, rust dining chairs and backlit TV wall"),
             ("tv-wall", "TV wall", "Curved backlit TV wall with floating oak-tone unit and ring pendant light"),
             ("sofa", "Living", "Cream sofa with rust and green cushions facing the balcony doors"),
@@ -592,6 +601,22 @@ def case_img(p, i, lazy=True):
     srcset = ' srcset="%s-800.webp 800w, %s.webp %dw" sizes="(max-width: 820px) 92vw, 560px"' % (f, f, w) if small else ""
     return '<img src="%s.webp"%s width="%d" height="%d" alt="%s"%s />' % (f, srcset, w, h, html.escape(p["pics"][i][2], quote=True), ' loading="lazy"' if lazy else "")
 
+def case_quote(p):
+    """The owner's Google review in full, shown only with the owner's consent."""
+    q = p.get("quote")
+    if not q: return ""
+    return """<section class="section-tight">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">In the owner's words</p>
+    <figure class="quote" style="gap:22px">
+      <blockquote>""" + "".join('<p style="margin:0 0 .7em">%s%s%s</p>' % ("“" if i == 0 else "", t, "”" if i == len(q["text"]) - 1 else "") for i, t in enumerate(q["text"])) + """</blockquote>
+      <figcaption style="font-size:15px"><b style="color:var(--ink)">%s</b> · %s · Five stars on Google · <a href="%s" target="_blank" rel="noopener" style="color:var(--olive);font-weight:600">Read it on Google</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+""" % (q["who"], q["role"], q["link"])
+
 def case_card(p):
     return '<a class="case-card" href="/projects/%s/"><figure>%s</figure><h3>%s</h3><p>%s</p></a>' % (p["slug"], case_img(p, 0), p["name"], p["kind"])
 
@@ -619,7 +644,7 @@ for n, p in enumerate(PROJECTS):
   </div>
 </section>
 
-<section class="section-tight" style="background:var(--sand)">
+""" + case_quote(p) + """<section class="section-tight" style="background:var(--sand)">
   <div class="wrap">
     <h2 style="margin-bottom:28px">A closer look.</h2>
     <div class="case-grid """ + p["shape"] + """">
@@ -647,7 +672,7 @@ page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
   <div class="wrap">
     <p class="eyebrow">Projects</p>
     <h1 style="margin-bottom:18px">A closer look at our work.</h1>
-    <p class="lede" style="margin-bottom:36px">Six homes and one office, room by room. Every photo is from a project we delivered, and we never share a client's name or unit number.</p>
+    <p class="lede" style="margin-bottom:36px">Six homes and one office, room by room. Every photo is from a project we delivered, and we share a client's name only when they agree, never a unit number.</p>
     <div class="case-cards">
       """ + "\n      ".join(case_card(p) for p in PROJECTS) + """
     </div>
