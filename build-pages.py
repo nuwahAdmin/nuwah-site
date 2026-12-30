@@ -40,7 +40,7 @@ WA_DAY = """<!-- wa-day:start --><script>(function(){var n=['971585974498','9715
 # (see the other places listed in the project notes: the pages, PRICES below, book/index.html and the booking backend).
 import json
 TIERS = ("Standard", "Premium", "Lux")
-SIZES = [("studio", "Studio", (16000, 25000, 40000)), ("b1", "1 bedroom", (22000, 26000, 38000)), ("b2", "2 bedroom", (35000, 55000, 75000)),
+SIZES = [("studio", "Studio", (16000, 25000, 40000)), ("b1", "1 bedroom", (22000, 26000, 48000)), ("b2", "2 bedroom", (35000, 55000, 75000)),
          ("b3", "3 bedroom", (55000, 85000, 120000)), ("b4", "4 bedroom", (65000, 95000, 145000))]
 ADDONS = [("Small appliances", 3200), ("Big appliances", 7000), ("Household and DTCM items", 2800)]   # the same price for every size
 ADDONS_ALL = sum(v for _, v in ADDONS)
@@ -93,8 +93,8 @@ def faq_section(marker, eyebrow, h2, lede, vis):
 PK_FAQ, PK_FAQ_LD = faq([
     ("How much does a furniture package cost in Dubai?", "Our complete packages start at %s for a studio, %s for a 1-bedroom, %s for a 2-bedroom, %s for a 3-bedroom and %s for a 4-bedroom. Those are Standard prices. The top Lux tier runs from %s to %s. All prices include 5%% VAT, delivery and installation." % tuple([aed(p[0]) for _, _, p in SIZES] + [aed(min(p[2] for _, _, p in SIZES)), aed(SIZES[-1][2][2])])),
     ("What is included in every package?", "The full furniture set for the living and dining area and every bedroom: sofa, coffee table, dining table and chairs, beds with pillow-top spring mattresses, consoles and mirrors, sheer and blackout curtains, carpets, chandeliers, lamps, cushions and decoration, plus a TV wall with LED lighting built in our own joinery. Appliances, household items and bed linen are not in the package price."),
-    ("What is the difference between Standard, Premium and Lux?", "The furniture list is the same. You pay more for better materials and more joinery: Standard has standard-grade furniture with wood or ceramic table tops and artwork above the bed, Premium has premium-grade furniture with high-end ceramic or veneer tops and panelling behind the bed, and Lux adds marble and micro-topping tops with wood panelling. In a studio, the sofa bed comes with Premium and Lux only."),
-    ("How long does it take to furnish an apartment?", "From 15 days after you confirm. Your delivery date is agreed once the scope is confirmed, and it depends on access to the unit and the building's move-in rules."),
+    ("What is the difference between Standard, Premium and Lux?", "The furniture list is the same. You pay more for better materials and more joinery: Standard has standard-grade furniture with wood or ceramic table tops and artwork above the bed, Premium has premium-grade furniture with high-end ceramic or veneer tops and panelling behind the bed, and Lux has our top-grade furniture, marble and ceramic tops, and wood veneer joinery in place of melamine MDF. In a studio, the sofa bed comes with Premium and Lux only."),
+    ("How long does it take to furnish an apartment?", "From signing, a studio takes 15 days, a 1 bedroom 20 to 25 days and a 2 bedroom 25 to 30 days. For 3 and 4 bedroom homes the date is agreed at the site visit. The date also depends on access to the unit and the building's move-in rules."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara, with no interest and no late fees. The 3-bedroom Lux package is reserved with a 10% deposit through Tamara, and 4-bedroom packages with an AED 50,000 deposit."),
     ("Are appliances included?", "They are add-ons, at the same price for every unit size: small appliances with a smart TV for %s, big appliances for %s, and household and DTCM items for %s. With all three, a unit is ready to move into or to list." % tuple(aed(v) for _, v in ADDONS)),
     ("Is there a warranty?", "Yes. Every package comes with a one-year warranty on everything we supply: furniture, joinery, installation and appliances."),
@@ -226,7 +226,7 @@ PRICES = """<div style="overflow-x:auto"><table class="ptable">
       <thead><tr><th>Unit</th><th>Standard</th><th>Premium</th><th>Lux</th></tr></thead>
       <tbody>
         <tr><td>Studio</td><td>AED 16,000</td><td>AED 25,000</td><td>AED 40,000</td></tr>
-        <tr><td>1 bedroom</td><td>AED 22,000</td><td>AED 26,000</td><td>AED 38,000</td></tr>
+        <tr><td>1 bedroom</td><td>AED 22,000</td><td>AED 26,000</td><td>AED 48,000</td></tr>
         <tr><td>2 bedroom</td><td>AED 35,000</td><td>AED 55,000</td><td>AED 75,000</td></tr>
         <tr><td>3 bedroom</td><td>AED 55,000</td><td>AED 85,000</td><td>AED 120,000</td></tr>
         <tr><td>4 bedroom</td><td>AED 65,000</td><td>AED 95,000</td><td>AED 145,000</td></tr>
@@ -240,7 +240,7 @@ def photo(n, alt):
 # ───────────────────────── 3. fit-out ─────────────────────────
 vis, ld = faq([
     ("What does a fit-out with Nuwah cover?", "Civil works, partitions, ceilings, flooring, painting, HVAC, electrical and plumbing installations, kitchens, bathrooms and fitted joinery. Design, 3D visualisation and technical drawings come from the same team."),
-    ("How is a fit-out priced?", "Every fit-out is quoted after a site visit, as an itemised quotation for the agreed scope. Furniture packages have fixed starting prices; fit-out depends on the unit and the works, so we do not publish a rate."),
+    ("How is a fit-out priced?", "Every fit-out is quoted after a site visit, as an itemised quotation for the agreed scope. Furniture packages have fixed prices; fit-out depends on the unit and the works, so we do not publish a rate."),
     ("Can you renovate and furnish in one project?", "Yes. The same team handles the renovation, builds the joinery in our Ajman factory and delivers the loose furniture, so there is one contractor and one handover."),
     ("Do you take commercial projects?", "Yes. We fit out offices and hospitality spaces as well as homes, including <a href=\"/projects/deira-office/\">a 6,000 sq ft office in Deira</a>."),
     ("Which areas do you cover?", "All of Dubai, apartments and villas."),
@@ -307,17 +307,17 @@ page("/fit-out/", "Interior Fit-Out & Renovation in Dubai | Nuwah Interiors",
 # ───────────────────────── 4. holiday homes ─────────────────────────
 vis, ld = faq([
     ("What is in the household and DTCM add-on?", "The items a holiday-home inspection expects and a guest needs from day one, from kitchenware and a safe box to a first-aid kit and iron board. It is added to any furniture package."),
-    ("How fast can a unit be ready to list?", "From 15 days after confirmation for a standard apartment. The unit is handed over furnished, styled and photographed."),
+    ("How fast can a unit be ready to list?", "From signing, a studio takes 15 days, a 1 bedroom 20 to 25 days and a 2 bedroom 25 to 30 days. For 3 and 4 bedroom homes the date is agreed at the site visit. The unit is handed over furnished, styled and photographed."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara. 4-bedroom packages are reserved with an AED 50,000 deposit."),
     ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Batch Furnishing on the enquiry form and tell us how many units."),
 ])
 page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Interiors",
-     "Furnish a Dubai holiday home from 15 days: complete furniture packages from AED 16,000 with a household and DTCM add-on, styled and photographed for listing.",
+     "Furnish a Dubai holiday home, studios from 15 days: complete furniture packages from AED 16,000 with a household and DTCM add-on, styled and photographed for listing.",
 """<section class="section">
   <div class="wrap split">
     <div>
       <p class="eyebrow">Holiday homes · Short-term rentals</p>
-      <h1 style="margin-bottom:18px">Holiday-home furnishing, ready to list from 15 days.</h1>
+      <h1 style="margin-bottom:18px">Holiday-home furnishing, studios ready to list from 15 days.</h1>
       <p class="lede">A short-term rental earns nothing while it sits empty. We furnish, style and photograph the unit as one package, with the household items a holiday-home inspection expects.</p>
       <p class="lede">Over four years we have furnished more than 400 units for landlords and holiday-home operators across Dubai.</p>
       <div class="hero-actions"><a class="btn" href="/packages/">See the packages</a><a class="btn btn-ghost" href="/enquire/">Start an enquiry</a></div>
@@ -375,7 +375,7 @@ page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Inte
 # ───────────────────────── 5. area pages ─────────────────────────
 AREAS = [
  dict(slug="palm-jumeirah", name="Palm Jumeirah", photos=(22, 93, 79, 42),
-      desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished from 15 days by Nuwah Interiors, from AED 16,000.",
+      desc="Furniture packages, renovation and holiday-home furnishing on Palm Jumeirah. Apartments and villas furnished by Nuwah Interiors, studios from 15 days, from AED 16,000.",
       h1="Furnishing and fit-out on Palm Jumeirah.",
       p1="Palm Jumeirah is one of the strongest short-stay addresses in Dubai, and guests paying Palm rates expect the interior to match the view. We furnish apartments along the trunk and villas on the fronds as complete packages, styled and photographed at handover.",
       p2="Many Palm apartments are now well over a decade old. Where the unit needs more than furniture, the same team renovates kitchens, bathrooms, flooring and joinery before the furniture goes in.",
@@ -383,9 +383,9 @@ AREAS = [
              ("Older units", "Renovation and furnishing as one project, so a dated apartment is brought up to standard and let without a second contractor."),
              ("Holiday lets", "Household and DTCM add-on included on request, so the unit is ready for inspection and guests.")]),
  dict(slug="emaar-beachfront", name="Emaar Beachfront", photos=(33, 92, 71, 10),
-      desc="Just received keys at Emaar Beachfront? Nuwah Interiors furnishes 1 to 4-bedroom apartments from 15 days, with complete packages and clear prices in AED.",
+      desc="Just received keys at Emaar Beachfront? Nuwah Interiors furnishes 1 to 4-bedroom apartments, a 1 bedroom in 20 to 25 days, with complete packages and clear prices in AED.",
       h1="Furniture packages for Emaar Beachfront.",
-      p1="Emaar Beachfront apartments are handed over unfurnished, and most owners want them earning quickly. We deliver the full set from 15 days after confirmation: beds, sofas, dining, curtains, lighting, artwork and styling.",
+      p1="Emaar Beachfront apartments are handed over unfurnished, and most owners want them earning quickly. We deliver the full set, a 1 bedroom in 20 to 25 days from signing: beds, sofas, dining, curtains, lighting, artwork and styling.",
       p2="The towers are new, so most units need furniture and fitted joinery only. TV walls, wardrobes and consoles are built in our own factory and installed with the furniture.",
       cards=[("New handovers", "Book a site visit as soon as you have keys. We measure, confirm the tier and start production."),
              ("Short-term rentals", "Furnished to holiday-home standard, with the household add-on and photos ready for your listing."),
@@ -395,11 +395,11 @@ AREAS = [
       h1="Furnishing and fit-out in Dubai Hills Estate.",
       p1="Dubai Hills Estate is a family community of park-side apartments, townhouses and villas, with many owners living in the home themselves or letting long-term. We have furnished units here including at Park Point.",
       p2="For apartments, a package covers every room at a clear package price. For villas and townhouses we usually combine furniture with fitted joinery and selected fit-out works, quoted after a site visit.",
-      cards=[("Apartments", "Studio to 3-bedroom packages in three tiers, delivered from 15 days after confirmation."),
+      cards=[("Apartments", "Studio to 3-bedroom packages in three tiers, delivered from 15 days after signing for a studio, longer for larger homes."),
              ("Villas and townhouses", "Wardrobes, TV walls, kitchens and loose furniture designed for the house and built in our own joinery."),
              ("Long-term lets", "Durable, neutral schemes in the Standard tier that photograph well and hold up between tenants.")]),
  dict(slug="downtown-dubai", name="Downtown Dubai", photos=(13, 56, 68, 14),
-      desc="Furniture packages and interior fit-out for Downtown Dubai apartments. Nuwah Interiors has furnished units at Grande and Address Dubai Mall. Ready from 15 days.",
+      desc="Furniture packages and interior fit-out for Downtown Dubai apartments. Nuwah Interiors has furnished units at Grande and Address Dubai Mall. Studios ready from 15 days.",
       h1="Furniture packages for Downtown Dubai.",
       p1="Downtown apartments compete on finish. Whether the unit is for short stays near Burj Khalifa and Dubai Mall or for your own use, the interior has to look the part in photos and in person.",
       p2="We have furnished apartments in Downtown including at <a href=\"/projects/grande-downtown/\">Grande</a> and Address Dubai Mall. Most owners here choose the Premium or Lux tier, with a feature wall and upgraded lighting.",
@@ -407,17 +407,17 @@ AREAS = [
              ("Short stays", "Styled and photographed at handover, with the household and DTCM add-on available."),
              ("Refresh and renovate", "Painting, flooring, joinery and bathroom updates for units that need more than new furniture.")]),
  dict(slug="business-bay", name="Business Bay", photos=(7, 65, 76, 17),
-      desc="Furnish a Business Bay studio or apartment from 15 days, or fit out an office. Furniture packages from AED 16,000 and commercial fit-out by Nuwah Interiors.",
+      desc="Furnish a Business Bay studio from 15 days or an apartment from 20, or fit out an office. Furniture packages from AED 16,000 and commercial fit-out by Nuwah Interiors.",
       h1="Furnishing and fit-out in Business Bay.",
-      p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed from 15 days after confirmation, at a clear package price.",
+      p1="Business Bay is investor territory: studios and one-bedrooms bought to let, often as holiday homes. A complete package gets a unit furnished, styled and photographed from 15 days after signing for a studio, longer for larger homes, at a fixed package price.",
       p2="We have furnished units here including at Merano Tower, and we also fit out offices: reception areas, meeting rooms, ceilings and joinery.",
       cards=[("Studios and 1-beds", "Standard packages from AED 16,000 for a studio and AED 22,000 for a one-bedroom."),
              ("Batch furnishing", "Several units in one building furnished together for operators and landlords."),
              ("Office fit-out", "Partitions, ceilings, reception and meeting-room joinery, built to drawing.")]),
  dict(slug="jvc", name="Jumeirah Village Circle (JVC)", photos=(90, 54, 78, 21),
-      desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let from 15 days by Nuwah Interiors, with Tamara instalments.",
+      desc="Furniture packages for JVC studios and apartments from AED 16,000. Furnished, styled and ready to let by Nuwah Interiors, studios from 15 days, with Tamara instalments.",
       h1="Furniture packages for JVC.",
-      p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages have clear prices and are delivered from 15 days after confirmation.",
+      p1="Jumeirah Village Circle is one of the busiest rental communities in Dubai, with a steady flow of newly handed-over studios and one-bedrooms. For an investor here the numbers matter, so our packages have clear prices and are delivered from 15 days after signing for a studio, longer for larger homes.",
       p2="We have furnished units in JVC including at <a href=\"/projects/belgravia-heights/\">Belgravia Heights</a>. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 with Tamara.",
       cards=[("Investor units", "The Standard tier covers every room with a complete, durable set at the lowest price."),
              ("Upgrades", "Move up to Premium for a feature wall and higher furniture grade when the building supports a higher rent."),
@@ -688,7 +688,7 @@ page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
 # IKEA prices were read on ikea.com/ae on GUIDE_CHECKED: re-check them when updating, then change both dates.
 GUIDE = "/guides/cost-to-furnish-1-bedroom-dubai/"
 GUIDE_DATE, GUIDE_CHECKED = "2026-12-26", "26 December 2026"
-B1 = {"Standard": 22000, "Premium": 26000, "Lux": 38000}
+B1 = {"Standard": 22000, "Premium": 26000, "Lux": 48000}
 B1_EXTRAS = [("Small appliances", 3200, "Smart TV, microwave, kettle, toaster, espresso machine, vacuum cleaner, iron and hair dryer"),
              ("Big appliances", 7000, "Fridge, washing machine, dishwasher and gas cooker"),
              ("Household and DTCM items", 2800, "Pots and pans, duvet and protectors, safe box, first-aid kit, luggage rack, ironing board, drying rack, cleaning kit and more")]
@@ -714,9 +714,9 @@ extras = sum(x[1] for x in B1_EXTRAS)
 vis, ld = faq([
     ("How much does it cost to furnish a 1-bedroom apartment in Dubai?", "With a Nuwah package, from %s for the furniture, curtains, rugs, lighting and styling, or from %s with every appliance and household item added. Buying the main pieces yourself at IKEA comes to about %s to %s before delivery, assembly, artwork and appliances, at prices checked on %s." % (aed(B1["Standard"]), aed(B1["Standard"] + extras), about(low), about(high), GUIDE_CHECKED)),
     ("Is the TV included?", "The TV wall is included in every tier. The TV itself comes with the small appliances add-on, at %s for a 1-bedroom." % aed(B1_EXTRAS[0][1])),
-    ("How long does it take?", "From 15 days after you confirm. Your delivery date is agreed once the scope is confirmed."),
+    ("How long does it take?", "From signing, a studio takes 15 days, a 1 bedroom 20 to 25 days and a 2 bedroom 25 to 30 days. For 3 and 4 bedroom homes the date is agreed at the site visit."),
     ("Can I pay in instalments?", "Yes. You can pay for a 1-bedroom package online in one go or split it in 2, 3 or 4 payments with Tamara, with no interest and no late fees. In 4 payments, Standard is %s each time." % aed(B1["Standard"] // 4)),
-    ("Is VAT included?", "Yes. All our package prices include 5% VAT. Your final price is confirmed in your quotation after the site visit."),
+    ("Is VAT included?", "Yes. All our package prices include 5% VAT. Package prices are fixed. If your unit is unusually large or you want extra pieces, we prepare a custom quote."),
     ("What if my apartment has a study or a maid's room?", "Tell us when you enquire. The 1-bedroom package covers the living and dining area and one bedroom, so an extra room is quoted separately."),
 ])
 
@@ -752,14 +752,14 @@ page(GUIDE, "Cost to Furnish a 1-Bedroom in Dubai | Nuwah Interiors",
       <tbody>
         <tr class="gprice"><th scope="row">Price</th>""" + "".join("<td>%s</td>" % aed(v) for v in B1.values()) + """</tr>
         <tr><th scope="row">In 4 payments</th>""" + "".join("<td>4 × %s</td>" % aed(v // 4) for v in B1.values()) + """</tr>
-        <tr><th scope="row">Furniture</th><td>Standard grade</td><td>Premium grade</td><td>Premium grade</td></tr>
-        <tr><th scope="row">Table tops</th><td>Wood or ceramic</td><td>High-end ceramic or wood veneer</td><td>Marble and micro-topping</td></tr>
+        <tr><th scope="row">Furniture</th><td>Standard grade</td><td>Premium grade</td><td>Top grade</td></tr>
+        <tr><th scope="row">Table tops</th><td>Wood or ceramic</td><td>High-end ceramic or wood veneer</td><td>Marble and ceramic</td></tr>
         <tr><th scope="row">Living room wall</th><td>Joinery with LED lighting</td><td>Joinery with LED lighting</td><td>Joinery with LED lighting</td></tr>
-        <tr><th scope="row">Behind the bed</th><td>Artwork</td><td>PVC panelling</td><td>Wood and PVC panelling</td></tr>
-        <tr><th scope="row">Bedroom console</th><td>Ready-made</td><td>Designed for the room</td><td>Designed for the room, all wood</td></tr>
+        <tr><th scope="row">Behind the bed</th><td>Artwork</td><td>PVC panelling</td><td>Wood veneer panelling</td></tr>
+        <tr><th scope="row">Bedroom console</th><td>Ready-made</td><td>Designed for the room</td><td>Designed for the room, wood veneer</td></tr>
       </tbody>
     </table></div>
-    <p class="ghint">Premium is """ + aed(B1["Premium"] - B1["Standard"]) + """ more than Standard and changes the furniture grade, the bed wall and the console. For most 1-bedrooms, that is the upgrade to look at first. Your final price is confirmed in your quotation after the site visit.</p>
+    <p class="ghint">Premium is """ + aed(B1["Premium"] - B1["Standard"]) + """ more than Standard and changes the furniture grade, the bed wall and the console. For most 1-bedrooms, that is the upgrade to look at first. Package prices are fixed. If your unit is unusually large or you want extra pieces, we prepare a custom quote.</p>
   </div>
 </section>
 
@@ -826,7 +826,7 @@ page(GUIDE, "Cost to Furnish a 1-Bedroom in Dubai | Nuwah Interiors",
     <div>
       <h2 style="margin-bottom:18px">Comparing quotes? Ask these five things.</h2>
       <ol class="glist"><li>Does the price include VAT, delivery and installation?</li><li>Are curtains, rugs and lights in it, or only furniture?</li><li>Is there a mattress, and what type is it?</li><li>How long is the warranty, and what does it cover?</li><li>What is the handover date, and when does the clock start?</li></ol>
-      <p style="margin-top:18px">Our answers: yes, all of them, a pillow-top spring mattress, one year on everything we supply, and from 15 days after you confirm.</p>
+      <p style="margin-top:18px">Our answers: yes, all of them, a pillow-top spring mattress, one year on everything we supply, and from 15 days after signing for a studio, 20 to 25 for a 1 bedroom and 25 to 30 for a 2 bedroom.</p>
       <p>Another size? See <a href="/guides/cost-to-furnish-apartment-dubai/" style="color:var(--olive);font-weight:600">the cost for every apartment size</a>, or <a href="/guides/cost-to-furnish-holiday-home-dubai/" style="color:var(--olive);font-weight:600">a holiday home</a>.</p>
     </div>
     <div>
@@ -856,7 +856,7 @@ vis, ld = faq([
     ("How much does it cost to furnish a 2-bedroom apartment in Dubai?", "From %s for the Standard package, %s for Premium and %s for Lux. That covers the living and dining area, a double bedroom and a twin bedroom. With all three add-ons, Standard comes to %s." % (aed(P["b2"][0]), aed(P["b2"][1]), aed(P["b2"][2]), aed(P["b2"][0] + ADDONS_ALL))),
     ("How much does it cost to furnish a 3-bedroom apartment in Dubai?", "From %s for the Standard package, %s for Premium and %s for Lux, for the living and dining area, two double bedrooms and a twin bedroom." % tuple(aed(v) for v in P["b3"])),
     ("What is not included in the price?", "Appliances and household items, which are add-ons, and bed linen, wardrobes if your unit has none, and fit-out works such as painting or flooring."),
-    ("How long does it take?", "From 15 days after you confirm. Your delivery date is agreed once the scope is confirmed."),
+    ("How long does it take?", "From signing, a studio takes 15 days, a 1 bedroom 20 to 25 days and a 2 bedroom 25 to 30 days. For 3 and 4 bedroom homes the date is agreed at the site visit."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara, with no interest and no late fees. The 3-bedroom Lux package is reserved with a 10% deposit through Tamara, and 4-bedroom packages with an AED 50,000 deposit."),
 ])
 page(GUIDE_ALL, "Cost to Furnish an Apartment in Dubai, Studio to 4-Bed | Nuwah Interiors",
@@ -884,7 +884,7 @@ page(GUIDE_ALL, "Cost to Furnish an Apartment in Dubai, Studio to 4-Bed | Nuwah 
 """ + "\n".join("        " + row(['<th scope="row"><a href="/packages/#%s">%s</a></th>' % (k, n)] + ["<td>%s</td>" % aed(v) for v in p] + ["<td>%s</td>" % aed(p[0] + ADDONS_ALL)]) for k, n, p in SIZES) + """
       </tbody>
     </table></div>
-    <p class="ghint">"Ready to move in" is the Standard package with all three add-ons. All prices are in AED and include 5% VAT. Your final price is confirmed in your quotation after the site visit.</p>
+    <p class="ghint">"Ready to move in" is the Standard package with all three add-ons. All prices are in AED and include 5% VAT. Package prices are fixed. If your unit is unusually large or you want extra pieces, we prepare a custom quote.</p>
   </div>
 </section>
 
@@ -922,11 +922,11 @@ page(GUIDE_ALL, "Cost to Furnish an Apartment in Dubai, Studio to 4-Bed | Nuwah 
     <div><table class="ptable gtiers">
       <thead><tr><td></td><th scope="col">Standard</th><th scope="col">Premium</th><th scope="col">Lux</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Furniture</th><td>Standard grade</td><td>Premium grade</td><td>Premium grade</td></tr>
-        <tr><th scope="row">Table tops</th><td>Wood or ceramic</td><td>High-end ceramic or wood veneer</td><td>Marble and micro-topping</td></tr>
+        <tr><th scope="row">Furniture</th><td>Standard grade</td><td>Premium grade</td><td>Top grade</td></tr>
+        <tr><th scope="row">Table tops</th><td>Wood or ceramic</td><td>High-end ceramic or wood veneer</td><td>Marble and ceramic</td></tr>
         <tr><th scope="row">Living room wall</th><td>Joinery with LED lighting</td><td>Joinery with LED lighting</td><td>Joinery with LED lighting</td></tr>
-        <tr><th scope="row">Behind the bed</th><td>Artwork</td><td>PVC panelling</td><td>Wood and PVC panelling</td></tr>
-        <tr><th scope="row">Bedroom console</th><td>Ready-made</td><td>Designed for the room</td><td>Designed for the room, all wood</td></tr>
+        <tr><th scope="row">Behind the bed</th><td>Artwork</td><td>PVC panelling</td><td>Wood veneer panelling</td></tr>
+        <tr><th scope="row">Bedroom console</th><td>Ready-made</td><td>Designed for the room</td><td>Designed for the room, wood veneer</td></tr>
       </tbody>
     </table></div>
     <p class="ghint">The step from Standard to Premium is """ + aed(P["b1"][1] - P["b1"][0]) + """ for a 1-bedroom and """ + aed(P["b2"][1] - P["b2"][0]) + """ for a 2-bedroom, because more rooms get the upgraded furniture and joinery.</p>
@@ -938,7 +938,7 @@ page(GUIDE_ALL, "Cost to Furnish an Apartment in Dubai, Studio to 4-Bed | Nuwah 
     <div>
       <h2 style="margin-bottom:18px">Comparing quotes? Ask these five things.</h2>
       <ol class="glist"><li>Does the price include VAT, delivery and installation?</li><li>Are curtains, rugs and lights in it, or only furniture?</li><li>Is there a mattress, and what type is it?</li><li>How long is the warranty, and what does it cover?</li><li>What is the handover date, and when does the clock start?</li></ol>
-      <p style="margin-top:18px">Our answers: yes, all of them, a pillow-top spring mattress, one year on everything we supply, and from 15 days after you confirm.</p>
+      <p style="margin-top:18px">Our answers: yes, all of them, a pillow-top spring mattress, one year on everything we supply, and from 15 days after signing for a studio, 20 to 25 for a 1 bedroom and 25 to 30 for a 2 bedroom.</p>
       <p>Furnishing a short-term rental? See <a href="%s" style="color:var(--olive);font-weight:600">what a holiday home costs</a>.</p>
     </div>
     <div>
@@ -958,7 +958,7 @@ HH_ITEMS = [("Kitchen", "Pots and pans, casserole, knife set, utensil set and ho
 vis, ld = faq([
     ("How much does it cost to furnish a holiday home in Dubai?", "A guest-ready unit with a Nuwah Standard package and all three add-ons costs %s for a studio, %s for a 1-bedroom and %s for a 2-bedroom, including VAT, delivery and installation. With the Premium package it is %s, %s and %s." % tuple([aed(P[k][0] + ADDONS_ALL) for k in ("studio", "b1", "b2")] + [aed(P[k][1] + ADDONS_ALL) for k in ("studio", "b1", "b2")])),
     ("What does a holiday home need beyond furniture?", "Appliances, kitchenware, cleaning and laundry items, a safe box, a first-aid kit, a luggage rack and bedding protectors. Our household and DTCM add-on covers these for %s. Bed linen and towels are bought separately." % aed(ADDONS[2][1])),
-    ("How fast can a unit be ready to list?", "From 15 days after confirmation for a standard apartment. The unit is handed over furnished, styled and photographed."),
+    ("How fast can a unit be ready to list?", "From signing, a studio takes 15 days, a 1 bedroom 20 to 25 days and a 2 bedroom 25 to 30 days. For 3 and 4 bedroom homes the date is agreed at the site visit. The unit is handed over furnished, styled and photographed."),
     ("Is the holiday home permit included?", 'No. The permit, tourism fees and insurance are arranged by the owner or the operator with Dubai\'s Department of Economy and Tourism. See the <a href="https://www.dubaidet.gov.ae/en/our-services/for-consumers-and-students/apply-for-a-holiday-home-permit" target="_blank" rel="noopener">official permit page</a>.'),
     ("Which tier works best for a short-term rental?", "Guests choose from photos, so Premium with all three add-ons is a good starting point. Standard keeps the cost down when the nightly rate is lower."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara. 4-bedroom packages are reserved with an AED 50,000 deposit."),
@@ -989,7 +989,7 @@ page(GUIDE_HH, "Cost to Furnish a Holiday Home in Dubai | Nuwah Interiors",
 """ + "\n".join("        " + row(['<th scope="row">%s</th>' % n, "<td>%s</td>" % aed(p[0]), "<td><strong>%s</strong></td>" % aed(p[0] + ADDONS_ALL), "<td>%s</td>" % aed(p[1]), "<td><strong>%s</strong></td>" % aed(p[1] + ADDONS_ALL)]) for k, n, p in SIZES) + """
       </tbody>
     </table></div>
-    <p class="ghint">All prices are in AED and include 5% VAT. Your final price is confirmed in your quotation after the site visit. Many new apartments already have kitchen appliances, which takes """ + aed(ADDONS[1][1]) + """ off the total.</p>
+    <p class="ghint">All prices are in AED and include 5% VAT. Package prices are fixed. If your unit is unusually large or you want extra pieces, we prepare a custom quote. Many new apartments already have kitchen appliances, which takes """ + aed(ADDONS[1][1]) + """ off the total.</p>
   </div>
 </section>
 
@@ -1079,20 +1079,20 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <h2>Changes</h2>
     <p>If this policy changes, the new version is published on this page with a new date.</p>""")
 
-legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahinteriors.ae and for booking a Nuwah Interiors furniture package online: prices, payment, final quotation and cancellations.", "Terms and conditions", """
+legal("/terms/", "Terms & Conditions | Nuwah Interiors", "Terms for using nuwahinteriors.ae and for booking a Nuwah Interiors furniture package online: prices, payment, custom quotations and cancellations.", "Terms and conditions", """
     <p>These terms apply to the website nuwahinteriors.ae and to furniture packages booked through it. The website is operated by Nuwah Technical Services L.L.C, trading as Nuwah Interiors, Business Bay, Dubai, United Arab Emirates (Dubai trade licence no. 1400768). Fit-out and bespoke projects are governed by the quotation or contract signed for that project.</p>
     <h2>Prices and packages</h2>
-    <p>Prices are in UAE dirhams and include 5% VAT. Package prices on the website are indicative and secure your production slot; the final figure is confirmed in your quotation after the site visit. Appliances, household items and any fit-out works are quoted separately. Photos show completed Nuwah projects; the items for your unit are confirmed in your quotation.</p>
+    <p>Prices are in UAE dirhams and include 5% VAT. Package prices on the website are fixed for the unit size and package you book. If your unit is unusually large, or you want extra pieces beyond the package, we prepare a custom quotation and agree it with you first. Appliances, household items and any fit-out works are quoted separately. Photos show completed Nuwah projects; the items for your unit are confirmed in your quotation.</p>
     <h2>Booking and payment</h2>
     <p>There are two ways to pay for a package: online, or in cash.</p>
     <p><strong>In cash.</strong> 90% of the price is paid upfront and the remaining 10% on completion, unless you and Nuwah have agreed otherwise.</p>
     <p><strong>Online, studio to 3-bedroom packages</strong> are paid in full when you book. Through Tamara, your payment plan (split in 2, 3 or 4, or pay in full) is an agreement between you and Tamara, and Nuwah is paid by Tamara; Tamara authorises the amount when you book and it is captured when your package is handed over. By card, Visa, Mastercard, Apple Pay or Google Pay are processed by Stripe and the amount is charged when you book. Nuwah never sees your card details. The 3-bedroom Lux package is above Tamara's limit for a single order, so through Tamara it is reserved with a 10% deposit; by card it can be paid in full.</p>
     <p><strong>Online, 4-bedroom packages</strong> are reserved with an AED 50,000 deposit, paid through Tamara or by card. The deposit reserves your package and the production slot that follows your site visit, and is deducted in full from the package price. The balance is invoiced directly and is due before delivery and installation. The same applies to any smaller package reserved with a deposit.</p>
     <p>Tamara approval is at Tamara's discretion and is available to customers in the UAE.</p>
-    <h2>Final price</h2>
-    <p>If the quotation after the site visit is lower than the amount you booked at, we capture less from Tamara or refund the difference to your card. If it is higher, the difference is settled before handover through our <a href="/book/pay/">payment page</a> or by invoice.</p>
+    <h2>Custom quotations</h2>
+    <p>If a custom quotation agreed with you is lower than the amount you booked at, we capture less from Tamara or refund the difference to your card. If it is higher, the difference is settled before handover through our <a href="/book/pay/">payment page</a> or by invoice.</p>
     <h2>Delivery</h2>
-    <p>Our turnaround starts from 15 days after confirmation for a standard apartment. Your delivery date is agreed once the scope is confirmed. Delivery dates depend on access to the unit and the building's move-in and delivery rules.</p>
+    <p>Our turnaround is counted from signing: 15 days for a studio, 20 to 25 days for a 1 bedroom and 25 to 30 days for a 2 bedroom. For 3 and 4 bedroom homes the date is agreed at the site visit. Your delivery date is confirmed once the scope is agreed. Delivery dates depend on access to the unit and the building's move-in and delivery rules.</p>
     <h2>Warranty</h2>
     <p>Every furniture package comes with a one-year warranty. It covers everything we supply: furniture, joinery, installation and appliances.</p>
     <h2>Cancellations and refunds</h2>
@@ -1114,8 +1114,8 @@ legal("/refunds/", "Refund & Cancellation Policy | Nuwah Interiors", "When a Nuw
     <p>If we visit the site and cannot proceed, everything you paid is refunded.</p>
     <h2>After production has started</h2>
     <p>Once production has started, a cancellation charge of 10% of the package price applies, because materials are cut and built for your unit in our own joinery. Any amount you paid above that is refunded.</p>
-    <h2>If the final price is lower</h2>
-    <p>If your quotation after the site visit is lower than the amount you booked at, we capture less from Tamara or refund the difference to your card.</p>
+    <h2>If the agreed price is lower</h2>
+    <p>If a custom quotation agreed with you is lower than the amount you booked at, we capture less from Tamara or refund the difference to your card.</p>
     <h2>How refunds are paid</h2>
     <p>Refunds go back the way you paid: released or refunded through Tamara, or returned to your card. How long the money takes to appear depends on Tamara or your card issuer.</p>
     <h2>How to cancel</h2>

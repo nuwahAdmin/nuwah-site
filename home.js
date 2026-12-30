@@ -105,3 +105,22 @@ document.querySelectorAll('.walk-rail, .rev-rail').forEach(rail => {
     clearTimeout(timer); timer = setTimeout(() => { goal = null; }, 600);
   }, { passive: false });
 });
+
+/* Price cards: "Most chosen" and the filled button follow the unit size (Nuwah's own sales, Dec 2026);
+   times from signing, his words 29 Dec 23:51: studio 15 days, 1 bed 20 to 25, 2 bed 25 to 30, 3 and 4 bed custom. */
+{
+  const TOP = { studio: 'lux', b1: 'standard', b2: 'premium', b3: 'premium', b4: 'premium' };
+  const mark = p => {
+    const on = n => { const d = new Date(Date.now() + 4 * 36e5 + n * 864e5); return d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()]; };
+    const R = { studio: [15], b1: [20, 25], b2: [25, 30] }[p];
+    const line = !R ? 'Your handover date is set at the site visit' : R[1] ? 'Sign today, ready around <b>' + (on(R[0]).slice(-3) === on(R[1]).slice(-3) ? on(R[0]).slice(0, -4) : on(R[0])) + ' to ' + on(R[1]) + '</b>' : 'Sign today, ready from <b>' + on(R[0]) + '</b> at the earliest';
+    document.querySelectorAll('.stair').forEach(s => {
+      const top = s.dataset.tier === TOP[p], btn = s.querySelector('.btn');
+      s.querySelector('.stair-top').hidden = !top;
+      btn.classList.toggle('btn-ghost', !top);
+      s.querySelector('.stair-date').innerHTML = line;
+    });
+  };
+  document.querySelectorAll('.size-tabs button').forEach(b => b.addEventListener('click', () => mark(b.dataset.p)));
+  mark((document.querySelector('.size-tabs button.on') || { dataset: { p: 'b1' } }).dataset.p);
+}

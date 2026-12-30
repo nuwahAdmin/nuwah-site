@@ -270,3 +270,10 @@ body.formview #enquire{display:block;padding-top:64px}
 .rev-lead-links{margin:0;display:flex;flex-wrap:wrap;gap:0 28px;font-size:15px}
 .rev-lead-links a{display:inline-block;padding:8px 0;color:var(--olive-deep);font-weight:600;text-underline-offset:4px}
 @media (max-width:700px){.rev-lead{grid-template-columns:1fr}.rev-lead-pic{min-height:0;aspect-ratio:4/3}}
+
+/* Price cards: what the level gets you, the most chosen one for the size, and the earliest ready date. */
+.stair{position:relative}
+.stair-for{margin:-2px 0 12px;font-size:15px;color:var(--ink-soft)}
+.stair-top{position:absolute;top:-13px;left:22px;padding:4px 12px;border-radius:99px;background:var(--brass-deep);color:var(--white);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.stair-date{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft);text-align:center}
+.stair-date b{color:var(--ink);font-weight:600}
