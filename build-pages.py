@@ -32,8 +32,9 @@ NO_WA = """<!-- no-wa:start --><script>(function(){try{var q=new URLSearchParams
 
 # WhatsApp number of the day: the three numbers take turns, changing at midnight Dubai time (n[0] on 29 Dec 2026, day 20816).
 # Links are set when the page loads and again on every tap, so a page left open overnight is right too.
+# Exception asked on 30 Dec 2026: 055 279 6977 (n[1]) stays from 30 Dec to 2 Jan 2027 (days 1 to 4); the normal turns resume on 3 Jan.
 # 058 551 1964 is used until 29 Dec 2026 starts. Without JavaScript the links go to the number in WA above.
-WA_DAY = """<!-- wa-day:start --><script>(function(){var n=['971585974498','971552796977','971505330132'];function fix(a){var d=Math.floor((Date.now()+144e5)/864e5)-20816,h=a.getAttribute('href'),x=h.replace(/wa\\.me\\/\\d+/,'wa.me/'+(d<0?'971585511964':n[d%3]));if(x!==h)a.setAttribute('href',x)}function all(){document.querySelectorAll('a[href*="wa.me/"]').forEach(fix)}function tap(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)fix(a)}document.addEventListener('DOMContentLoaded',all);['pointerdown','click','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,tap,true)})})();</script><!-- wa-day:end -->"""
+WA_DAY = """<!-- wa-day:start --><script>(function(){var n=['971585974498','971552796977','971505330132'];function fix(a){var d=Math.floor((Date.now()+144e5)/864e5)-20816,h=a.getAttribute('href'),x=h.replace(/wa\\.me\\/\\d+/,'wa.me/'+(d<0?'971585511964':d>0&&d<5?n[1]:n[d%3]));if(x!==h)a.setAttribute('href',x)}function all(){document.querySelectorAll('a[href*="wa.me/"]').forEach(fix)}function tap(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)fix(a)}document.addEventListener('DOMContentLoaded',all);['pointerdown','click','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,tap,true)})})();</script><!-- wa-day:end -->"""
 
 # ───────────────────────── 0. shared facts, questions and reviews ─────────────────────────
 # Package prices in AED including VAT, from the package PDFs (Dec 2026). A price change must also change these
