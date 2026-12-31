@@ -19,6 +19,27 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#4E5A3E" />
 <script src="/site.min.js?v=202612290720" defer></script>
+<style>
+/* the floating WhatsApp button must not cover the card form or its Pay button */
+.paying .wa-float{display:none!important}
+/* payment choice panel */
+.paychoice{background:#fff;border:1px solid var(--line);border-top:3px solid var(--olive);border-radius:2px;padding:22px 22px 24px;box-shadow:0 8px 28px rgba(30,27,23,.07)}
+.paychoice .q{margin-bottom:4px}
+.paychoice .hint{margin:0 0 16px}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay-opts .choice{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;justify-content:start;text-align:left;padding:16px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:400}
+.pay-opts .choice.selected{background:#F5F7EF;border-color:var(--olive);box-shadow:0 0 0 1.5px var(--olive);color:var(--ink)}
+.pay-opts .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid #9a958a;margin-top:3px;position:relative;background:#fff}
+.pay-opts .selected .dot{border-color:var(--olive)}
+.pay-opts .selected .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--olive)}
+.po-t{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.po-d{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.45;margin-top:4px}
+.po-logos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.po-logos img{height:26px;width:auto;display:block}
+.po-logos img.tamara{height:32px}
+.po-w{font-size:12px;font-weight:600;line-height:1;border:1px solid var(--line);border-radius:4px;padding:6px 8px;background:#fff;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.pay-opts{grid-template-columns:1fr}.paychoice{padding:18px 16px 18px}.po-logos img.tamara{height:28px}}
+</style>
 </head>
 <body>
 
@@ -86,11 +107,12 @@
             </div>
           </div>
 
-          <div class="field" id="viaField" hidden>
+          <div class="field paychoice" id="viaField" hidden>
             <label class="q">How would you like to pay?</label>
-            <div class="tier-pick pay-pick" role="radiogroup" aria-label="Payment method" id="vias">
-              <label class="choice selected"><input type="radio" name="via" value="tamara" checked /><span class="tn">Tamara</span><span class="tp" style="font-size:22px">Split in 2, 3 or 4</span><span class="tg">Or pay in full. No interest, no late fees.</span></label>
-              <label class="choice"><input type="radio" name="via" value="card" /><span class="tn">Card</span><span class="tp" style="font-size:22px">Visa · Mastercard</span><span class="tg">Apple Pay and Google Pay on supported devices.</span></label>
+            <p class="hint">Choose one. You can pay by card today or split it with Tamara.</p>
+            <div class="pay-opts" role="radiogroup" aria-label="Payment method" id="vias">
+              <label class="choice selected"><input type="radio" name="via" value="card" checked /><span class="dot" aria-hidden="true"></span><span><span class="po-t">Pay by card</span><span class="po-d" id="poCard">Pay securely on this page.</span><span class="po-logos"><img src="/assets/web/pay-visa.svg" width="41" height="26" alt="Visa" /><img src="/assets/web/pay-mastercard.svg" width="41" height="26" alt="Mastercard" /><span class="po-w">Apple Pay</span><span class="po-w">Google Pay</span></span></span></label>
+              <label class="choice"><input type="radio" name="via" value="tamara" /><span class="dot" aria-hidden="true"></span><span><span class="po-t">Split it with Tamara</span><span class="po-d" id="poTamara">Split in 2, 3 or 4 payments, or pay in full. No interest, no late fees.</span><span class="po-logos"><img class="tamara" src="https://cdn.tamara.co/assets/svg/tamara-logo-badge-en.svg" width="97" height="32" alt="Tamara" /></span></span></label>
             </div>
           </div>
 
@@ -127,6 +149,15 @@
         <div class="spin"></div>
         <h2 style="font-size:30px;margin-bottom:8px" id="doneTitle">Preparing your Tamara checkout…</h2>
         <p class="lede" style="margin:0 auto" id="doneText">One moment — you'll be redirected to Tamara to complete the payment.</p>
+      </div>
+
+      <div class="paybox" id="payBox" style="scroll-margin-top:110px" hidden>
+        <p class="eyebrow" style="margin-bottom:6px">Pay by card</p>
+        <h2 style="font-size:30px;margin-bottom:6px" id="payTitle">Complete your payment</h2>
+        <p class="hint" style="margin:0 0 18px" id="payLine"></p>
+        <div id="stripeCheckout" style="min-height:320px;margin:0 calc(-1 * clamp(12px, 3vw, 24px))"></div>
+        <p class="secure" style="margin-top:16px">Your card details go straight to Stripe, our payment provider. Nuwah never sees or stores them.</p>
+        <p style="text-align:center;margin:14px 0 0"><button type="button" id="payBack" style="background:none;border:0;padding:6px 10px;font:inherit;font-size:14px;font-weight:600;color:var(--olive);cursor:pointer;text-decoration:underline">&larr; Change my details or pay another way</button></p>
       </div>
     </main>
   </div>
@@ -235,20 +266,21 @@
   }
 
   /* Payment method: Tamara (default) or card via Stripe — the card tile appears only once Stripe is configured on the server. */
-  let cardEnabled = false;
+  let cardEnabled = false, cardEmbed = false;
   function via() { const el = form.querySelector('input[name="via"]:checked'); return cardEnabled && el && el.value === "card" ? "card" : "tamara"; }
   function applyVia() {
     const card = via() === "card";
     submitBtn.textContent = card ? "Pay by card" : "Continue to Tamara";
     document.getElementById("secureNote").textContent = card
-      ? "You'll be taken to Stripe's secure checkout — Visa, Mastercard, Apple Pay or Google Pay. Nuwah never sees your card details."
+      ? (cardEmbed ? "You'll pay on the next step, right here on this page — Visa, Mastercard, Apple Pay or Google Pay. Your card details go straight to Stripe; Nuwah never sees them."
+                   : "You'll be taken to Stripe's secure checkout — Visa, Mastercard, Apple Pay or Google Pay. Nuwah never sees your card details.")
       : "You'll be taken to Tamara's secure checkout. Nuwah never sees your card details.";
     document.getElementById("sumDueLbl").textContent = card ? "Due today" : "Through Tamara today";
     document.getElementById("sumFine").textContent = card
-      ? "You'll complete the payment on Stripe's secure checkout. Apple Pay and Google Pay appear automatically on phones and browsers that support them."
+      ? "You'll complete the payment " + (cardEmbed ? "on this page, in a secure form run by Stripe" : "on Stripe's secure checkout") + ". Apple Pay and Google Pay appear automatically on phones and browsers that support them."
       : "You'll complete the payment on Tamara's secure checkout and choose your plan there — split in 2, 3 or 4, or pay in full. No interest, no late fees.";
     document.getElementById("doneTitle").textContent = card ? "Preparing your card checkout…" : "Preparing your Tamara checkout…";
-    document.getElementById("doneText").textContent = card ? "One moment — you'll be redirected to Stripe to complete the payment." : "One moment — you'll be redirected to Tamara to complete the payment.";
+    document.getElementById("doneText").textContent = card ? (cardEmbed ? "One moment — the secure card form is loading." : "One moment — you'll be redirected to Stripe to complete the payment.") : "One moment — you'll be redirected to Tamara to complete the payment.";
     document.getElementById("widget").style.display = card ? "none" : "";
   }
   document.querySelectorAll('#vias .choice input').forEach((input) => {
@@ -258,13 +290,15 @@
     });
   });
   fetch(ENDPOINT + "?action=config", { redirect: "follow" }).then((r) => r.json()).then((c) => {
-    if (c && c.card) { cardEnabled = true; document.getElementById("viaField").hidden = false; }
+    if (c && c.card) { cardEnabled = true; cardEmbed = !!c.card_embed; document.getElementById("viaField").hidden = false; applyVia(); }
   }).catch(() => {});
 
   let widgetTimer;
   function update() {
     const a = amountValue();
     currentAmount = a;
+    document.getElementById("poCard").textContent = a >= 1 ? "Pay " + fmt(a) + " today, securely on this page." : "Pay securely on this page.";
+    document.getElementById("poTamara").textContent = a >= 4 && a <= MAX_AMOUNT ? "4 payments of " + fmt(Math.round(a / 4 * 100) / 100) + ", or split in 2 or 3, or pay in full. No interest, no late fees." : "Split in 2, 3 or 4 payments, or pay in full. No interest, no late fees.";
     if (a >= 1) { document.getElementById("sumAmt").textContent = fmt(a); sum.hidden = false; loadWidget(); clearTimeout(widgetTimer); widgetTimer = setTimeout(() => renderWidget(a), 400); }
     else sum.hidden = true;
     applyVia();
@@ -313,6 +347,43 @@
     errorEl.textContent = friendly(msg); errorEl.classList.add("show");
   }
 
+
+  /* ── Card payments shown on this page (Stripe embedded Checkout) ─────────
+     The server answers with client_secret + publishable_key when the embedded form is switched on
+     (STRIPE_PUBLISHABLE_KEY in the Apps Script), and with checkout_url (redirect to Stripe) when it isn't. */
+  const payBox = document.getElementById("payBox");
+  let cardCheckout = null, cardRef = "";
+  function postJson(payload) { return fetch(ENDPOINT, { method: "POST", body: JSON.stringify(payload), redirect: "follow" }).then((r) => r.json()); }
+  function loadStripeJs() {
+    if (window.Stripe) return Promise.resolve();
+    const get = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    return get("https://js.stripe.com/endive/stripe.js").catch(() => get("https://js.stripe.com/v3/"));
+  }
+  async function showCardForm(data, line) {
+    cardRef = data.ref;
+    await loadStripeJs();
+    const stripe = Stripe(data.publishable_key);
+    const make = stripe.createEmbeddedCheckoutPage || stripe.initEmbeddedCheckout;   /* the name depends on the Stripe.js version */
+    cardCheckout = await make.call(stripe, { fetchClientSecret: () => Promise.resolve(data.client_secret) });
+    document.getElementById("payLine").textContent = line;
+    done.classList.remove("show"); payBox.hidden = false; document.documentElement.classList.add("paying");
+    cardCheckout.mount("#stripeCheckout");
+    try { payBox.scrollIntoView({ block: "start" }); } catch (_) {}
+  }
+  /* Close the card form. tellServer: mark the unpaid attempt cancelled so it doesn't sit as "pending". */
+  function closeCardForm(tellServer) {
+    try { if (cardCheckout) cardCheckout.destroy(); } catch (_) {}
+    cardCheckout = null; payBox.hidden = true; document.documentElement.classList.remove("paying"); document.getElementById("stripeCheckout").innerHTML = "";
+    if (tellServer && cardRef) postJson({ action: "confirm", ref: cardRef, result: "cancelled" }).catch(() => {});
+    cardRef = "";
+  }
+  document.getElementById("payBack").addEventListener("click", () => {
+    closeCardForm(true);
+    card.classList.remove("sent"); submitBtn.disabled = false; applyVia();
+    try { card.scrollIntoView({ block: "start" }); } catch (_) {}
+  });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) closeCardForm(false); });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const amount = amountValue(), ref = locked ? "" : form.ref.value.trim().toUpperCase(), note = locked ? "" : form.note.value.trim();
@@ -329,12 +400,16 @@
     submitBtn.disabled = true; submitBtn.textContent = via() === "card" ? "Preparing your card checkout…" : "Preparing your Tamara checkout…";
     card.classList.add("sent"); done.classList.add("show");
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ action: "topup", via: via(), code: locked ? locked.code : "", amount, ref, note, firstName, lastName, phone, email, page: location.href, ua: navigator.userAgent }), redirect: "follow" });
-      const data = await res.json();
-      if (!data || !data.ok || !data.checkout_url) throw new Error((data && data.error) || "Could not start the checkout.");
+      const payload = { action: "topup", via: via(), embed: via() === "card", code: locked ? locked.code : "", amount, ref, note, firstName, lastName, phone, email, page: location.href, ua: navigator.userAgent };
+      let data = await postJson(payload), embedded = false;
+      if (data && data.ok && data.client_secret && data.publishable_key) {
+        try { await showCardForm(data, "Additional payment · " + fmt(data.amount || amount) + " · reference " + data.ref); embedded = true; }
+        catch (_) { closeCardForm(true); data = await postJson(Object.assign({}, payload, { embed: false })); }   /* the form couldn't load here: use Stripe's own page instead */
+      }
+      if (!data || !data.ok || !(embedded || data.checkout_url)) throw new Error((data && data.error) || "Could not start the checkout.");
       try { sessionStorage.setItem("nuwahBooking", JSON.stringify({ ref: data.ref, mode: "topup", linked: data.linked || ref, amount: data.amount || amount, code: locked ? locked.code : "" })); } catch (_) {}
       if (window.gtag) gtag("event", "begin_checkout", { currency: "AED", value: amount, items: [{ item_id: "topup", item_name: "Additional payment", price: amount, quantity: 1 }] });
-      location.href = data.checkout_url;
+      if (!embedded) location.href = data.checkout_url;
     } catch (err) {
       fail(err && err.message ? err.message : "Something went wrong. Please try again or call +971 50 533 0132.");
     }
