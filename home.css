@@ -228,8 +228,8 @@ body.formview #enquire{display:block;padding-top:64px}
 
 /* ── Live site only ─────────────────────────────────────────── */
 /* Phones keep the earlier first screen; computers get the slideshow. */
-@media (max-width:820px){.home>.bar,.home>.stage{display:none}}
-@media (min-width:821px){.home>.nav,.home>.hero{display:none}}
+@media (max-width:820px){.home>.bar,.home .stage{display:none}}
+@media (min-width:821px){.home>.nav,.home .hero{display:none}}
 .no-wa .two-cta a[href*="wa.me"],.no-wa .dock-wa{display:none}
 .no-wa .card-now .two-cta{grid-template-columns:1fr}
 .hero-rate{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;font-size:15px;color:inherit;text-decoration:none}
@@ -277,3 +277,4 @@ body.formview #enquire{display:block;padding-top:64px}
 .stair-top{position:absolute;top:-13px;left:22px;padding:4px 12px;border-radius:99px;background:var(--brass-deep);color:var(--white);font-size:12.5px;font-weight:700;letter-spacing:.04em}
 .stair-date{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft);text-align:center}
 .stair-date b{color:var(--ink);font-weight:600}
+.made img,.close img{height:auto}   /* the photos carry width and height attributes; the shape comes from aspect-ratio */
