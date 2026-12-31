@@ -40,6 +40,8 @@
 .steps{max-width:760px;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
 .step{padding:14px 16px 13px}
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
+/* the floating WhatsApp button must not cover the card form or its Pay button */
+.paying .wa-float{display:none!important}
 /* payment choice panel */
 .paychoice{background:#fff;border:1px solid var(--line);border-top:3px solid var(--olive);border-radius:2px;padding:22px 22px 24px;box-shadow:0 8px 28px rgba(30,27,23,.07)}
 .paychoice .q{margin-bottom:4px}
@@ -449,14 +451,14 @@
     const make = stripe.createEmbeddedCheckoutPage || stripe.initEmbeddedCheckout;   /* the name depends on the Stripe.js version */
     cardCheckout = await make.call(stripe, { fetchClientSecret: () => Promise.resolve(data.client_secret) });
     document.getElementById("payLine").textContent = line;
-    done.classList.remove("show"); payBox.hidden = false;
+    done.classList.remove("show"); payBox.hidden = false; document.documentElement.classList.add("paying");
     cardCheckout.mount("#stripeCheckout");
     try { payBox.scrollIntoView({ block: "start" }); } catch (_) {}
   }
   /* Close the card form. tellServer: mark the unpaid attempt cancelled so it doesn't sit as "pending". */
   function closeCardForm(tellServer) {
     try { if (cardCheckout) cardCheckout.destroy(); } catch (_) {}
-    cardCheckout = null; payBox.hidden = true; document.getElementById("stripeCheckout").innerHTML = "";
+    cardCheckout = null; payBox.hidden = true; document.documentElement.classList.remove("paying"); document.getElementById("stripeCheckout").innerHTML = "";
     if (tellServer && cardRef) postJson({ action: "confirm", ref: cardRef, result: "cancelled" }).catch(() => {});
     cardRef = "";
   }
