@@ -365,7 +365,7 @@ vis, ld = faq([
     ("What is in the household and DTCM add-on?", "The items a holiday-home inspection expects and a guest needs from day one, from kitchenware and a safe box to a first-aid kit and iron board. It is added to any furniture package."),
     ("How fast can a unit be ready to list?", "From signing, a studio takes 15 days, a 1 bedroom 20 to 25 days and a 2 bedroom 25 to 30 days. For 3 and 4 bedroom homes the date is agreed at the site visit. The unit is handed over furnished, styled and photographed."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara. 4-bedroom packages are reserved with an AED 50,000 deposit."),
-    ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Batch Furnishing on the enquiry form and tell us how many units."),
+    ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Several units on the enquiry form and we'll call you for the details."),
 ])
 page("/holiday-homes/", "Holiday Home Furnishing Dubai | DTCM-Ready | Nuwah Interiors",
      "Furnish a Dubai holiday home from AED 16,000: complete packages with a household and DTCM add-on, styled and photographed. Studios ready from 15 days.",
@@ -1062,7 +1062,7 @@ vis, ld = faq([
     ("Is the holiday home permit included?", 'No. The permit, tourism fees and insurance are arranged by the owner or the operator with Dubai\'s Department of Economy and Tourism. See the <a href="https://www.dubaidet.gov.ae/en/our-services/for-consumers-and-students/apply-for-a-holiday-home-permit" target="_blank" rel="noopener">official permit page</a>.'),
     ("Which tier works best for a short-term rental?", "Guests choose from photos, so Premium with all three add-ons is a good starting point. Standard keeps the cost down when the nightly rate is lower."),
     ("Can I pay in instalments?", "Yes. Studio to 3-bedroom packages can be paid online in one go or split in 2, 3 or 4 payments with Tamara. 4-bedroom packages are reserved with an AED 50,000 deposit."),
-    ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Batch Furnishing on the enquiry form and tell us how many units."),
+    ("Do you furnish several units at once?", "Yes. We furnish batches of units for operators and landlords. Choose Several units on the enquiry form and we'll call you for the details."),
 ])
 page(GUIDE_HH, "Cost to Furnish a Holiday Home in Dubai | Nuwah Interiors",
      "What it costs to furnish a Dubai holiday home or Airbnb so it is ready to list: prices by size, appliances, DTCM items and what to budget for separately.",
