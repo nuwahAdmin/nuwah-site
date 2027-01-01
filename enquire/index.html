@@ -43,8 +43,7 @@
 #enquiry .submit{font-family:inherit}
 #enquiry .choice{padding:14px 6px;text-align:center}
 #enquiry .size{display:none}
-.size-now{display:block;font-size:15px;font-weight:600;color:var(--olive-deep);margin:0 0 4px;min-height:24px}
-.size.unset .size-now{color:var(--ink-soft);font-weight:500}
+.size-now{display:block;font-size:15px;font-weight:600;color:var(--olive-deep);margin:-31px 0 7px;height:24px;line-height:24px;text-align:right}
 .size input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;touch-action:pan-y;cursor:pointer}
 .size input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--olive) var(--p,0%),var(--sand) var(--p,0%))}
 .size input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--olive) var(--p,0%),var(--sand) var(--p,0%))}
@@ -124,7 +123,7 @@ html:not(.no-wa) .footer:has(+ .wa-float .wa-note){padding-bottom:32px}
               <label class="choice"><input type="radio" name="unitType" value="Batch Furnishing" /><span>Several units</span></label>
             </div>
             <div class="size unset" id="size">
-              <output class="size-now" id="sizeNow">Slide to choose</output>
+              <output class="size-now" id="sizeNow"></output>
               <input type="range" id="sizeSlider" min="0" max="4" step="1" value="0" aria-label="Home size" aria-valuetext="Not chosen yet" />
               <div class="size-stops" aria-hidden="true"><button type="button" tabindex="-1">Studio</button><button type="button" tabindex="-1">1</button><button type="button" tabindex="-1">2</button><button type="button" tabindex="-1">3</button><button type="button" tabindex="-1">4+</button></div>
               <label class="size-many"><input type="checkbox" id="sizeMany" />I have several units</label>
@@ -203,7 +202,7 @@ html:not(.no-wa) .footer:has(+ .wa-float .wa-note){padding-bottom:32px}
     many.checked = i === 5;
     sizeBox.classList.toggle("unset", !onSlider);
     if (onSlider) slider.value = i;
-    const text = i < 0 ? "Slide to choose" : ["Studio", "1 bedroom", "2 bedrooms", "3 bedrooms", "4 or more bedrooms", "Several units"][i];
+    const text = i < 0 ? "" : ["Studio", "1 bedroom", "2 bedrooms", "3 bedrooms", "4 or more bedrooms", "Several units"][i];
     document.getElementById("sizeNow").textContent = text;
     slider.setAttribute("aria-valuetext", i < 0 ? "Not chosen yet" : text);
     slider.style.setProperty("--p", (onSlider ? i * 25 : 0) + "%");
