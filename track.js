@@ -69,11 +69,16 @@
   // Kept in this browser for 30 days and sent only with an enquiry the visitor submits (see /enquire/).
   // Never sent to GA4. Click ids (gclid etc.) are not kept. The privacy page describes this: keep them in step.
   var CAMPAIGNS = { '24665255481': 'Search - Furniture packages Dubai', '24582233453': 'Furnish Now, Pay Later', '24680742448': 'Search - Villa areas Dubai' };
+  var FURNISH_NOW = '24582233453';
   var KEEP = 30 * 24 * 60 * 60 * 1000;
   function arrival() {
     var q = new URLSearchParams(location.search), id = q.get('gad_campaignid') || '';
     var tidy = function (v) { return clean(v).replace(/[^\w .,&+-]/g, '').slice(0, 60); };
-    if (id || q.get('gclid') || q.get('gbraid') || q.get('wbraid')) {
+    var from = q.get('gad_source') || '';   // where the ad was shown; 1 is Google Search
+    if (id || from || q.get('gclid') || q.get('gbraid') || q.get('wbraid')) {
+      // No number we know, and not from Google Search: only "Furnish Now, Pay Later" runs outside Google Search.
+      // A new campaign outside Google Search must be added to CAMPAIGNS, and to NO_WA in build-pages.py.
+      if (!CAMPAIGNS[id] && from && from !== '1') id = FURNISH_NOW;
       return { ad: true, name: 'Google ad: ' + (CAMPAIGNS[id] || (/^\d+$/.test(id) ? 'campaign ' + id : 'campaign not given')) };
     }
     if (q.get('utm_source')) {
@@ -89,6 +94,8 @@
     var s = {};
     try { s = JSON.parse(localStorage.getItem('nuwah_source')) || {}; } catch (e) {}
     ['last', 'ad'].forEach(function (k) { if (s[k] && !(Date.now() - s[k].at < KEEP)) delete s[k]; });
+    // Many apps' built-in browsers have no localStorage; the cookie still says it was this ad (see below).
+    if (!s.last && /(^|; )nuwah_ad=fn(;|$)/.test(document.cookie)) s.last = s.ad = { name: 'Google ad: ' + CAMPAIGNS[FURNISH_NOW], page: 'a page', at: Date.now() };
     return s;
   }
   var saved = readSource(), came = paymentPage ? null : arrival();
@@ -102,7 +109,10 @@
   // button never flashes. This one has the final say. Customers' own payment pages always keep the button.
   // To show WhatsApp to everyone again, remove both.
   if (!paymentPage) {
-    document.documentElement.classList.toggle('no-wa', !!saved.last && saved.last.name === 'Google ad: ' + CAMPAIGNS['24582233453']);
+    var hideWa = !!saved.last && saved.last.name === 'Google ad: ' + CAMPAIGNS[FURNISH_NOW];
+    document.documentElement.classList.toggle('no-wa', hideWa);
+    // Remembered in a cookie too, for 30 days from the ad, and removed when the visitor arrives another way.
+    if (came) document.cookie = 'nuwah_ad=' + (hideWa ? 'fn; max-age=' + KEEP / 1000 : '; max-age=0') + '; path=/; SameSite=Lax; Secure';
   }
   // One line for the enquiry sheet, times in Dubai.
   window.nuwahSource = function () {

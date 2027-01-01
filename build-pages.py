@@ -29,8 +29,11 @@ FOOTER = """<footer class="footer">
 
 FLOAT = """<a class="wa-float" href="%s" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','whatsapp_click',{placement:'float'})"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11.2c0 1.7.6 3.3 1.5 4.6L3.4 20.6l5-1.3c1.1.5 2.3.7 3.6.7 5.1 0 9-3.6 9-8.4S17.1 3 12 3z"/></svg><span class="wa-txt">WhatsApp us<small class="wa-note">%s</small></span></a>""" % (WA, WA_NOTE)
 
-# Hides the WhatsApp buttons for visitors from the "Furnish Now, Pay Later" ad before the page is drawn (see track.js).
-NO_WA = """<!-- no-wa:start --><script>(function(){try{var q=new URLSearchParams(location.search),c=q.get('gad_campaignid'),s=(JSON.parse(localStorage.getItem('nuwah_source'))||{}).last;if(c?c==='24582233453':!(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||q.get('utm_source'))&&s&&s.name==='Google ad: Furnish Now, Pay Later'&&Date.now()-s.at<2592e6)document.documentElement.classList.add('no-wa')}catch(e){}})();</script><!-- no-wa:end -->"""
+# Hides the WhatsApp buttons for visitors from the "Furnish Now, Pay Later" ad before the page is drawn (see track.js, which
+# uses the same rule and must be kept in step). It is that ad when the link carries its campaign number, or when Google left out
+# a number we know and the click wasn't from Google Search (gad_source=1): the other campaigns run on Google Search only.
+# The choice is remembered in a cookie as well as localStorage, because many apps' built-in browsers have no localStorage.
+NO_WA = """<!-- no-wa:start --><script>(function(){var h=false,d=document,F='24582233453',K={'24665255481':1,'24680742448':1};try{var q=new URLSearchParams(location.search),c=q.get('gad_campaignid'),g=q.get('gad_source'),s=null;if(c===F||g&&g!=='1'&&!K[c])h=true;else if(!(c||g||q.get('gclid')||q.get('gbraid')||q.get('wbraid')||q.get('utm_source'))){try{s=(JSON.parse(localStorage.getItem('nuwah_source'))||{}).last}catch(e){}h=s?s.name==='Google ad: Furnish Now, Pay Later'&&Date.now()-s.at<2592e6:/(^|; )nuwah_ad=fn(;|$)/.test(d.cookie)}}catch(e){}if(h)d.documentElement.classList.add('no-wa')})();</script><!-- no-wa:end -->"""
 
 # WhatsApp number of the day: the three numbers take turns, changing at midnight Dubai time (n[0] on 29 Dec 2026, day 20816).
 # Links are set when the page loads and again on every tap, so a page left open overnight is right too.
