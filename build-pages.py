@@ -1135,7 +1135,7 @@ page(GUIDE_HH, "Cost to Furnish a Holiday Home in Dubai | Nuwah Interiors",
 
 # ───────────────────────── 6. legal pages ─────────────────────────
 UPDATED = "24 December 2026"
-UPDATED_ON = {"/privacy/": "26 December 2026", "/terms/": "28 December 2026", "/refunds/": "28 December 2026"}   # pages changed since then
+UPDATED_ON = {"/privacy/": "2 January 2027", "/terms/": "28 December 2026", "/refunds/": "28 December 2026"}   # pages changed since then
 def legal(path, title, desc, h1, body):
     page(path, title, desc, """<section class="section still">
   <div class="wrap prose">
@@ -1154,7 +1154,7 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
       <li><strong>Enquiries.</strong> Your name, contact number, email if you give it, unit type, location and anything you write in the message. We also keep a note of how you reached our site, such as a search or an advert.</li>
       <li><strong>Bookings and payments.</strong> Your name, phone, email, area and address of the unit, the package chosen, notes, and the status and reference of your payment. Card details are entered with Stripe or Tamara and never reach Nuwah.</li>
       <li><strong>Messages.</strong> What you send us by WhatsApp, phone or email.</li>
-      <li><strong>Website use.</strong> We use Google Analytics cookies to collect general information about how visitors use the site, such as pages viewed, buttons tapped and forms started, together with device and browser type, approximate location and how you reached the site. We collect only what we need to improve your experience and measure our advertising.</li>
+      <li><strong>Website use.</strong> We use Google Analytics cookies to collect general information about how visitors use the site, such as pages viewed, buttons tapped and forms started, together with device and browser type, approximate location and how you reached the site. We also record visits to our pages, such as scrolling and taps, to improve your experience. What you type is never recorded, and our booking and payment pages are left out of these recordings. We collect only what we need to improve your experience and measure our advertising.</li>
     </ul>
     <h2>How we use it</h2>
     <ul>
@@ -1169,11 +1169,11 @@ legal("/privacy/", "Privacy Policy | Nuwah Interiors", "How Nuwah Interiors coll
     <p>Only interior photos and videos are used. Our promotional content does not include exterior views of your property. We may name the building or community we worked in, such as an apartment tower, because that does not point to a particular home or owner. We never publish your name, your unit number, or anything that would identify a single villa or its owner.</p>
     <p>If you would rather we did not show your unit, tell us at any time, before or after handover, by emailing <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a>. We will not use the photos and videos, and will take down any already on our website or social media and stop using them in our ads.</p>
     <h2>Who we share it with</h2>
-    <p>Only the providers we need to run the service: Google (email, storage and analytics), Tamara and Stripe (payments), WhatsApp when you choose to message us there, and our own site and delivery teams. Some of these providers process data outside the UAE. We may also disclose data where UAE law requires it.</p>
+    <p>Only the providers we need to run the service: Google (email, storage and analytics), Tamara and Stripe (payments), Cloudflare (passing visit recordings to our own system), WhatsApp when you choose to message us there, and our own site and delivery teams. Some of these providers process data outside the UAE. We may also disclose data where UAE law requires it.</p>
     <h2>How long we keep it</h2>
-    <p>Enquiries are kept for as long as we need them to follow up with you. Project, booking and payment records are kept for as long as UAE accounting and tax rules require.</p>
+    <p>Enquiries are kept for as long as we need them to follow up with you. Project, booking and payment records are kept for as long as UAE accounting and tax rules require. Visit recordings are deleted after 90 days.</p>
     <h2>Cookies</h2>
-    <p>The site uses Google Analytics cookies to understand how it is used, improve your experience and measure advertising. Your browser also remembers how you reached the site for up to 30 days. You can block or delete cookies and this note in your browser settings and the site will still work.</p>
+    <p>The site uses Google Analytics cookies to understand how it is used, improve your experience and measure advertising. Your browser also remembers how you reached the site for up to 30 days, and a random number that links the pages of your visits. You can block or delete cookies and these notes in your browser settings and the site will still work.</p>
     <h2>Your choices</h2>
     <p>You can ask for a copy of the data we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email <a href="mailto:info@nuwahinteriors.ae">info@nuwahinteriors.ae</a> or call <a href="tel:+971505330132">+971 50 533 0132</a>. We handle personal data in line with UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data.</p>
     <h2>Changes</h2>
