@@ -526,8 +526,22 @@ input:autofill, select:autofill, textarea:autofill { color: var(--ink); backgrou
 .wa-float:active { transform: translateY(1px); }
 @media (max-width: 480px) { .wa-float { right: 14px; bottom: 14px; padding: 12px 16px; } }
 @media print { .wa-float { display: none; } }
+/* "We furnish homes. We don't rent out apartments." with the WhatsApp buttons (WA_NOTE in build-pages.py) */
+.wa-float .wa-txt { display: grid; line-height: 1.25; }
+.wa-float .wa-note { margin-top: 2px; font-size: 12px; font-weight: 500; line-height: 1.35; }
+.wa-float .wa-note span { display: block; }
+.wa-float:has(.wa-note) { border-radius: 22px; }
+.card-now .wa-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.4; text-align: center; }
+.card-now .wa-note span { display: block; margin: 0; font-size: inherit; opacity: 1; }
+.dock .wa-note { flex: 0 0 100%; display: block; margin: 0; font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--ink-soft); }
+@media (max-width: 820px) { .home .dock { flex-wrap: wrap; row-gap: 8px; padding-top: 8px; } html:not(.no-wa) body.home { padding-bottom: calc(92px + env(safe-area-inset-bottom)); } }
+@media (max-width: 359px) { .home .dock { column-gap: 8px; } .dock .wa-note { font-size: 11.5px; } .home .dock .btn { padding: 0 14px; } }
+.dock .btn { display: inline-flex; align-items: center; }
+/* room under the last footer line, so the button never covers Privacy, Terms and Refunds */
+html:not(.no-wa) .footer:has(+ .wa-float .wa-note) { padding-bottom: 112px; }
+@media (max-width: 820px) { html:not(.no-wa) .home .footer:has(+ .wa-float .wa-note) { padding-bottom: 32px; } }
 /* Visitors from the "Furnish Now, Pay Later" ad don't see WhatsApp: see "WhatsApp buttons" in track.js */
-.no-wa .wa-float, .no-wa .btn[href*="wa.me"], .no-wa .wa-words { display: none; }
+.no-wa .wa-float, .no-wa .btn[href*="wa.me"], .no-wa .wa-words, .no-wa .wa-note { display: none; }
 .copy { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 .footer .copy a { display: inline; margin: 0 0 0 18px; font-size: 12.5px; color: var(--sand-deep); }
 .footer .copy .legal a:first-child { margin-left: 0; }

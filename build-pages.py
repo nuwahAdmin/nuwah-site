@@ -14,7 +14,9 @@ def wr(p, s):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f: f.write(s)
 
-WA = "https://wa.me/971585974498?text=Hi%20Nuwah%2C%20I%27m%20messaging%20from%20your%20website.%20I%27d%20like%20to%20furnish%20my%20unit."
+WA = "https://wa.me/971585974498?text=Hi%20Nuwah%2C%20I%27m%20messaging%20from%20your%20website.%20I%20have%20a%20property%20in%20Dubai%20and%20I%27d%20like%20a%20quote%20to%20furnish%20it."
+# Shown with the WhatsApp button, because people looking for a flat to rent were messaging (1 Jan 2027).
+WA_NOTE = "We furnish homes. <span>We don't rent out apartments.</span>"
 
 FOOTER = """<footer class="footer">
   <div class="wrap">
@@ -25,7 +27,7 @@ FOOTER = """<footer class="footer">
   </div>
 </footer>"""
 
-FLOAT = """<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="Message Nuwah Interiors on WhatsApp" onclick="window.gtag&&gtag('event','whatsapp_click',{placement:'float'})"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11.2c0 1.7.6 3.3 1.5 4.6L3.4 20.6l5-1.3c1.1.5 2.3.7 3.6.7 5.1 0 9-3.6 9-8.4S17.1 3 12 3z"/></svg><span>WhatsApp us</span></a>""" % WA
+FLOAT = """<a class="wa-float" href="%s" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','whatsapp_click',{placement:'float'})"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11.2c0 1.7.6 3.3 1.5 4.6L3.4 20.6l5-1.3c1.1.5 2.3.7 3.6.7 5.1 0 9-3.6 9-8.4S17.1 3 12 3z"/></svg><span class="wa-txt">WhatsApp us<small class="wa-note">%s</small></span></a>""" % (WA, WA_NOTE)
 
 # Hides the WhatsApp buttons for visitors from the "Furnish Now, Pay Later" ad before the page is drawn (see track.js).
 NO_WA = """<!-- no-wa:start --><script>(function(){try{var q=new URLSearchParams(location.search),c=q.get('gad_campaignid'),s=(JSON.parse(localStorage.getItem('nuwah_source'))||{}).last;if(c?c==='24582233453':!(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||q.get('utm_source'))&&s&&s.name==='Google ad: Furnish Now, Pay Later'&&Date.now()-s.at<2592e6)document.documentElement.classList.add('no-wa')}catch(e){}})();</script><!-- no-wa:end -->"""
@@ -196,7 +198,15 @@ def patch(h, rel):
         h = re.sub(r'<footer class="footer">.*?</footer>(\s*<a class="wa-float".*?</a>)?', lambda m: FOOTER + "\n" + FLOAT, h, count=1, flags=re.S)
     else:
         h = re.sub(r'<a class="wa-float".*?</a>\n', "", h, flags=re.S).replace("</body>", FLOAT + "\n</body>")
+    # the same ready-made message in every WhatsApp link; customers' own payment pages don't need the renters' line
+    h = re.sub(r'https://wa\.me/\d+\?text=[^"]*', lambda m: WA, h)
+    if re.match(r'book/(pay|done)/', rel.replace("\\", "/")):
+        h = re.sub(r'<small class="wa-note">.*?</small>', "", h)
     if rel == "index.html":
+        # the renters' line by the homepage's own WhatsApp buttons: slideshow (computers) and bottom bar (phones)
+        h = re.sub(r'\s*<p class="wa-note">.*?</p>', "", h)
+        h = re.sub(r'(<div class="two-cta">.*?</div>)', lambda m: m[1] + '<p class="wa-note">%s</p>' % WA_NOTE, h, count=1)
+        h = re.sub(r'(<div class="dock"[^>]*>)', lambda m: m[1] + '<p class="wa-note">%s</p>' % WA_NOTE, h, count=1)
         h = h.replace("<h3>Fit-out</h3>", '<h3><a href="/fit-out/">Fit-out</a></h3>')
         h = h.replace("<h3>Holiday-home furnishing</h3>", '<h3><a href="/holiday-homes/">Holiday-home furnishing</a></h3>')
         for name, slug in [("Palm Jumeirah", "palm-jumeirah"), ("Emaar Beachfront", "emaar-beachfront"), ("Dubai Hills", "dubai-hills"),
