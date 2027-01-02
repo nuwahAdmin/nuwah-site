@@ -1388,7 +1388,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), (GUIDE_ALL, "0.8"), (GUIDE_HH, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {"/packages/", "/enquire/", "/projects/", "/projects/lawnz-by-danube/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/", "/packages/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")

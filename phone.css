@@ -21,6 +21,7 @@
   .home .hero .btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 8px;font-size:15px;white-space:nowrap}
   .home .hero .btn-ghost{color:var(--ink);border-color:var(--ink)}
   .no-wa .home .hero .hero-actions [href="/enquire/"]{display:flex}
+  .no-wa .home .hero .hero-actions [href*="wa.me"]{display:none}
   .hero-rate{margin-top:12px;font-size:14.5px}.hero-rate .stars svg{fill:var(--brass)}
   .hero-units{margin:0;font-size:14.5px;color:var(--ink-soft)}
 
@@ -35,7 +36,7 @@
   .home .size-row h3{margin:0 0 14px;font-weight:500;color:var(--ink-soft)}
   .home .levels .size-tabs{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
   .home .levels .size-tabs button,.home .levels .size-tabs button.on{display:block;grid-column:auto;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-align:left}
-  .size-tabs button img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-bottom:9px}
+  .size-tabs button img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-bottom:9px}
   .size-tabs button.on img{outline:3px solid var(--olive);outline-offset:2px}
   .size-tabs button span{display:block;font:600 21px/1.15 "Cormorant Garamond",Georgia,serif}
   .size-tabs button small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--ink-soft)}

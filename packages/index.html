@@ -37,6 +37,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Nuwah Interiors furniture packages, Dubai","url":"https://nuwahinteriors.ae/packages/","provider":{"@id":"https://nuwahinteriors.ae/#business"},"itemListElement":[{"@type":"Offer","name":"Studio furniture package, Standard","price":"16000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#studio","areaServed":"Dubai","description":"Complete furniture package for a studio apartment in Dubai, Standard tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"Studio furniture package, Premium","price":"25000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#studio","areaServed":"Dubai","description":"Complete furniture package for a studio apartment in Dubai, Premium tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"Studio furniture package, Lux","price":"40000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#studio","areaServed":"Dubai","description":"Complete furniture package for a studio apartment in Dubai, Lux tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"1 bedroom furniture package, Standard","price":"22000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b1","areaServed":"Dubai","description":"Complete furniture package for a 1 bedroom apartment in Dubai, Standard tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"1 bedroom furniture package, Premium","price":"26000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b1","areaServed":"Dubai","description":"Complete furniture package for a 1 bedroom apartment in Dubai, Premium tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"1 bedroom furniture package, Lux","price":"48000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b1","areaServed":"Dubai","description":"Complete furniture package for a 1 bedroom apartment in Dubai, Lux tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"2 bedroom furniture package, Standard","price":"35000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b2","areaServed":"Dubai","description":"Complete furniture package for a 2 bedroom apartment in Dubai, Standard tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"2 bedroom furniture package, Premium","price":"55000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b2","areaServed":"Dubai","description":"Complete furniture package for a 2 bedroom apartment in Dubai, Premium tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"2 bedroom furniture package, Lux","price":"75000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b2","areaServed":"Dubai","description":"Complete furniture package for a 2 bedroom apartment in Dubai, Lux tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"3 bedroom furniture package, Standard","price":"55000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b3","areaServed":"Dubai","description":"Complete furniture package for a 3 bedroom apartment in Dubai, Standard tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"3 bedroom furniture package, Premium","price":"85000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b3","areaServed":"Dubai","description":"Complete furniture package for a 3 bedroom apartment in Dubai, Premium tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"3 bedroom furniture package, Lux","price":"120000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b3","areaServed":"Dubai","description":"Complete furniture package for a 3 bedroom apartment in Dubai, Lux tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"4 bedroom furniture package, Standard","price":"65000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b4","areaServed":"Dubai","description":"Complete furniture package for a 4 bedroom apartment in Dubai, Standard tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"4 bedroom furniture package, Premium","price":"95000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b4","areaServed":"Dubai","description":"Complete furniture package for a 4 bedroom apartment in Dubai, Premium tier. Price includes 5% VAT, delivery and installation."},{"@type":"Offer","name":"4 bedroom furniture package, Lux","price":"145000","priceCurrency":"AED","url":"https://nuwahinteriors.ae/packages/#b4","areaServed":"Dubai","description":"Complete furniture package for a 4 bedroom apartment in Dubai, Lux tier. Price includes 5% VAT, delivery and installation."}]}</script>
 <!-- pkld:end --><!-- seo:end --><script src="/site.min.js?v=202701021756" defer></script>
 <style>.tier-top{position:absolute;top:-13px;left:28px;padding:4px 12px;border-radius:99px;background:var(--brass-deep);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.04em}</style>
+<link rel="stylesheet" href="/phone.css?v=202701021822" />
 <!-- phcss:start --><style>
 .tier-photo{display:block;width:100%;padding:0;border:0;background:var(--sand);aspect-ratio:4/3;overflow:hidden;border-radius:2px;cursor:pointer}
 .tier-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
@@ -83,7 +84,7 @@ html:has(.pv[open]){overflow:hidden}
 </header>
 <main>
 
-<section class="section">
+<section class="section pk-top">
   <div class="wrap">
     <p class="eyebrow">Furniture packages · 2026/27</p>
     <h1 style="margin-bottom:18px">The complete furniture package.</h1>
@@ -100,10 +101,10 @@ html:has(.pv[open]){overflow:hidden}
 
     <div class="tier-tabs" id="tabs">
       <button class="on" data-p="studio">Studio</button>
-      <button data-p="b1">1 Bedroom</button>
-      <button data-p="b2">2 Bedroom</button>
-      <button data-p="b3">3 Bedroom</button>
-      <button data-p="b4">4 Bedroom</button>
+      <button data-p="b1">1 Bed<span class="pc">room</span></button>
+      <button data-p="b2">2 Bed<span class="pc">room</span></button>
+      <button data-p="b3">3 Bed<span class="pc">room</span></button>
+      <button data-p="b4">4 Bed<span class="pc">room</span></button>
     </div>
 
     <div class="panel on" id="p-studio">
@@ -263,6 +264,13 @@ html:has(.pv[open]){overflow:hidden}
   // the homepage size picker links here with the size, e.g. /packages/#b2
   const asked = document.querySelector('#tabs button[data-p="' + location.hash.slice(1).replace(/\W/g, '') + '"]');
   if (asked) { asked.click(); document.getElementById('tabs').scrollIntoView({ block: 'center', behavior: 'instant' }); }
+</script>
+<script>
+/* Phones: the sizes stay under the menu; changing size further down starts again at the first package. */
+document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () {
+  var p = document.querySelector('.panel.on');
+  if (matchMedia('(max-width: 820px)').matches && p.getBoundingClientRect().top < 100) p.scrollIntoView({ block: 'start', behavior: 'instant' });
+}); });
 </script>
 <!-- phview:start --><dialog class="pv" id="photoView" aria-labelledby="pvTitle">
   <div class="pv-top"><h2 id="pvTitle">Our work</h2><button type="button" class="pv-close">Close</button></div>

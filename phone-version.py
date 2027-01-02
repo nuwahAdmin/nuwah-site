@@ -1,12 +1,11 @@
-"""The phone version with photos first (820px and below). Computers see no difference.
-   python phone-version.py   writes unlisted preview pages, /preview/phone/home/ and /preview/phone/packages/, from the live pages.
-   The live pages are not changed. The previews sit three folders deep so build-pages.py and minify.py leave them alone;
-   they are noindex, not in the sitemap, and load no Google tag, no track.js and no visits.js."""
+"""The phone version with photos first (820px and below), live since 2 Jan 2027. Computers see no difference.
+   python phone-version.py   adds it to index.html and packages/index.html; a page that already has it is left alone.
+   Needed again only if the homepage is rebuilt from its own source. The styles are in phone.css."""
 import os, re, datetime
 root = os.path.dirname(os.path.abspath(__file__))
 def rd(p): return open(os.path.join(root, p), encoding="utf-8", newline="").read().replace("\r\n", "\n")
 def wr(p, s):
-    p = os.path.join(root, p); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8", newline="").write(s)
+    open(os.path.join(root, p), "w", encoding="utf-8", newline="").write(s)
 def one(s, a, b):
     assert s.count(a) == 1, (s.count(a), a[:90]); return s.replace(a, b)
 
@@ -49,17 +48,9 @@ document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListe
 
 def phone_css(h, v): return one(h, "</head>", '<link rel="stylesheet" href="/phone.css?v=%s" />\n</head>' % v)
 
-def preview(h):
-    h = re.sub(r'<script[^>]*src="[^"]*(?:googletagmanager|site\.min\.js|track\.js|visits\.js)[^"]*"[^>]*></script>', "", h)
-    h = re.sub(r"<script>window\.dataLayer.*?</script>", "", h, flags=re.S)
-    h = re.sub(r'<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
-    h = re.sub(r'<link rel="canonical"[^>]*>|<meta name="(?:robots|facebook-domain-verification)"[^>]*>', "", h)
-    h = one(h, "<title>", '<meta name="robots" content="noindex, nofollow" />\n<title>Preview: ')
-    a, b = h.split("<body", 1)
-    b = b.replace('"/packages/', '"/preview/phone/packages/').replace("'/packages/", "'/preview/phone/packages/").replace('href="/"', 'href="/preview/phone/home/"')
-    return a + "<body" + b
-
 if __name__ == "__main__":
     v = datetime.datetime.now().strftime("%Y%m%d%H%M")
-    wr("preview/phone/home/index.html", preview(phone_css(home(rd("index.html")), v)))
-    wr("preview/phone/packages/index.html", preview(phone_css(packages(rd("packages/index.html")), v)))
+    for p, f in (("index.html", home), ("packages/index.html", packages)):
+        h = rd(p)
+        if "/phone.css" in h: print("already has the phone version:", p); continue
+        wr(p, phone_css(f(h), v)); print("phone version added:", p)
