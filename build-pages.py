@@ -173,8 +173,8 @@ def basics(h, key):
 
 # ───────────────────────── 0c. photos on the packages and the enquiry page ─────────────────────────
 # Only real Nuwah projects. No record says which tier a home was, so captions never name a tier, and a home size
-# is named only where it is known: the two studios, The Edge (1 bedroom) and Downtown Views (3 bedroom).
-# No photo is known to be a 2 or 4 bedroom home yet: when one is, add it to "own" and give the set a title.
+# is named only where it is known: the two studios, The Edge and Al Reeman (1 bedroom), Lawnz by Danube (2 bedroom) and Downtown Views (3 bedroom).
+# No photo is known to be a 4 bedroom home yet: when one is, add it to "own" and give the set a title.
 # The photo row lower on the Packages page uses work-91, 66, 89, 44, 13 and 17: don't use those here (no photo twice on a page).
 HOME = "a home we furnished"
 PHOTO_CAPS = {
@@ -184,8 +184,8 @@ PHOTO_CAPS = {
     "case-the-edge-dining-kitchen": "Dining, 1-bedroom at The Edge", "case-the-edge-desk-wall": "Bedroom desk, 1-bedroom at The Edge",
     "case-al-reeman-living-dining": "Living and dining, 1-bedroom at Al Reeman, Abu Dhabi", "case-al-reeman-sofa": "Living room, 1-bedroom at Al Reeman, Abu Dhabi",
     "case-al-reeman-bedroom": "Bedroom, 1-bedroom at Al Reeman, Abu Dhabi", "case-al-reeman-wardrobe": "Wardrobe, 1-bedroom at Al Reeman, Abu Dhabi",
-    "case-lawnz-by-danube-living-dining": "Living and dining, Lawnz by Danube", "case-lawnz-by-danube-green-bedroom": "Green bedroom, Lawnz by Danube",
-    "case-lawnz-by-danube-blush-bedroom": "Blush bedroom, Lawnz by Danube",
+    "case-lawnz-by-danube-living-dining": "Living area, 2-bedroom at Lawnz by Danube", "case-lawnz-by-danube-green-bedroom": "Green bedroom, 2-bedroom at Lawnz by Danube",
+    "case-lawnz-by-danube-blush-bedroom": "Blush bedroom, 2-bedroom at Lawnz by Danube", "case-lawnz-by-danube-teal-sofa": "Living room, 2-bedroom at Lawnz by Danube",
     "work-42": "Living room, 3-bedroom at Downtown Views", "work-88": "Bedroom desk, 3-bedroom at Downtown Views",
     "work-08": "Living and dining, " + HOME, "work-71": "Dining, " + HOME, "work-68": "Dining, " + HOME, "work-36": "Living and dining, " + HOME,
     "work-90": "Living and kitchen, " + HOME, "work-96": "Living and dining, " + HOME, "work-97": "Living and dining, " + HOME, "work-69": "Dining, " + HOME,
@@ -200,8 +200,9 @@ SIZE_PHOTOS = {   # cards: the photo on Standard, Premium and Lux. own: homes of
                own=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom", "case-the-edge-tv-wall", "case-the-edge-dining-kitchen", "case-the-edge-desk-wall",
                     "case-al-reeman-living-dining", "case-al-reeman-sofa", "case-al-reeman-bedroom", "case-al-reeman-wardrobe"],
                more=["work-20"]),
-    "b2": dict(title="", cards=["case-lawnz-by-danube-living-dining", "work-90", "work-97"], own=[],
-               more=["case-lawnz-by-danube-living-dining", "work-90", "work-97", "case-lawnz-by-danube-green-bedroom", "case-lawnz-by-danube-blush-bedroom", "work-98"]),
+    "b2": dict(title="A 2-bedroom we furnished", cards=["case-lawnz-by-danube-living-dining", "case-lawnz-by-danube-blush-bedroom", "case-lawnz-by-danube-green-bedroom"],
+               own=["case-lawnz-by-danube-living-dining", "case-lawnz-by-danube-blush-bedroom", "case-lawnz-by-danube-green-bedroom", "case-lawnz-by-danube-teal-sofa"],
+               more=["work-90", "work-97", "work-98"]),
     "b3": dict(title="A 3-bedroom we furnished", cards=["work-42", "work-88", "work-15"], own=["work-42", "work-88"],
                more=["work-15", "work-08", "work-71", "work-65", "work-46", "work-68"]),
     "b4": dict(title="", cards=["work-04", "work-07", "work-96"], own=[],
@@ -746,20 +747,20 @@ PROJECTS = [
             ("tv-wall", "Living and dining", "Slatted TV wall with floating unit, dining table and kitchen beyond"),
             ("dressing-area", "Dressing area", "Wood-panelled bedroom wall with floating shelf, tall mirror and wall light")],
       more=("/areas/downtown-dubai/", "Furnishing in Downtown")),
- dict(slug="lawnz-by-danube", name="Lawnz by Danube", place="Lawnz by Danube", kind="Furnished apartment interiors", shape="port",
-      title="Lawnz by Danube Apartment Interiors | Nuwah Interiors",
-      desc="Furnished interiors at Lawnz by Danube, Dubai: a teal and terracotta living room, a sage green bedroom and a blush bedroom by Nuwah Interiors.",
+ dict(slug="lawnz-by-danube", name="Lawnz by Danube", place="Lawnz by Danube", kind="Furnished two-bedroom apartment", shape="port",
+      title="2-Bedroom at Lawnz by Danube, Dubai | Nuwah Interiors",
+      desc="A furnished two-bedroom at Lawnz by Danube, Dubai: a teal and terracotta living room, a sage green bedroom and a blush bedroom by Nuwah Interiors.",
       h1="Colour, room by room, at Lawnz by Danube.",
-      p=["Not every apartment has to be beige. The living room at Lawnz by Danube is led by a teal corner sofa with terracotta cushions and throws, next to a round dining table for four.",
-         "The bedrooms each have their own accent. One is sage and olive green with a framed landscape over the bed. The other has a blush pink armchair, an arched mirror and globe wall lights. Brass-toned chandeliers tie the rooms together."],
-      rooms="Living and dining, two bedroom schemes",
+      p=["Not every apartment has to be beige. The living room of this two-bedroom at Lawnz by Danube is led by a teal corner sofa with terracotta cushions and throws, next to a round dining table for four.",
+         "The two bedrooms each have their own accent. One is sage and olive green with a framed landscape over the bed. The other has a blush pink armchair, an arched mirror and globe wall lights. Brass-toned chandeliers tie the rooms together."],
+      rooms="Living and dining, two bedrooms",
       pics=[("living-dining", "Living and dining", "Living and dining room with teal corner sofa, round table and brass-toned chandelier"),
             ("teal-sofa", "Living", "Teal corner sofa with terracotta throw facing a floating TV unit"),
             ("dining", "Dining", "Round dining table set for four with tulips and gold cutlery"),
             ("green-bedroom", "Green bedroom", "Bedroom with sage green wall, olive throw and framed landscape"),
             ("green-bedroom-wardrobe", "Green bedroom", "Green bedroom seen from the side, with white fitted wardrobe"),
             ("blush-bedroom", "Blush bedroom", "Bedroom with arched mirror, long floating console and patterned cushions")],
-      more=("/packages/", "Furniture packages")),
+      more=("/packages/#b2", "2-bedroom packages")),
  dict(slug="azizi-fawad", name="Azizi Fawad", place="Azizi Fawad", kind="Furnished apartment", shape="land",
       title="Azizi Fawad Apartment, Dubai | Nuwah Interiors",
       desc="Inside a furnished apartment at Azizi Fawad, Dubai: a tall oak-tone bookcase, floating TV unit and clear dining set by Nuwah Interiors.",
@@ -824,7 +825,7 @@ ROOMS = {   # room-by-room text for each project page: only what the photos show
     "lawnz-by-danube": ([("Living and dining", "The corner sofa fills the window side of the room and leaves the middle open for an oval coffee table. Rust and stone cushions break up the teal. The television wall is painted a soft yellow, with a slim floating unit under the screen. Four rounded chairs sit around the dining table, below a framed relief artwork."),
         ("Green bedroom", "One wall is painted a pale sage, and the cushions and olive throw follow it. The bed has a soft blush headboard with a round black side table and a small lamp on each side. White fitted wardrobes with dark frames run along the next wall."),
         ("Blush bedroom", "A long floating console stands in for a dressing table, under an arched mirror with two globe lights beside it. The pink armchair is the accent. Black and white patterned cushions and a textured throw keep the room from looking too sweet.")],
-        'Each room here has its own colour, while the lights and wood tones repeat. Planning a two-bedroom? See <a href="/packages/#b2">what a 2-bedroom package includes</a>.'),
+        'This is a two-bedroom home. Each room has its own colour, while the lights and wood tones repeat. See <a href="/packages/#b2">what a 2-bedroom package includes</a>.'),
     "azizi-fawad": ([("Living area", "The television stands on a two-part unit in oak tone, with a strip of warm light between the parts. A large white floor lamp stands beside it. The grey corner sofa faces the screen, with cushions in cream and dark blue and a soft beige throw."),
         ("Dining area", "The dining set is almost invisible: a glass top and clear chairs. In a room that has to hold both a sofa and a table, that keeps the view open across to the balcony, and the pale rug and floor stay visible underneath."),
         ("Bookcase", "The shelves are uneven on purpose, with wide and narrow openings on each level. It leaves room for tall vases as well as rows of books. The back is finished in the same oak tone, so it looks complete even where a shelf is left empty.")],
@@ -1388,7 +1389,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), (GUIDE_ALL, "0.8"), (GUIDE_HH, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {"/projects/", "/projects/al-reeman/", "/portfolio/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/packages/", "/enquire/", "/projects/", "/projects/lawnz-by-danube/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")
