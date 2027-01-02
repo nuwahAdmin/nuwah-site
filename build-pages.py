@@ -171,6 +171,142 @@ def basics(h, key):
         h = h.replace('<div class="grid-3">', "<h2%s>What we build</h2>\n    <div class=\"grid-3\">" % HID, 1)
     return h
 
+# ───────────────────────── 0c. photos on the packages and the enquiry page ─────────────────────────
+# Only real Nuwah projects. No record says which tier a home was, so captions never name a tier, and a home size
+# is named only where it is known: the two studios, The Edge (1 bedroom) and Downtown Views (3 bedroom).
+# No photo is known to be a 2 or 4 bedroom home yet: when one is, add it to "own" and give the set a title.
+# The photo row lower on the Packages page uses work-91, 66, 89, 44, 13 and 17: don't use those here (no photo twice on a page).
+HOME = "a home we furnished"
+PHOTO_CAPS = {
+    "work-94": "Studio we furnished", "work-95": "Dining corner, studio we furnished",
+    "case-the-edge-sofa-wall": "Living room, 1-bedroom at The Edge", "case-the-edge-living-dining": "Living and dining, 1-bedroom at Edge, Business Bay",
+    "case-the-edge-bedroom": "Bedroom, 1-bedroom at The Edge", "case-the-edge-tv-wall": "TV wall and kitchen, 1-bedroom at Edge, Business Bay",
+    "case-the-edge-dining-kitchen": "Dining, 1-bedroom at The Edge", "case-the-edge-desk-wall": "Bedroom desk, 1-bedroom at Edge, Business Bay",
+    "case-lawnz-by-danube-living-dining": "Living and dining, Lawnz by Danube", "case-lawnz-by-danube-green-bedroom": "Green bedroom, Lawnz by Danube",
+    "case-lawnz-by-danube-blush-bedroom": "Blush bedroom, Lawnz by Danube",
+    "work-42": "Living room, 3-bedroom at Downtown Views", "work-88": "Bedroom desk, 3-bedroom at Downtown Views",
+    "work-08": "Living and dining, " + HOME, "work-71": "Dining, " + HOME, "work-68": "Dining, " + HOME, "work-36": "Living and dining, " + HOME,
+    "work-90": "Living and kitchen, " + HOME, "work-96": "Living and dining, " + HOME, "work-97": "Living and dining, " + HOME, "work-69": "Dining, " + HOME,
+    "work-46": "Twin bedroom, " + HOME, "work-82": "Bunk room, " + HOME,
+}
+PHOTO_CAPS.update({"work-%s" % n: "Living room, " + HOME for n in ("04", "07", "14", "15", "20", "99", "100")})
+PHOTO_CAPS.update({"work-%s" % n: "Bedroom, " + HOME for n in ("45", "63", "65", "92", "98", "101")})
+SIZE_PHOTOS = {   # cards: the photo on Standard, Premium and Lux. own: homes of this size. more: other homes.
+    "studio": dict(title="Studios we've furnished", cards=["work-94", "work-95", "work-99"], own=["work-94", "work-95"],
+                   more=["work-99", "work-100", "work-92", "work-14", "work-101"]),
+    "b1": dict(title="A 1-bedroom we furnished", cards=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom"],
+               own=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom", "case-the-edge-tv-wall", "case-the-edge-dining-kitchen", "case-the-edge-desk-wall"],
+               more=["work-20"]),
+    "b2": dict(title="", cards=["case-lawnz-by-danube-living-dining", "work-90", "work-97"], own=[],
+               more=["case-lawnz-by-danube-living-dining", "work-90", "work-97", "case-lawnz-by-danube-green-bedroom", "case-lawnz-by-danube-blush-bedroom", "work-98"]),
+    "b3": dict(title="A 3-bedroom we furnished", cards=["work-42", "work-88", "work-15"], own=["work-42", "work-88"],
+               more=["work-15", "work-08", "work-71", "work-65", "work-46", "work-68"]),
+    "b4": dict(title="", cards=["work-04", "work-07", "work-96"], own=[],
+               more=["work-04", "work-07", "work-96", "work-36", "work-63", "work-69", "work-45", "work-82"]),
+    "any": dict(title="", cards=[], own=[], more=["case-the-edge-sofa-wall", "work-94", "case-lawnz-by-danube-living-dining", "work-97", "work-42", "work-98", "work-04", "work-15"]),
+}
+CAMERA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 2.5L16 12l5 4"/></svg>'
+
+def photo_info(n):
+    from PIL import Image
+    path = os.path.join(root, "assets", "web", n)
+    w, h = Image.open(path + ".webp").size
+    d = {"w": w, "h": h, "cap": PHOTO_CAPS[n]}
+    if os.path.exists(path + "-800.webp"): d["small"] = Image.open(path + "-800.webp").size[0]
+    return d
+
+def photo_script(sets):
+    import json, hashlib
+    ids = {n for k in sets for n in SIZE_PHOTOS[k]["own"] + SIZE_PHOTOS[k]["more"]}
+    data = {"photos": {n: photo_info(n) for n in sorted(ids)}, "sets": {k: {x: SIZE_PHOTOS[k][x] for x in ("title", "own", "more")} for k in sets}}
+    return '<script>window.nuwahPhotos=%s</script><script src="/photos.js?v=%s" defer></script>' % (
+        json.dumps(data, separators=(",", ":")), hashlib.md5(rd("photos.js").encode()).hexdigest()[:8])
+
+PK_PHOTO_CSS = """<style>
+.tier-photo{display:block;width:100%;padding:0;border:0;background:var(--sand);aspect-ratio:4/3;overflow:hidden;border-radius:2px;cursor:pointer}
+.tier-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.tier-cap{margin:8px 0 20px;font-size:12.5px;line-height:1.4;color:var(--ink-soft)}
+.tier .btn-photos{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;font-family:inherit;line-height:inherit;background:var(--olive-tint);color:var(--olive-deep);border:1px solid var(--olive)}
+.tier .btn-photos:hover{background:var(--olive);color:var(--white)}
+.tiers{align-items:stretch}.tier{display:flex;flex-direction:column}.tier ul{flex:1 0 auto}
+.pv{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+.pv::backdrop{background:var(--paper)}
+html:has(.pv[open]){overflow:hidden}
+.pv-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gutter);background:var(--paper);border-bottom:1px solid var(--line)}
+.pv-top h2{font-size:24px;margin:0}
+.pv-top button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pv-in{max-width:var(--max);margin:0 auto;padding:18px var(--gutter) 40px}
+.pv-note{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.pv-body h3{font-size:24px;margin:22px 0 12px}
+.pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px;grid-auto-flow:dense;align-items:start}
+.pv-grid figure{margin:0}
+.pv-grid .wide{grid-column:span 2}
+.pv-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:var(--sand)}
+.pv-grid .wide img{aspect-ratio:3/2}
+.pv-grid figcaption{margin-top:6px;font-size:13px;color:var(--ink-soft)}
+.pv-end{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pv-end button{font-family:inherit}
+@media (max-width:820px){.pv-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:561px) and (max-width:820px){.tier-photo{aspect-ratio:2/1}}
+@media (max-width:560px){.tier{padding:28px 20px 26px}.pv-grid{grid-template-columns:1fr}.pv-grid .wide{grid-column:auto}.pv-end .btn{width:100%;text-align:center}}
+</style>"""
+PV = """<dialog class="pv" id="photoView" aria-labelledby="pvTitle">
+  <div class="pv-top"><h2 id="pvTitle">Our work</h2><button type="button" class="pv-close">Close</button></div>
+  <div class="pv-in">
+    <p class="pv-note">Real homes, furnished by us. Yours will be styled for your space, so it won't look exactly the same.</p>
+    <div class="pv-body"></div>
+    <div class="pv-end"><button type="button" class="btn pv-close">Back to the packages</button><a class="btn btn-ghost" href="/portfolio/">See the full portfolio</a></div>
+  </div>
+</dialog>
+"""
+ENQ_PHOTOS = """<!-- enqph:start --><style>
+.enq-photos{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid var(--olive);border-radius:99px;background:var(--olive-tint);color:var(--olive-deep);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.enq-photos:hover{background:var(--white)}
+.enq-bubble{position:relative;margin-top:12px;padding:14px 0 12px;border-radius:22px;background:var(--olive-tint);transform-origin:90px 0;animation:bubble .28s cubic-bezier(.2,.8,.3,1)}
+.enq-bubble::before{content:"";position:absolute;top:-7px;left:84px;width:14px;height:14px;background:var(--olive-tint);transform:rotate(45deg)}
+.enq-bubble[hidden]{display:none}
+@keyframes bubble{from{opacity:0;transform:scale(.3)}}
+@media (prefers-reduced-motion:reduce){.enq-bubble{animation:none}}
+.eb-row{display:flex;gap:10px;height:318px;overflow-x:auto;overflow-y:hidden;padding:0 16px;scrollbar-width:thin;scrollbar-color:var(--olive) transparent}
+.eb-row figure{flex:none;width:195px;margin:0}
+.eb-row .wide{width:346px}
+.eb-row img{display:block;width:100%;height:260px;object-fit:cover;border-radius:10px;background:var(--sand)}
+.eb-row figcaption{margin-top:5px;font-size:12px;line-height:1.35;color:var(--ink-soft)}
+.eb-note{margin:6px 16px 0;font-size:12.5px;color:var(--ink-soft)}
+@media (max-width:820px){.eb-row{height:252px}.eb-row figure{width:150px}.eb-row .wide{width:266px}.eb-row img{height:200px}}
+</style>
+    <div class="enq-head enq-look">
+      <button type="button" class="enq-photos" id="enqPhotos" aria-expanded="false" aria-controls="enqBubble" data-track="enquiry_photos">""" + CAMERA + """<span>See homes we've furnished</span></button>
+      <div class="enq-bubble" id="enqBubble" data-private hidden><div class="eb-row" tabindex="0" role="group" aria-label="Photos of homes we've furnished"></div><p class="eb-note">Real homes, furnished by us. Yours will be styled for your space.</p></div>
+    </div>
+    <!-- enqph:end -->"""
+
+def card_photos(h):
+    """A real photo and a "See photos" button on each package, and the home size in its "enquire first" link."""
+    h = re.sub(r"<!-- ph:start -->.*?<!-- ph:end -->", "", h, flags=re.S)
+    def panel(m):
+        unit, cards = m.group(1), iter(SIZE_PHOTOS[m.group(1)]["cards"])
+        def card(c):
+            n = next(cards); p = photo_info(n); small = "small" in p
+            data = 'data-photos="%s" data-first="%s" data-track="package_photos"' % (unit, n)
+            img = '<img src="/assets/web/%s%s.webp"%s width="%d" height="%d" alt="%s" loading="lazy" />' % (n, "-800" if small else "",
+                ' srcset="/assets/web/%s-800.webp %dw, /assets/web/%s.webp %dw" sizes="(max-width: 820px) 90vw, 320px"' % (n, p["small"], n, p["w"]) if small else "", p["w"], p["h"], html.escape(p["cap"], quote=True))
+            top = '<!-- ph:start --><button type="button" class="tier-photo" %s aria-label="See photos: %s">%s</button><p class="tier-cap">%s</p><!-- ph:end -->' % (data, html.escape(p["cap"], quote=True), img, p["cap"])
+            btn = '<!-- ph:start --><button type="button" class="btn btn-photos" %s>%sSee photos</button><!-- ph:end -->' % (data, CAMERA)
+            return c.group(1) + top + c.group(2) + btn + c.group(3)
+        out, n = re.subn(r'(<div class="tier(?: feat)?">(?:<span class="tier-top">[^<]*</span>)?)(.*?)(<a class="btn)', card, m.group(0), flags=re.S)
+        assert n == 3, (unit, n)
+        return re.sub(r'(class="tier-enq" href=")/enquire/[^"]*"', r'\1/enquire/?unit=%s"' % unit, out)
+    h, n = re.subn(r'<div class="panel(?: on)?" id="p-(\w+)">.*?(?=<div class="panel"|<p class="hint")', panel, h, flags=re.S)
+    assert n == 5, n
+    h = h.replace('src="/assets/web/work-42-800.webp" alt="Living room with sculptural pendant and backlit TV wall"', 'src="/assets/web/work-17-800.webp" alt="Living room with petal-shaped pendant and wood TV wall"')
+    h = put(h, "phcss", "<!-- phcss:start -->" + PK_PHOTO_CSS + "<!-- phcss:end -->", "</head>")
+    return put(h, "phview", "<!-- phview:start -->" + PV + photo_script(["studio", "b1", "b2", "b3", "b4"]) + "<!-- phview:end -->", "</body>")
+
+def enquire_photos(h):
+    h = put(h, "enqph", ENQ_PHOTOS, '<main class="form-card"')
+    return put(h, "phview", "<!-- phview:start -->" + photo_script(list(SIZE_PHOTOS)) + "<!-- phview:end -->", "</body>")
+
 # ───────────────────────── 1. patch the existing pages ─────────────────────────
 existing = ["index.html", "404.html"] + [os.path.relpath(p, root) for p in
             glob.glob(os.path.join(root, "*", "index.html")) + glob.glob(os.path.join(root, "*", "*", "index.html"))]
@@ -241,6 +377,9 @@ def patch(h, rel):
         h = h.replace("<p>Gas cooker, fridge and washing machine (Midea / Hisense).", "<p>Gas cooker, fridge and washing machine (Midea / Hisense), plus a dishwasher for 1-bedroom units and larger.")
         h = h.replace('<a href="/guides/cost-to-furnish-1-bedroom-dubai/" style="color:var(--olive);font-weight:600">See what a 1-bedroom costs in full</a>.',
                       '<a href="%s" style="color:var(--olive);font-weight:600">See the full cost for each size</a>.' % GUIDE_ALL)
+        h = card_photos(h)
+    if key == "enquire/index.html":
+        h = enquire_photos(h)
     if key == "joinery/index.html":
         h = put(h, "jnfaq", JN_SECTION, CTA)
         h = put(h, "jnld", "<!-- jnld:start -->" + JN_FAQ_LD + "<!-- jnld:end -->", "<!-- seo:end -->")
@@ -1230,7 +1369,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), (GUIDE_ALL, "0.8"), (GUIDE_HH, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {"/projects/the-edge/", "/portfolio/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/packages/", "/enquire/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")
