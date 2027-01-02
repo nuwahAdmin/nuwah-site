@@ -1,0 +1,101 @@
+/* Phones and small tablets (820px and below): photos of finished homes first. Loaded after the other styles. */
+@media (min-width:821px){.ph{display:none!important}}
+@media (max-width:820px){
+  .pc{display:none}
+  .section{padding:44px 0}
+
+  /* ── Homepage ── */
+  .home main{display:flex;flex-direction:column}
+  .home main>*{order:5}
+  .home .hero{order:0}.home #packages{order:1}.home #work{order:2}.home .reviews{order:3}.home .path{order:4}
+  .home .band{display:none}
+
+  /* First screen: a bright photo, then the words below it on paper. */
+  .home .hero-bleed{display:block;min-height:0;padding:0 0 32px;color:var(--ink);overflow:visible}
+  .hero-bleed::before{content:none}
+  .home .hero-bleed .hero-bg{position:static;height:auto;aspect-ratio:1/1;max-height:62vh;object-position:50% 62%}
+  .home .hero .eyebrow,.home .hero .lede,.home .hero .hero-actions [href="/enquire/"]{display:none}
+  .home .hero h1{margin:20px 0 0;font-size:clamp(31px,9vw,46px);line-height:1.06;text-wrap:balance}
+  .home .hero h1 em{color:var(--olive)}
+  .home .hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .home .hero .btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 8px;font-size:15px;white-space:nowrap}
+  .home .hero .btn-ghost{color:var(--ink);border-color:var(--ink)}
+  .no-wa .home .hero .hero-actions [href="/enquire/"]{display:flex}
+  .hero-rate{margin-top:12px;font-size:14.5px}.hero-rate .stars svg{fill:var(--brass)}
+  .hero-units{margin:0;font-size:14.5px;color:var(--ink-soft)}
+
+  /* Sizes as photos, then the three prices for the one chosen. */
+  .home #packages>.wrap{display:flex;flex-direction:column}
+  .home .levels-head,.home .levels-head>div:first-child{display:contents}
+  .home .levels-head h2{margin:0 0 6px;font-size:31px}
+  .home .levels-head .hero-actions{display:none}
+  .home .levels-head .lede{order:2;margin:26px 0 0;font-size:16px}
+  .home .levels-foot{order:3}
+  .home .size-row{display:block;margin:0}
+  .home .size-row h3{margin:0 0 14px;font-weight:500;color:var(--ink-soft)}
+  .home .levels .size-tabs{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+  .home .levels .size-tabs button,.home .levels .size-tabs button.on{display:block;grid-column:auto;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-align:left}
+  .size-tabs button img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-bottom:9px}
+  .size-tabs button.on img{outline:3px solid var(--olive);outline-offset:2px}
+  .size-tabs button span{display:block;font:600 21px/1.15 "Cormorant Garamond",Georgia,serif}
+  .size-tabs button small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--ink-soft)}
+  .size-tabs button.on span{color:var(--olive)}
+  .home .levels .size-tabs button[data-p=b4]{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border:1px solid var(--ink-soft);border-radius:16px}
+  .home .levels .size-tabs button[data-p=b4].on{border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive)}
+  .home .size-now{margin:36px 0 24px;font-size:27px;scroll-margin-top:10px}
+
+  .home .stairs{gap:0}
+  .home .stair{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;padding:24px 20px 20px;min-height:0;margin:0}
+  .home .stair h3{grid-area:1/1;margin:0}
+  .home .stair .stair-price{grid-area:1/2;margin:0;text-align:right}
+  .home .stair .stair-price b{font-size:25px}
+  .home .stair .stair-for{grid-area:3/1/auto/-1;margin:6px 0 0;font-size:14px}
+  .home .stair .stair-pay{grid-area:2/1/auto/-1;margin:2px 0 0;font-size:14px;text-align:right}
+  .home .stair ul,.home .stair .btn,.home .stair .stair-date{grid-column:1/-1}
+  .home .stair ul{margin:12px 0 14px}.home .stair li{padding:6px 0;font-size:15px}
+  .home .stair .stair-date{margin:8px 0 0}
+
+  /* Photo row: one home after another, without the ones already shown above. */
+  .home #work{padding-top:44px}
+  .home .walk-head h3{font-size:29px}
+  .home .walk-rail{grid-auto-columns:78%}
+  .walk-rail figure:has(img[src*="the-edge"]){display:none}
+  .home .path .path-steps{margin-top:22px}
+  .rev-lead blockquote{font-size:19px;line-height:1.32}
+
+  /* Joinery: words, then the finished wall beside the factory it came from. */
+  .home .made{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px}
+  .made .made-text{grid-column:1/-1;order:-1}
+  .home .made figure{margin:0;align-self:start}.made figure img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+  .home .split .lede{font-size:16px}
+
+  /* ── Packages ── */
+  .pk-top{padding-top:20px}
+  .pk-top>.wrap{display:flex;flex-direction:column}
+  .pk-top .eyebrow{display:none}
+  .pk-top h1{margin:0 0 8px!important;font-size:clamp(28px,8.2vw,42px)}
+  .pk-top .tier-tabs{position:sticky;top:72px;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 calc(-1*var(--gutter)) 8px;padding:8px var(--gutter);background:var(--paper)}
+  .pk-top .tier-tabs button{min-height:44px;padding:0 2px;font-size:13.5px;white-space:nowrap}
+  .pk-top .panel{scroll-margin-top:138px}
+  .pk-top>.wrap>.hint{order:1}.pk-top>.wrap>.lede{order:2;margin:30px 0 0!important;font-size:16px}.pk-top>.wrap>.proof{order:3;margin:26px 0 0}
+  .pk-top .tiers{gap:28px}
+  .pk-top .tier{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:0 18px 18px}
+  .pk-top .tier>*{grid-column:1/-1}
+  .pk-top .tier-photo{width:auto;height:auto;margin:0 -18px;aspect-ratio:1/1;overflow:hidden;order:-2}
+  .pk-top .tier-photo img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+  .pk-top .tier-cap{order:-1;margin:8px 0 16px}
+  .pk-top .tier .name{grid-column:1;align-self:center;font-size:13px}
+  .pk-top .tier.feat .name{grid-row:3}
+  .pk-top .tier-top{position:static;grid-column:2;grid-row:3;justify-self:end}
+  .pk-top .tier .price{margin:6px 0 2px;font-size:42px}
+  .pk-top .tier .grade{margin-bottom:12px}.pk-top .tier ul{margin-bottom:16px}
+  .pk-top .tier .btn{grid-column:auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;margin:0;padding:0 4px;font-size:14px;white-space:nowrap}
+
+  /* Room names under the photos, not on them. */
+  .home-gallery figure{aspect-ratio:auto;background:none;overflow:visible}
+  .home-gallery figure img{aspect-ratio:3/4;height:auto}
+  .home-gallery a{text-decoration:none}
+  .home-gallery figcaption{position:static;padding:7px 0 4px;background:none;color:var(--ink-soft);font-size:13.5px;letter-spacing:0;text-transform:none}
+}
+@media (max-width:359px){.pk-top .tier .btn{grid-column:1/-1;margin-bottom:8px}.home .hero .btn{font-size:14px}}
+@media (min-width:600px) and (max-width:820px){.pk-top .tier-photo{aspect-ratio:3/2}.home .hero-bleed .hero-bg{aspect-ratio:4/3}.size-tabs button img{aspect-ratio:1/1}}
