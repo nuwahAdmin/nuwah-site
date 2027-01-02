@@ -179,9 +179,9 @@ def basics(h, key):
 HOME = "a home we furnished"
 PHOTO_CAPS = {
     "work-94": "Studio we furnished", "work-95": "Dining corner, studio we furnished",
-    "case-the-edge-sofa-wall": "Living room, 1-bedroom at The Edge", "case-the-edge-living-dining": "Living and dining, 1-bedroom at Edge, Business Bay",
-    "case-the-edge-bedroom": "Bedroom, 1-bedroom at The Edge", "case-the-edge-tv-wall": "TV wall and kitchen, 1-bedroom at Edge, Business Bay",
-    "case-the-edge-dining-kitchen": "Dining, 1-bedroom at The Edge", "case-the-edge-desk-wall": "Bedroom desk, 1-bedroom at Edge, Business Bay",
+    "case-the-edge-sofa-wall": "Living room, 1-bedroom at The Edge", "case-the-edge-living-dining": "Living and dining, 1-bedroom at The Edge",
+    "case-the-edge-bedroom": "Bedroom, 1-bedroom at The Edge", "case-the-edge-tv-wall": "TV wall and kitchen, 1-bedroom at The Edge",
+    "case-the-edge-dining-kitchen": "Dining, 1-bedroom at The Edge", "case-the-edge-desk-wall": "Bedroom desk, 1-bedroom at The Edge",
     "case-lawnz-by-danube-living-dining": "Living and dining, Lawnz by Danube", "case-lawnz-by-danube-green-bedroom": "Green bedroom, Lawnz by Danube",
     "case-lawnz-by-danube-blush-bedroom": "Blush bedroom, Lawnz by Danube",
     "work-42": "Living room, 3-bedroom at Downtown Views", "work-88": "Bedroom desk, 3-bedroom at Downtown Views",
