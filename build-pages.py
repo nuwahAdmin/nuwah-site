@@ -193,11 +193,11 @@ PHOTO_CAPS = {
 }
 PHOTO_CAPS.update({"work-%s" % n: "Living room, " + HOME for n in ("04", "07", "14", "15", "20", "99", "100")})
 PHOTO_CAPS.update({"work-%s" % n: "Bedroom, " + HOME for n in ("45", "63", "65", "92", "98", "101")})
-PHOTO_CAPS.update({"work-101": "Bedroom with a mural, " + HOME, "mural-waves": "Painted wave wall, " + HOME})
-MURAL = """<!-- mural:start --><section class="section mural" id="mural" data-track-section="The mural home">
+PHOTO_CAPS.update({"work-101": "Lux studio we furnished", "mural-waves": "Painted wave wall, the same Lux studio"})
+MURAL = """<!-- mural:start --><section class="section mural" id="mural" data-track-section="The mural studio">
   <div class="wrap">
     <figure class="mural-bed"><img src="/assets/web/work-101-800.webp" srcset="/assets/web/work-101-800.webp 640w, /assets/web/work-101.webp 960w" sizes="(max-width: 820px) 100vw, 56vw" width="960" height="1200" loading="lazy" alt="Bedroom with a mural of a woman among red clouds above the bed, pale wall panels and rust cushions" /></figure>
-    <div class="mural-text"><h2>One home, two murals.</h2><p>A woman among red clouds above the bed, and painted waves by the window. Everything around them stays quiet.</p><a class="btn" href="/enquire/">Plan my home</a></div>
+    <div class="mural-text"><h2>One studio, two murals.</h2><p>A Lux studio we furnished, with one painted wall above the bed and another by the window.</p><a class="btn" href="/packages/#studio">See the Lux studio</a></div>
     <figure class="mural-sea"><img src="/assets/web/mural-waves-800.webp" srcset="/assets/web/mural-waves-800.webp 600w, /assets/web/mural-waves.webp 1200w" sizes="(max-width: 820px) 50vw, 30vw" width="1200" height="1600" loading="lazy" alt="Painted wave mural framed in pearl-like beads beside a wood panel, with red amaranth and eucalyptus in a vase" /></figure>
   </div>
 </section><!-- mural:end -->"""
