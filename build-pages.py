@@ -573,11 +573,14 @@ PROJECTS = [
           "I couldn't be happier with the outcome. Thank you Halla, I highly recommend you to anyone looking to furnish their home in Dubai."]),
       pics=[("living-dining", "Living and dining", "Living and dining room with cream sofa, rust dining chairs and backlit TV wall"),
             ("tv-wall", "TV wall", "Curved backlit TV wall with floating oak-tone unit and ring pendant light"),
-            ("sofa", "Living", "Cream sofa with rust and green cushions facing the balcony doors"),
+            ("sofa-wall", "Living", "Cream sofa with rust and green cushions under a large abstract painting, with two round travertine-look tables"),
             ("dining-kitchen", "Dining", "Round black dining table with four rust chairs, set for four"),
             ("living", "Living", "Two round travertine-look coffee tables in front of the backlit TV wall"),
+            ("tv-wall-front", "TV wall", "Curved TV panel outlined in warm light above a floating oak-tone unit"),
+            ("dining-view", "Living and dining", "View from the set dining table with white lilies to the cream sofa and balcony doors"),
             ("bedroom", "Bedroom", "Bedroom with fluted wall, wood panels, upholstered bed and hanging globe lights"),
-            ("bedroom-desk", "Bedroom", "Bedroom with floating desk under a wall-mounted TV and full-length curtains")],
+            ("bedside", "Bedroom", "Hanging globe light on a wood panel beside the upholstered headboard and fluted wall"),
+            ("desk-wall", "Bedroom", "Long floating desk with a chair under a wall-mounted TV on a fluted wall")],
       more=("/areas/business-bay/", "Furnishing in Business Bay")),
  dict(slug="belgravia-heights", name="Belgravia Heights", place="Belgravia Heights, JVC", kind="Furnished apartment", shape="land",
       title="Belgravia Heights, JVC Apartment | Nuwah Interiors",
@@ -1227,7 +1230,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), (GUIDE_ALL, "0.8"), (GUIDE_HH, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {"/projects/"} | {"/projects/%s/" % p["slug"] for p in PROJECTS}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/projects/the-edge/", "/portfolio/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")
