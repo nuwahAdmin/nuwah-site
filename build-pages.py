@@ -182,6 +182,8 @@ PHOTO_CAPS = {
     "case-the-edge-sofa-wall": "Living room, 1-bedroom at The Edge", "case-the-edge-living-dining": "Living and dining, 1-bedroom at The Edge",
     "case-the-edge-bedroom": "Bedroom, 1-bedroom at The Edge", "case-the-edge-tv-wall": "TV wall and kitchen, 1-bedroom at The Edge",
     "case-the-edge-dining-kitchen": "Dining, 1-bedroom at The Edge", "case-the-edge-desk-wall": "Bedroom desk, 1-bedroom at The Edge",
+    "case-al-reeman-living-dining": "Living and dining, 1-bedroom at Al Reeman, Abu Dhabi", "case-al-reeman-sofa": "Living room, 1-bedroom at Al Reeman, Abu Dhabi",
+    "case-al-reeman-bedroom": "Bedroom, 1-bedroom at Al Reeman, Abu Dhabi", "case-al-reeman-wardrobe": "Wardrobe, 1-bedroom at Al Reeman, Abu Dhabi",
     "case-lawnz-by-danube-living-dining": "Living and dining, Lawnz by Danube", "case-lawnz-by-danube-green-bedroom": "Green bedroom, Lawnz by Danube",
     "case-lawnz-by-danube-blush-bedroom": "Blush bedroom, Lawnz by Danube",
     "work-42": "Living room, 3-bedroom at Downtown Views", "work-88": "Bedroom desk, 3-bedroom at Downtown Views",
@@ -194,8 +196,9 @@ PHOTO_CAPS.update({"work-%s" % n: "Bedroom, " + HOME for n in ("45", "63", "65",
 SIZE_PHOTOS = {   # cards: the photo on Standard, Premium and Lux. own: homes of this size. more: other homes.
     "studio": dict(title="Studios we've furnished", cards=["work-94", "work-95", "work-99"], own=["work-94", "work-95"],
                    more=["work-99", "work-100", "work-92", "work-14", "work-101"]),
-    "b1": dict(title="A 1-bedroom we furnished", cards=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom"],
-               own=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom", "case-the-edge-tv-wall", "case-the-edge-dining-kitchen", "case-the-edge-desk-wall"],
+    "b1": dict(title="1-bedrooms we've furnished", cards=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom"],
+               own=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom", "case-the-edge-tv-wall", "case-the-edge-dining-kitchen", "case-the-edge-desk-wall",
+                    "case-al-reeman-living-dining", "case-al-reeman-sofa", "case-al-reeman-bedroom", "case-al-reeman-wardrobe"],
                more=["work-20"]),
     "b2": dict(title="", cards=["case-lawnz-by-danube-living-dining", "work-90", "work-97"], own=[],
                more=["case-lawnz-by-danube-living-dining", "work-90", "work-97", "case-lawnz-by-danube-green-bedroom", "case-lawnz-by-danube-blush-bedroom", "work-98"]),
@@ -780,6 +783,18 @@ PROJECTS = [
             ("bedroom", "Bedroom", "Taupe bedroom with upholstered bed, artwork and black pendant light"),
             ("living", "Living", "Long view of the living room with taupe sofa and slatted wall panel")],
       more=("/packages/", "Furniture packages")),
+ dict(slug="al-reeman", name="Al Reeman", place="Al Reeman, Al Shamkha, Abu Dhabi", kind="Furnished one-bedroom home", shape="port",
+      title="Al Reeman, Al Shamkha, Abu Dhabi | Nuwah Interiors",
+      desc="Inside a one-bedroom home at Al Reeman, Al Shamkha, Abu Dhabi by Nuwah Interiors: deep corner sofa, crystal pendant light and a softly lit bedroom wall.",
+      h1="Warm neutrals and crystal light at Al Reeman.",
+      p=["A tiered crystal pendant sets the mood in this one-bedroom home in Abu Dhabi. Below it, a deep beige corner sofa wraps around two round marble-look tables on black fluted bases.",
+         "The palette stays warm and quiet, with black used in small touches: the picture frames, the leaves on the dining table and a cushion or two. The bedroom follows the same idea, with a panelled wall, a strip of warm light and cream bedding."],
+      rooms="Living and dining, bedroom",
+      pics=[("living-dining", "Living and dining", "Round dining table set for dinner, open to a living room with corner sofa and crystal pendant light"),
+            ("sofa", "Living", "Beige corner sofa under two framed relief artworks, with round marble-look coffee tables"),
+            ("bedroom", "Bedroom", "Bed with cream cushions under a panelled wall with a warm light strip and black reading lights"),
+            ("wardrobe", "Bedroom", "Bedroom with a beige sliding-door wardrobe and a black textured throw")],
+      more=("/packages/", "Furniture packages")),
  dict(slug="deira-office", name="Office, Deira", place="Deira", kind="Office, 6,000 sq ft", shape="port",
       title="6,000 sq ft Office in Deira, Dubai | Nuwah Interiors",
       desc="A 6,000 sq ft office in Deira, Dubai by Nuwah Interiors: reception, open workspace, glass-fronted private offices and a games area.",
@@ -818,6 +833,10 @@ ROOMS = {   # room-by-room text for each project page: only what the photos show
         ("Dining area", "A round white table on a thick base stands by the window, set for four with woven place mats. The chairs have curved backs and light upholstery. Its own ceiling light, the same design as the one over the sofa, marks the dining area as a separate place."),
         ("Bedroom", "Walls, headboard and curtains are all close to the same taupe, so the room feels calm. The interest is in the details: patterned cushions, a fringed throw, a framed artwork above the bed and black bedside tables with one light drawer front.")],
         'Lighting makes the biggest difference in the evening, so plan it with the furniture and not afterwards. See <a href="/packages/">what each package includes</a>.'),
+    "al-reeman": ([("Living area", "The corner sofa follows two walls and leaves the middle of the room open. Two relief artworks in black frames hang above it in the same beige, so the wall has texture without a strong colour. The pendant has two crystal rings with fine strands hanging from the smaller one."),
+        ("Dining area", "A round white table sits just outside the living area, with light upholstered chairs on dark legs. One tall vase with dark leaves is the only centrepiece it needs. The table and the sofa share the same colours, so the two areas read as one room."),
+        ("Bedroom", "Tall panels cover the wall behind the bed, with a line of warm light where they meet the lower wall. Small black reading lights are fixed on each side, which leaves the bedside table clear. The sliding wardrobe is finished close to the wall colour, so it does not stand out.")],
+        'This is a one-bedroom home. See <a href="/packages/#b1">what a 1-bedroom package includes</a>, or <a href="/joinery/">what our joinery factory makes</a>, from sliding wardrobes to wall panels.'),
     "deira-office": ([("Reception", "The desk is plain white, so the wood-slat wall and the cluster of tube-shaped lights above it do the work. Visitors can wait on the round seat around the tree. It has no back or front, so it can be used from every side of the room."),
         ("Workspace", "The desks are open plan, next to the reception and in view of it. The ceiling is left exposed and painted black, which plays down the pipes and ducts and makes the lights stand out. Wood-look flooring runs through the whole space and ties the areas together."),
         ("Breakout and games", "A curved patch of green carpet marks the breakout area without a wall. Further in, a pool table stands beside glass-fronted rooms and leather-look sofas. The ceiling there is lower and finished, with warm light hidden in its edges.")],
@@ -908,12 +927,12 @@ for n, p in enumerate(PROJECTS):
         case_crumbs([("Home", "/"), ("Projects", "/projects/"), (p["name"], path)]))
 
 page("/projects/", "Interior Design Projects in Dubai | Nuwah Interiors",
-     "Six homes and one office delivered by Nuwah Interiors in Dubai, room by room, from Grande in Downtown to a 6,000 sq ft office in Deira.",
+     "Seven homes and one office by Nuwah Interiors in Dubai and Abu Dhabi, room by room, from Grande in Downtown to a 6,000 sq ft office in Deira.",
 """<section class="section">
   <div class="wrap">
     <p class="eyebrow">Projects</p>
     <h1 style="margin-bottom:18px">A closer look at our work.</h1>
-    <p class="lede" style="margin-bottom:36px">Six homes and one office, room by room. Every photo is from a project we delivered, and we share a client's name only when they agree, never a unit number.</p>
+    <p class="lede" style="margin-bottom:36px">Seven homes and one office, room by room. Every photo is from a project we delivered, and we share a client's name only when they agree, never a unit number.</p>
     <h2""" + HID + """>Projects</h2>
     <div class="case-cards">
       """ + "\n      ".join(case_card(p, n > 0) for n, p in enumerate(PROJECTS)) + """
@@ -1369,7 +1388,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), (GUIDE_ALL, "0.8"), (GUIDE_HH, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {"/packages/", "/enquire/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/projects/", "/projects/al-reeman/", "/portfolio/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")
