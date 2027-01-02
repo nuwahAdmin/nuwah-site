@@ -37,8 +37,13 @@
   };
   document.readyState === 'complete' ? begin() : addEventListener('load', begin);
   new IntersectionObserver(e => stage.classList.toggle('away', !e[0].isIntersecting)).observe(stage);
-  const seen = new IntersectionObserver(e => { bar.classList.toggle('solid', !e[0].isIntersecting); document.body.classList.toggle('past', !e[0].isIntersecting); }, { rootMargin: '-70px 0px 0px' });
-  seen.observe(stage);
+  // First screen: the slideshow on computers, .hero on phones (the other one is hidden). "past" shows the floating WhatsApp button.
+  const onScreen = new Set();
+  const seen = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target));
+    bar.classList.toggle('solid', !onScreen.size); document.body.classList.toggle('past', !onScreen.size);
+  }, { rootMargin: '-70px 0px 0px' });
+  [stage, document.querySelector('.hero')].forEach(x => { if (x) seen.observe(x); });
   stage.classList.add('go'); setTimeout(() => stage.classList.remove('go'), 1200);
   // Views: #enquire shows the enquiry form in place of the homepage. Any other address shows the homepage.
   const enq = document.querySelector('.enq');
@@ -80,14 +85,6 @@
     note.textContent = 'Test version: this would open ' + a.dataset.to + '.';
     note.classList.add('on'); clearTimeout(t); t = setTimeout(() => note.classList.remove('on'), 2600);
   });
-}
-
-/* Live site: the phone bar shows the price for the chosen size; the slideshow's other photos load on computers only. */
-{
-  const size = document.getElementById('dockSize'), price = document.getElementById('dockPrice');
-  document.querySelectorAll('.size-tabs button').forEach(b => b.addEventListener('click', () => {
-    if (size) { size.textContent = b.textContent.trim(); price.textContent = b.dataset.prices.split('|')[0]; }
-  }));
 }
 
 /* Photo and review rows: each notch of the mouse wheel moves the row one photo sideways; at either end the page scrolls on as usual. */

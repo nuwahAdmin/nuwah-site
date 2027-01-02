@@ -346,10 +346,9 @@ def patch(h, rel):
     if re.match(r'book/(pay|done)/', rel.replace("\\", "/")):
         h = re.sub(r'<small class="wa-note">.*?</small>', "", h)
     if rel == "index.html":
-        # the renters' line by the homepage's own WhatsApp buttons: slideshow (computers) and bottom bar (phones)
+        # the renters' line by the homepage's own WhatsApp button in the slideshow (computers)
         h = re.sub(r'\s*<p class="wa-note">.*?</p>', "", h)
         h = re.sub(r'(<div class="two-cta">.*?</div>)', lambda m: m[1] + '<p class="wa-note">%s</p>' % WA_NOTE, h, count=1)
-        h = re.sub(r'(<div class="dock"[^>]*>)', lambda m: m[1] + '<p class="wa-note">%s</p>' % WA_NOTE, h, count=1)
         h = h.replace("<h3>Fit-out</h3>", '<h3><a href="/fit-out/">Fit-out</a></h3>')
         h = h.replace("<h3>Holiday-home furnishing</h3>", '<h3><a href="/holiday-homes/">Holiday-home furnishing</a></h3>')
         for name, slug in [("Palm Jumeirah", "palm-jumeirah"), ("Emaar Beachfront", "emaar-beachfront"), ("Dubai Hills", "dubai-hills"),
