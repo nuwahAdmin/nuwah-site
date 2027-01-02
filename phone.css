@@ -6,8 +6,8 @@
 
   /* ── Homepage ── */
   .home main{display:flex;flex-direction:column}
-  .home main>*{order:5}
-  .home .hero{order:0}.home #packages{order:1}.home #work{order:2}.home .reviews{order:3}.home .path{order:4}
+  .home main>*{order:6}
+  .home .hero{order:0}.home #packages{order:1}.home #mural{order:2}.home #work{order:3}.home .reviews{order:4}.home .path{order:5}
   .home .band{display:none}
 
   /* First screen: a bright photo, then the words below it on paper. */

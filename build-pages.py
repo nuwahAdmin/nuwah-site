@@ -193,9 +193,17 @@ PHOTO_CAPS = {
 }
 PHOTO_CAPS.update({"work-%s" % n: "Living room, " + HOME for n in ("04", "07", "14", "15", "20", "99", "100")})
 PHOTO_CAPS.update({"work-%s" % n: "Bedroom, " + HOME for n in ("45", "63", "65", "92", "98", "101")})
+PHOTO_CAPS.update({"work-101": "Bedroom with a mural, " + HOME, "mural-waves": "Painted wave wall, " + HOME})
+MURAL = """<!-- mural:start --><section class="section mural" id="mural" data-track-section="The mural home">
+  <div class="wrap">
+    <figure class="mural-bed"><img src="/assets/web/work-101-800.webp" srcset="/assets/web/work-101-800.webp 640w, /assets/web/work-101.webp 960w" sizes="(max-width: 820px) 100vw, 56vw" width="960" height="1200" loading="lazy" alt="Bedroom with a mural of a woman among red clouds above the bed, pale wall panels and rust cushions" /></figure>
+    <div class="mural-text"><h2>One home, two murals.</h2><p>A woman among red clouds above the bed, and painted waves by the window. Everything around them stays quiet.</p><a class="btn" href="/enquire/">Plan my home</a></div>
+    <figure class="mural-sea"><img src="/assets/web/mural-waves-800.webp" srcset="/assets/web/mural-waves-800.webp 600w, /assets/web/mural-waves.webp 1200w" sizes="(max-width: 820px) 50vw, 30vw" width="1200" height="1600" loading="lazy" alt="Painted wave mural framed in pearl-like beads beside a wood panel, with red amaranth and eucalyptus in a vase" /></figure>
+  </div>
+</section><!-- mural:end -->"""
 SIZE_PHOTOS = {   # cards: the photo on Standard, Premium and Lux. own: homes of this size. more: other homes.
-    "studio": dict(title="Studios we've furnished", cards=["work-94", "work-95", "work-99"], own=["work-94", "work-95"],
-                   more=["work-99", "work-100", "work-92", "work-14", "work-101"]),
+    "studio": dict(title="Studios we've furnished", cards=["work-94", "work-95", "work-101"], own=["work-94", "work-95"],
+                   more=["work-101", "mural-waves", "work-99", "work-100", "work-92", "work-14"]),
     "b1": dict(title="1-bedrooms we've furnished", cards=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom"],
                own=["case-the-edge-sofa-wall", "case-the-edge-living-dining", "case-the-edge-bedroom", "case-the-edge-tv-wall", "case-the-edge-dining-kitchen", "case-the-edge-desk-wall",
                     "case-al-reeman-living-dining", "case-al-reeman-sofa", "case-al-reeman-bedroom", "case-al-reeman-wardrobe"],
@@ -346,6 +354,9 @@ def patch(h, rel):
     if re.match(r'book/(pay|done)/', rel.replace("\\", "/")):
         h = re.sub(r'<small class="wa-note">.*?</small>', "", h)
     if rel == "index.html":
+        # the home with the two murals, right after the packages (Halla, 2 Jan 2027: "a strong highlight")
+        h = re.sub(r"<!-- mural:start -->.*?<!-- mural:end -->\n\n", "", h, flags=re.S)
+        h = h.replace('<section class="section path"', MURAL + '\n\n<section class="section path"', 1)
         # the renters' line by the homepage's own WhatsApp button in the slideshow (computers)
         h = re.sub(r'\s*<p class="wa-note">.*?</p>', "", h)
         h = re.sub(r'(<div class="two-cta">.*?</div>)', lambda m: m[1] + '<p class="wa-note">%s</p>' % WA_NOTE, h, count=1)
@@ -1388,7 +1399,7 @@ urls = [("/", "1.0"), ("/packages/", "0.9"), ("/book/", "0.8"), ("/holiday-homes
         ("/enquire/", "0.8"), ("/joinery/", "0.7"), ("/areas/", "0.6")] + [("/areas/%s/" % a["slug"], "0.7") for a in AREAS] + \
        [("/projects/", "0.7")] + [("/projects/%s/" % p["slug"], "0.6") for p in PROJECTS] + \
        [(GUIDE, "0.8"), (GUIDE_ALL, "0.8"), (GUIDE_HH, "0.8"), ("/about/", "0.6"), ("/privacy/", "0.2"), ("/terms/", "0.2"), ("/refunds/", "0.2")]
-changed = {"/", "/packages/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
+changed = {"/", "/packages/", "/enquire/"}   # pages whose visible content changed in this pass get today's date, the rest keep theirs
 wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
    "  <url><loc>https://nuwahinteriors.ae%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n" % (u, today if u in changed else old_dates.get(u, today), p) for u, p in urls) + "</urlset>\n")
 print("sitemap", len(urls), "urls")

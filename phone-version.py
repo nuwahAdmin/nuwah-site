@@ -23,7 +23,7 @@ TOUR_AT = '<a href="/projects/the-edge/">1-bedroom at The Edge, Business Bay</a>
 AZ, BE, GR = [("/projects/%s/" % a, b) for a, b in (("azizi-fawad", "Azizi Fawad"), ("belgravia-heights", "Belgravia Heights, JVC"), ("grande-downtown", "Grande, Downtown Dubai"))]
 ROOMS = [("Living", [("work-89", "Living room with a grey corner sofa, rust cushions and matching artwork"), ("work-20", "Cream sofa with sage cushions beside an open kitchen"),
                      ("work-14", "Grey sofa under sunlit artwork with a round wood side table"), ("case-azizi-fawad-living", "Living room with a floating oak TV unit and linen curtains", AZ)]),
-         ("Bedrooms", [("work-91", "Bed under a wood slat wall with a round black ceiling light"), ("work-101", "Bed under a red mural with a grey runner"),
+         ("Bedrooms", [("work-91", "Bed under a wood slat wall with a round black ceiling light"), ("work-92", "Bed with cream cushions under a wood slat wall"),
                        ("work-62", "Bed between fitted wardrobes under a pale wood wall"), ("case-belgravia-heights-bedroom", "White bedroom with slim black wall lights", BE)]),
          ("Dining", [("work-78", "Round table with cream chairs in front of a dark wood kitchen"), ("work-70", "Round white table with dark wood chairs"),
                      ("work-76", "Black dining table set beside the kitchen island"), ("case-azizi-fawad-living-dining", "Glass dining table and clear chairs by a tall oak bookcase", AZ)]),
